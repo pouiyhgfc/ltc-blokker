@@ -106,7 +106,7 @@ fun HoofdScherm(i: Instellingen, ga: (Scherm) -> Unit) {
         val lijst by Lijsten.stand.collectAsStateWithLifecycle()
         Vlak {
             SchakelRij("18+ sites", "Checks the address and the words on the page", Schakel.SITES18 in i.aan) { zet(Schakel.SITES18, it) }
-            if (i.sitesDicht && !i.filterNodig) browsers.filterKeys { it !in i.browsersGoed }.forEach { (pakket, naam) ->
+            browsers.filterKeys { i.browserDicht(it, filter) }.forEach { (pakket, naam) ->
                 Rij {
                     Tekst("$naam is blocked", "18+ sites can't be recognised here")
                     StilleKnop("Allow") { losser(Wijziging.BrowserGoed(pakket, naam)) }

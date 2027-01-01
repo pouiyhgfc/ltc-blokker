@@ -23,6 +23,14 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
+        <!-- Het startscherm en de telefoon-app mogen nooit op slot -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+        </intent>
         <!-- Alle browsers, om te weten bij welke de adresbalk niet te lezen is -->
         <intent>
             <action android:name="android.intent.action.VIEW" />

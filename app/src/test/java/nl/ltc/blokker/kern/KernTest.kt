@@ -20,7 +20,7 @@ class KernTest {
         for (d in listOf("pornhub.com", "nl.pornhub.com", "xvideos.com", "onlyfans.com", "missav.ws", "coomer.su", "motherless.com", "kinky.nl")) assertTrue(d, lijst.bevat(d))
         for (d in listOf(
             "google.com", "www.google.com", "youtube.com", "snapchat.com", "app.snapchat.com", "instagram.com", "whatsapp.net", "reddit.com",
-            "hr.nl", "ntu.edu.tw", "essex.ac.uk", "sussex.ac.uk", "quran.com", "ing.nl", "agoda.com", "grab.com", "play.google.com", "nsfw.oisd.nl",
+            "uva.nl", "mit.edu", "essex.ac.uk", "sussex.ac.uk", "quran.com", "ing.nl", "agoda.com", "grab.com", "play.google.com", "nsfw.oisd.nl",
         )) assertFalse(d, lijst.bevat(d))
         assertTrue(doh.bevat("dns.google"))
         assertFalse(doh.bevat("www.google.com"))
@@ -129,10 +129,13 @@ class KernTest {
         val oud = Json.decodeFromString<Instellingen>("""{"aan":["SPOTLIGHT","SITES18","APPS18"],"apps":["a"],"slotUren":24,"wachtrij":[]}""")
         assertFalse(oud.filterNodig)
         assertEquals(setOf("a"), oud.apps)
-        assertTrue(oud.browserDicht("onbekend"))
-        assertFalse(oud.copy(aan = oud.aan + Schakel.VPNFILTER).browserDicht("onbekend"))
-        assertFalse(Wijziging.BrowserGoed("onbekend", "X").toepassen(oud).browserDicht("onbekend"))
-        assertFalse(oud.copy(aan = emptySet()).browserDicht("onbekend"))
+        assertTrue(oud.browserDicht("onbekend", filterDraait = false))
+        val metFilter = oud.copy(aan = oud.aan + Schakel.VPNFILTER)
+        assertFalse(metFilter.browserDicht("onbekend", filterDraait = true))
+        // De schakelaar aanzetten en de vraag van Android weigeren is geen omweg om het slot
+        assertTrue(metFilter.browserDicht("onbekend", filterDraait = false))
+        assertFalse(Wijziging.BrowserGoed("onbekend", "X").toepassen(oud).browserDicht("onbekend", filterDraait = false))
+        assertFalse(oud.copy(aan = emptySet()).browserDicht("onbekend", filterDraait = false))
     }
 
     @Test fun `slot bewaakt het venster van prive-dns en niet de pagina erboven`() {
@@ -196,5 +199,33 @@ class KernTest {
         assertEquals("216.239.38.120", InetAddress.getByAddress(DnsVraag.adressen(uit).single()).hostAddress)
         assertEquals("www.google.nl", DnsVraag.lees(v.pakket(uit).also { it[30] = 0; it.zet16(22, 53) }, v.pakket(uit).size)?.naam)
         assertNotNull(v.leeg())
+    }
+
+    @Test fun `eigen site gaat voor een uitzondering`() {
+        val i = Instellingen(sites = setOf("tiktok.com"), uitzonderingen = setOf("tiktok.com", "reddit.com"))
+        assertEquals(true, Regels.zelfGekozen("www.tiktok.com", i))
+        assertEquals(false, Regels.zelfGekozen("reddit.com", i))
+        assertNull(Regels.zelfGekozen("example.com", i))
+    }
+
+    @Test fun `onbekende waarden kosten niet alle instellingen`() {
+        val vol = Instellingen(
+            apps = setOf("a"), sites = setOf("b.com"), slotUren = 72, bekend = setOf("c"), nieuw = mapOf("d" to NieuweApp("D", "r")),
+            wachtrij = listOf(Verzoek(Wijziging.AppVrij("a", "A"), Moment(1, 2, 3), 72)),
+        )
+        assertEquals(vol, Inlezen.lees(Inlezen.schrijf(vol)))
+        val nieuwer = Inlezen.schrijf(vol).replace("\"SPOTLIGHT\"", "\"IETS_NIEUWS\",\"SPOTLIGHT\"").replace("AppVrij", "BestaatNiet")
+        assertEquals(vol.copy(wachtrij = emptyList()), Inlezen.lees(nieuwer))
+        for (stuk in listOf("", "{", Inlezen.schrijf(vol).dropLast(20))) assertTrue(stuk, runCatching { Inlezen.lees(stuk) }.isFailure)
+    }
+
+    @Test fun `extra lijst in de app is dezelfde als het tekstbestand`() {
+        val tekst = HashLijst.maak(File("../hulp/extra-sites.txt").readLines().asSequence())
+        assertArrayEquals(ByteArray(tekst.remaining()).also(tekst::get), File("src/main/assets/extra.bin").readBytes())
+    }
+
+    @Test fun `delen blokkeert geen sites die iedereen nodig heeft`() {
+        for (d in listOf("google.com", "google.com.tw", "google.co.uk", "play.google.com", "maps.app.goo.gl", "m.youtube.com", "t.me")) assertTrue(d, Domein.veelgebruikt(d))
+        for (d in listOf("tiktok.com", "notgoogle.com", "google.evil-site.com", "reddit.com")) assertFalse(d, Domein.veelgebruikt(d))
     }
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Haalt de bronlijsten op en maakt er de lijsten van die in de app zitten. Zelfde berekening als HashLijst.kt."""
+"""Maakt de lijsten die in de app zitten. Met "extra" erachter alleen de eigen lijst. Zelfde berekening als HashLijst.kt."""
 import struct, sys, urllib.request
 BRONNEN = {
     "oisd": "https://nsfw.oisd.nl/domainswild2",
@@ -22,8 +22,9 @@ def schrijf(naam, hashes):
     with open(f"{sys.argv[1]}/{naam}.bin", "wb") as f:
         for h in sorted(hashes): f.write(struct.pack(">q", h))
     print(naam, len(hashes))
-lijsten = {n: {hash_(d) for d in map(regel, haal(u)) if d} for n, u in BRONNEN.items()}
-schrijf("achttien", lijsten["oisd"] | lijsten["hagezi"])
-schrijf("doh", lijsten["doh"])
+if "extra" not in sys.argv[2:]:
+    lijsten = {n: {hash_(d) for d in map(regel, haal(u)) if d} for n, u in BRONNEN.items()}
+    schrijf("achttien", lijsten["oisd"] | lijsten["hagezi"])
+    schrijf("doh", lijsten["doh"])
 # Zelf samengesteld: populaire sites die OISD en HaGeZi missen, los nagekeken bij 1.1.1.3 (zie docs/referenties.md)
 schrijf("extra", {hash_(d) for d in map(regel, open(__file__.rsplit("/", 1)[0] + "/extra-sites.txt")) if d})

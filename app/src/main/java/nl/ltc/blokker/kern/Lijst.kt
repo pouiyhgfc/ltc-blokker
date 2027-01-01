@@ -23,6 +23,12 @@ object Domein {
     fun metOuders(domein: String): Sequence<String> = generateSequence(domein) { it.substringAfter('.', "") }
         .takeWhile { it.contains('.') }
 
+    private val gedeeld = setOf("goo.gl", "share.google", "bing.com", "duckduckgo.com", "youtube.com", "youtu.be", "wa.me", "t.me")
+    private val google = Regex("""(.+\.)?google\.[a-z]{2,3}(\.[a-z]{2})?""")
+
+    /** Wie per ongeluk een zoekpagina deelt, wil niet heel Google of de Play Store kwijt zijn. */
+    fun veelgebruikt(domein: String) = google.matches(domein) || valtOnder(domein, gedeeld)
+
     fun valtOnder(domein: String, lijst: Set<String>) = lijst.isNotEmpty() && metOuders(domein).any { it in lijst }
 }
 

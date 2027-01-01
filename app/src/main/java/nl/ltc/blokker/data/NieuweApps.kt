@@ -4,9 +4,11 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.LauncherApps
+import android.content.pm.PackageManager
 import android.os.Handler
 import android.os.Looper
 import android.os.UserHandle
+import android.telecom.TelecomManager
 import android.util.Log
 import java.net.HttpURLConnection
 import java.net.URL
@@ -23,6 +25,10 @@ import nl.ltc.blokker.kern.Schakel
 class NieuweApps(private val context: Context) : LauncherApps.Callback() {
     private val werk = Executors.newSingleThreadScheduledExecutor()
     private val apps = context.getSystemService(LauncherApps::class.java)
+
+    /** Apps waarvoor al een nieuwe poging klaarstaat, en hoe vaak het al mislukte. Alleen gebruikt binnen [werk]. */
+    private val gepland = HashSet<String>()
+    private val mislukt = HashMap<String, Int>()
 
     fun start() {
         apps.registerCallback(this, Handler(Looper.getMainLooper()))
@@ -67,7 +73,7 @@ class NieuweApps(private val context: Context) : LauncherApps.Callback() {
                     }
                 }
             }
-            Opslag.nu.nieuw.filterValues { it.reden == CONTROLE || it.reden == GEEN_INTERNET }.forEach { (pakket, app) -> beoordeel(pakket, app) }
+            Opslag.nu.nieuw.filter { (p, a) -> p !in gepland && (a.reden == CONTROLE || a.reden == GEEN_INTERNET) }.forEach { (pakket, app) -> beoordeel(pakket, app) }
         } catch (e: Exception) {
             Log.e("LTC", "Nieuwe apps nakijken mislukt", e)
         }
@@ -98,7 +104,18 @@ class NieuweApps(private val context: Context) : LauncherApps.Callback() {
                 else -> i.copy(nieuw = i.nieuw + (pakket to app.copy(reden = reden)))
             }
         }
-        if (reden == GEEN_INTERNET) werk.schedule({ if (pakket in Opslag.nu.nieuw) beoordeel(pakket, app) }, 1, TimeUnit.MINUTES)
+        if (reden != GEEN_INTERNET) {
+            mislukt -= pakket
+            return
+        }
+        // Steeds wat langer wachten, tot hooguit tien minuten
+        val keer = (mislukt[pakket] ?: 0) + 1
+        mislukt[pakket] = keer
+        gepland += pakket
+        werk.schedule({
+            gepland -= pakket
+            if (pakket in Opslag.nu.nieuw) beoordeel(pakket, app)
+        }, minOf(keer, 10).toLong(), TimeUnit.MINUTES)
     }
 
     companion object {
@@ -114,6 +131,14 @@ class NieuweApps(private val context: Context) : LauncherApps.Callback() {
         )
 
         class App(val pakket: String, val naam: String, val vertrouwd: Boolean)
+
+        /** Zonder deze apps kun je je telefoon niet meer gebruiken of de blokker niet meer regelen. */
+        fun onmisbaar(context: Context): Set<String> = setOfNotNull(
+            "com.android.settings", "com.android.dialer", "com.google.android.dialer", "com.samsung.android.dialer", "com.android.contacts",
+            context.packageManager.resolveActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), PackageManager.MATCH_DEFAULT_ONLY)
+                ?.activityInfo?.packageName,
+            context.getSystemService(TelecomManager::class.java)?.defaultDialerPackage,
+        )
 
         fun geinstalleerd(context: Context): List<App> {
             val pm = context.packageManager

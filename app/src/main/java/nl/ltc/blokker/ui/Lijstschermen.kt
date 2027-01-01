@@ -53,9 +53,6 @@ import nl.ltc.blokker.kern.Instellingen
 import nl.ltc.blokker.kern.Wijziging
 import nl.ltc.blokker.ui.theme.LtcKleuren
 
-/** Zonder deze apps kun je je telefoon niet meer gebruiken of de blokker niet meer regelen. */
-private val nooitBlokkeren = setOf("com.android.settings", "com.android.dialer", "com.google.android.dialer", "com.android.contacts")
-
 @Composable
 fun AppsScherm(i: Instellingen, terug: () -> Unit) {
     val context = LocalContext.current
@@ -64,7 +61,8 @@ fun AppsScherm(i: Instellingen, terug: () -> Unit) {
     val eerst = remember { i.apps }
     val apps by produceState<List<NieuweApps.Companion.App>?>(null) {
         value = withContext(Dispatchers.IO) {
-            NieuweApps.geinstalleerd(context).filter { it.pakket !in nooitBlokkeren }
+            val nooit = NieuweApps.onmisbaar(context)
+            NieuweApps.geinstalleerd(context).filter { it.pakket !in nooit }
                 .sortedWith(compareBy({ it.pakket !in eerst }, { it.naam.lowercase() }))
         }
     }

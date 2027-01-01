@@ -41,8 +41,11 @@ data class Instellingen(
     val sitesDicht get() = Schakel.SITES18 in aan || sites.isNotEmpty()
     val filterNodig get() = sitesDicht && Schakel.VPNFILTER in aan
 
-    /** Zonder VPN-filter moet de adresbalk leesbaar zijn. Browsers waarbij dat niet kan gaan dan dicht. */
-    fun browserDicht(pakket: String) = sitesDicht && !filterNodig && pakket !in browsersGoed
+    /**
+     * Zonder VPN-filter moet de adresbalk leesbaar zijn. Browsers waarbij dat niet kan gaan dan dicht. Het gaat erom of het filter
+     * echt draait: alleen de schakelaar omzetten en de vraag van Android weigeren mag geen browser openen.
+     */
+    fun browserDicht(pakket: String, filterDraait: Boolean) = sitesDicht && !(filterNodig && filterDraait) && pakket !in browsersGoed
 
     fun appDicht(pakket: String) = pakket in apps || (Schakel.APPS18 in aan && pakket in nieuw)
 }
@@ -124,11 +127,15 @@ object Regels {
     fun opruimen(i: Instellingen, nu: Moment) =
         if (i.wachtrij.none { it.verlopen(nu) }) i else i.copy(wachtrij = i.wachtrij.filterNot { it.verlopen(nu) })
 
-    fun siteDicht(domein: String, i: Instellingen, lijst18: HashLijst): Boolean = when {
+    /** Wat je zelf koos gaat voor: eerst je eigen sites, dan je uitzonderingen. Null: daar staat hij niet bij. */
+    fun zelfGekozen(domein: String, i: Instellingen): Boolean? = when {
         Domein.valtOnder(domein, i.sites) -> true
         Domein.valtOnder(domein, i.uitzonderingen) -> false
-        else -> Schakel.SITES18 in i.aan && lijst18.bevat(domein)
+        else -> null
     }
+
+    fun siteDicht(domein: String, i: Instellingen, lijst18: HashLijst): Boolean =
+        zelfGekozen(domein, i) ?: (Schakel.SITES18 in i.aan && lijst18.bevat(domein))
 }
 
 /** Schermen vol instellingen herkennen waarmee je de blokker kunt uitzetten. */

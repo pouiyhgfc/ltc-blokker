@@ -105,12 +105,16 @@ class WachtDienst : AccessibilityService() {
     private var gevonden = emptyMap<String, String>()
     private var gezocht = 0L
 
+    /** Het startscherm en de telefoon-app gaan nooit dicht, ook niet als ze eerder zijn aangevinkt. */
+    private var onmisbaar = emptySet<String>()
+
     /** Hooguit eens per minuut opnieuw zoeken: dit wordt bij elk nieuw scherm gevraagd. */
     private fun browsers(): Map<String, String> {
         val nu = SystemClock.uptimeMillis()
         if (gezocht == 0L || nu - gezocht > 60_000) {
             gezocht = nu
             gevonden = onleesbareBrowsers(this)
+            onmisbaar = NieuweApps.onmisbaar(this)
         }
         return gevonden
     }
@@ -120,7 +124,8 @@ class WachtDienst : AccessibilityService() {
     private fun controleerApps() {
         val i = Opslag.nu
         if (blokscherm.open || rust() || (i.apps.isEmpty() && i.nieuw.isEmpty() && !i.sitesDicht)) return
-        val pakket = zichtbareApps().firstOrNull { it != packageName && (i.appDicht(it) || (it in browsers() && i.browserDicht(it))) } ?: return
+        val onleesbaar = browsers()
+        val pakket = zichtbareApps().firstOrNull { it != packageName && it !in onmisbaar && (i.appDicht(it) || (it in onleesbaar && i.browserDicht(it, FilterDienst.actief.value))) } ?: return
         val nieuw = if (pakket in i.apps) null else i.nieuw[pakket]
         val naam = nieuw?.naam ?: try {
             packageManager.getApplicationLabel(packageManager.getApplicationInfo(pakket, 0)).toString()
@@ -157,7 +162,7 @@ class WachtDienst : AccessibilityService() {
                 val t = teksten(wortel)
                 val naam = getString(R.string.app_name)
                 val dicht = if (pakket in startschermen) Bewaking.isVerwijdervraag(t, naam)
-                else Bewaking.isGevaarlijk(t, naam, getString(R.string.dienst_herken), eigenDns(this) == Bewaking.GEZINS_DNS)
+                else Bewaking.isGevaarlijk(t, naam, getString(R.string.dienst_herken), eigenDns(this) == Bewaking.GEZINS_DNS && internetWerkt(this))
                 if (dicht) terug(pakket, "The lock is on. Change this in LTC Blokker.")
             }
         }
@@ -188,8 +193,10 @@ class WachtDienst : AccessibilityService() {
         val tekst = balk.text?.toString() ?: balk.contentDescription?.toString() ?: teksten(balk).joinToString(" ")
         val i = Opslag.nu
         val domein = Domein.uit(tekst)
-        val dicht = if (domein != null && Domein.valtOnder(domein, i.uitzonderingen)) false
-        else (domein != null && (Regels.siteDicht(domein, i, Lijsten.achttien) || Regels.siteDicht(domein, i, Lijsten.extra))) || (Schakel.SITES18 in i.aan && (Woorden.is18(tekst) || (domein != null && Woorden.domeinIs18(domein)) || paginaDicht(wortel, domein)))
+        val dicht = domein?.let { Regels.zelfGekozen(it, i) } ?: (Schakel.SITES18 in i.aan && (
+            (domein != null && (Lijsten.achttien.bevat(domein) || Lijsten.extra.bevat(domein) || Woorden.domeinIs18(domein))) ||
+                Woorden.is18(tekst) || paginaDicht(wortel, domein)
+            ))
         if (!dicht) return
         performGlobalAction(GLOBAL_ACTION_BACK)
         blokscherm.toon("This site is blocked", domein ?: "This search is 18+.") {

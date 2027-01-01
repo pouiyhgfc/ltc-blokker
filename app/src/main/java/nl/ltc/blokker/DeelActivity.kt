@@ -1,6 +1,7 @@
 package nl.ltc.blokker
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
@@ -13,20 +14,24 @@ class DeelActivity : Activity() {
         super.onCreate(savedInstanceState)
         val tekst = intent.getStringExtra(Intent.EXTRA_TEXT).orEmpty()
         val site = tekst.split(Regex("\\s+")).firstNotNullOfOrNull { w -> if ("://" in w || "." in w) Domein.uit(w) else null }?.removePrefix("www.")
-        val melding = when {
-            site == null -> "No site found in what you shared"
-            site in gedeeld -> "$site is used by many sites. Add it in LTC Blokker if you're sure."
-            else -> {
-                Opslag.zet { it.copy(sites = it.sites + site) }
-                "$site is blocked"
-            }
+        when {
+            site == null -> klaar("No site found in what you shared")
+            Domein.veelgebruikt(site) -> klaar("$site is used by many sites. Add it in LTC Blokker if you're sure.")
+            // Eerst vragen: met het slot aan kun je het niet meteen terugdraaien, en andere apps kunnen dit scherm ook openen
+            else -> AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+                .setTitle("Block $site?")
+                .setPositiveButton("Block") { _, _ ->
+                    Opslag.zet { it.copy(sites = it.sites + site) }
+                    klaar("$site is blocked")
+                }
+                .setNegativeButton("Cancel", null)
+                .setOnDismissListener { finish() }
+                .show()
         }
-        Toast.makeText(this, melding, Toast.LENGTH_LONG).show()
-        finish()
     }
 
-    private companion object {
-        /** Wie per ongeluk een zoekpagina deelt, wil niet heel Google kwijt zijn. */
-        val gedeeld = setOf("google.com", "google.nl", "share.google", "bing.com", "duckduckgo.com", "youtube.com", "youtu.be", "wa.me", "t.me")
+    private fun klaar(melding: String) {
+        Toast.makeText(this, melding, Toast.LENGTH_LONG).show()
+        finish()
     }
 }

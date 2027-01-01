@@ -37,7 +37,7 @@ class PaginaTest {
     @Test fun `voorlichting, nieuws en islam blijven open`() {
         assertFalse(Pagina.is18(listOf("Seks en porno", "Masturbatie", "Anal sex: is it safe?", "BDSM", "Orgasm", "Naked truth", "Sex education")))
         assertFalse(Pagina.is18(listOf("باب النكاح", "محارم المرأة", "الجماع", "الزنا", "الحيض", "كتاب الطهارة")))
-        assertTrue(Pagina.uitgezonderd("nl.wikipedia.org") && Pagina.uitgezonderd("ntu.edu.tw") && Pagina.uitgezonderd("www.rki.gov.uk"))
+        assertTrue(Pagina.uitgezonderd("nl.wikipedia.org") && Pagina.uitgezonderd("mit.edu.tw") && Pagina.uitgezonderd("www.rki.gov.uk"))
         assertFalse(Pagina.uitgezonderd("chameleon.tv"))
     }
 
