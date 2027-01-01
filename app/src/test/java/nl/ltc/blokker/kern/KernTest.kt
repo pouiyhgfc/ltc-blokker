@@ -204,9 +204,9 @@ class KernTest {
 
     @Test fun `eigen site gaat voor een uitzondering`() {
         val i = Instellingen(sites = setOf("tiktok.com"), uitzonderingen = setOf("tiktok.com", "reddit.com"))
-        assertEquals(true, Regels.zelfGekozen("www.tiktok.com", i))
-        assertEquals(false, Regels.zelfGekozen("reddit.com", i))
-        assertNull(Regels.zelfGekozen("example.com", i))
+        assertEquals(true, Regels.zelfGekozen("www.tiktok.com", i, geen18))
+        assertEquals(false, Regels.zelfGekozen("reddit.com", i, geen18))
+        assertNull(Regels.zelfGekozen("example.com", i, geen18))
     }
 
     @Test fun `onbekende waarden kosten niet alle instellingen`() {
@@ -272,5 +272,30 @@ class KernTest {
             assertTrue(h.bron, Regex("""Quran \d+:\d+|Bukhari \d+|Muslim \d+|Tirmidhi \d+ \(|Ibn al-Qayyim, """).containsMatchIn(h.bron))
         }
         assertEquals(alle.size, alle.map { it.arabisch }.toSet().size)
+    }
+
+    @Test fun `brede uitzondering opent bij een permanent slot geen 18+ sites`() {
+        val is18 = { d: String -> d.endsWith("dmm.co.jp") || d == "stout.gewoon.nl" }
+        val i = Instellingen(slotUren = Regels.PERMANENT, uitzonderingen = setOf("gewoon.nl"))
+        for (d in listOf("co.jp", "com.br", "co.uk", "blogspot.com")) assertFalse(d, Regels.mag(i, Wijziging.Uitzondering(d), is18))
+        assertTrue(Regels.mag(i, Wijziging.Uitzondering("amazon.co.jp"), is18))
+        assertEquals(false, Regels.zelfGekozen("www.gewoon.nl", i, is18))
+        assertEquals(false, Regels.zelfGekozen("nieuws.gewoon.nl", i, is18))
+        assertNull(Regels.zelfGekozen("stout.gewoon.nl", i, is18))
+        // Zonder permanent slot geldt een uitzondering voor de hele site
+        assertEquals(false, Regels.zelfGekozen("stout.gewoon.nl", i.copy(slotUren = 24), is18))
+    }
+
+    @Test fun `na lang wachten heb je een week`() {
+        fun v(uren: Int) = Verzoek(Wijziging.SlotLosser(0), Moment(0, 0, 1), uren)
+        fun na(uren: Int) = Moment(uren * Verzoek.UUR, uren * Verzoek.UUR, 1)
+        assertTrue(v(72).verlopen(na(72 + 25)))
+        assertFalse(v(365 * 24).verlopen(na(365 * 24 + 6 * 24)))
+        assertTrue(v(365 * 24).verlopen(na(365 * 24 + 8 * 24)))
+    }
+
+    @Test fun `hulpsites blijven open`() {
+        for (d in listOf("yourbrainonporn.com", "www.pornhelp.org", "nofap.com")) assertFalse(d, Woorden.domeinIs18(d))
+        assertTrue(Woorden.domeinIs18("freepornsite.com"))
     }
 }

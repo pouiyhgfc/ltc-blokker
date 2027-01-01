@@ -64,8 +64,9 @@ data class Verzoek(val wijziging: Wijziging, val op: Moment, val uren: Int) {
         return uren * UUR - voorbij
     }
 
-    /** Niet binnen een dag toegepast: dan vervalt het, zodat er niet altijd een oude aanvraag klaarstaat. */
-    fun verlopen(nu: Moment) = nogTeWachten(nu) < -24 * UUR
+    /** Niet op tijd toegepast: dan vervalt het, zodat er niet altijd een oude aanvraag klaarstaat. Na lang wachten heb je een week. */
+    val dagenKlaar get() = if (uren > 72) 7 else 1
+    fun verlopen(nu: Moment) = nogTeWachten(nu) < -24 * dagenKlaar * UUR
 
     companion object {
         const val UUR = 3_600_000L
@@ -126,7 +127,7 @@ object Regels {
      * ([is18]) en wat je zelf koos blijft dicht.
      */
     fun mag(i: Instellingen, w: Wijziging, is18: (String) -> Boolean): Boolean = i.slotUren != PERMANENT || when (w) {
-        is Wijziging.Uitzondering -> !is18(w.domein)
+        is Wijziging.Uitzondering -> !is18(w.domein) && !Domein.teBreed(w.domein)
         is Wijziging.NieuweAppGoed -> i.nieuw[w.pakket]?.reden?.startsWith("Play Store:") != true
         is Wijziging.Uitzetten -> w.schakel == Schakel.HERSTEL || w.schakel == Schakel.VPNFILTER
         is Wijziging.AppVrij, is Wijziging.BrowserGoed, is Wijziging.SiteVrij, is Wijziging.SlotLosser -> false
@@ -155,15 +156,19 @@ object Regels {
     fun opruimen(i: Instellingen, nu: Moment) =
         if (i.wachtrij.none { it.verlopen(nu) }) i else i.copy(wachtrij = i.wachtrij.filterNot { it.verlopen(nu) })
 
-    /** Wat je zelf koos gaat voor: eerst je eigen sites, dan je uitzonderingen. Null: daar staat hij niet bij. */
-    fun zelfGekozen(domein: String, i: Instellingen): Boolean? = when {
+    /**
+     * Wat je zelf koos gaat voor: eerst je eigen sites, dan je uitzonderingen. Null: daar staat hij niet bij. Bij een permanent slot
+     * opent een uitzondering voor een hele site geen adressen daaronder die zelf 18+ zijn.
+     */
+    fun zelfGekozen(domein: String, i: Instellingen, is18: (String) -> Boolean): Boolean? = when {
         Domein.valtOnder(domein, i.sites) -> true
-        Domein.valtOnder(domein, i.uitzonderingen) -> false
+        domein.removePrefix("www.") in i.uitzonderingen -> false
+        Domein.valtOnder(domein, i.uitzonderingen) -> if (i.slotUren == PERMANENT && is18(domein)) null else false
         else -> null
     }
 
     fun siteDicht(domein: String, i: Instellingen, lijst18: HashLijst): Boolean =
-        zelfGekozen(domein, i) ?: (Schakel.SITES18 in i.aan && lijst18.bevat(domein))
+        zelfGekozen(domein, i, lijst18::bevat) ?: (Schakel.SITES18 in i.aan && lijst18.bevat(domein))
 }
 
 /** Schermen vol instellingen herkennen waarmee je de blokker kunt uitzetten. */

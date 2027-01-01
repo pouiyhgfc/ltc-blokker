@@ -59,6 +59,7 @@ import nl.ltc.blokker.ui.theme.LtcKleuren
 fun AppsScherm(i: Instellingen, terug: () -> Unit) {
     val context = LocalContext.current
     val losser = losser()
+    val strenger = strenger()
     var zoek by rememberSaveable { mutableStateOf("") }
     val eerst = remember { i.apps }
     val apps by produceState<List<NieuweApps.Companion.App>?>(null) {
@@ -76,7 +77,7 @@ fun AppsScherm(i: Instellingen, terug: () -> Unit) {
                 val dicht = app.pakket in i.apps
                 Rij(
                     Modifier.toggleable(dicht, role = Role.Checkbox) { aan ->
-                        if (aan) Opslag.zet { it.copy(apps = it.apps + app.pakket) } else losser(Wijziging.AppVrij(app.pakket, app.naam))
+                        if (aan) strenger(app.naam) { Opslag.zet { it.copy(apps = it.apps + app.pakket) } } else losser(Wijziging.AppVrij(app.pakket, app.naam))
                     },
                 ) {
                     Icoon(app.pakket)
@@ -118,9 +119,10 @@ private fun Veld(waarde: String, zet: (String) -> Unit, uitleg: String, klaar: (
 @Composable
 fun SitesScherm(i: Instellingen, terug: () -> Unit) {
     val losser = losser()
+    val strenger = strenger()
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 32.dp)) {
         Balk("Your own sites", terug)
-        SiteLijst("Always block", "tiktok.com", i.sites, { d -> Opslag.zet { it.copy(sites = it.sites + d) } }) { losser(Wijziging.SiteVrij(it)) }
+        SiteLijst("Always block", "tiktok.com", i.sites, { d -> strenger(d) { Opslag.zet { it.copy(sites = it.sites + d) } } }) { losser(Wijziging.SiteVrij(it)) }
         SiteLijst("Never block as 18+", "Site blocked by mistake", i.uitzonderingen, { losser(Wijziging.Uitzondering(it)) }) { d ->
             Opslag.zet { it.copy(uitzonderingen = it.uitzonderingen - d) }
         }
@@ -133,8 +135,8 @@ private fun SiteLijst(titel: String, voorbeeld: String, sites: Set<String>, erbi
     var fout by remember { mutableStateOf(false) }
     val voegToe = {
         val d = Domein.uit(tekst)?.removePrefix("www.")
-        fout = d == null
-        if (d != null) {
+        fout = d == null || Domein.teBreed(d)
+        if (d != null && !fout) {
             erbij(d)
             tekst = ""
         }
@@ -144,7 +146,7 @@ private fun SiteLijst(titel: String, voorbeeld: String, sites: Set<String>, erbi
         Box(Modifier.weight(1f)) { Veld(tekst, { tekst = it; fout = false }, voorbeeld, voegToe) }
         Knop("Add", voegToe)
     }
-    if (fout) Text("Enter an address, like tiktok.com", Modifier.padding(start = 4.dp, top = 8.dp), style = MaterialTheme.typography.bodyMedium, color = LtcKleuren.accent)
+    if (fout) Text("Enter the address of one site, like tiktok.com", Modifier.padding(start = 4.dp, top = 8.dp), style = MaterialTheme.typography.bodyMedium, color = LtcKleuren.accent)
     if (sites.isNotEmpty()) {
         Box(Modifier.padding(top = 10.dp)) {
             Vlak {
@@ -174,18 +176,20 @@ fun SlotScherm(i: Instellingen, terug: () -> Unit) {
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { tel++ }
     val beheerder = remember(tel) { Nodig.beheerder(context) }
     val vast = listOf(0, 1, 24, 72)
+    val langSlot = langSlot()
     var dagenOpen by rememberSaveable { mutableStateOf(false) }
     var dagen by rememberSaveable { mutableStateOf("") }
     var vraagPermanent by rememberSaveable { mutableStateOf(false) }
-    val kies = { uren: Int -> if (uren > i.slotUren) Opslag.slotStrenger(uren) else if (uren < i.slotUren) losser(Wijziging.SlotLosser(uren)) }
+    val kies = { uren: Int -> if (uren > i.slotUren) langSlot(uren) { Opslag.slotStrenger(uren) } else if (uren < i.slotUren) losser(Wijziging.SlotLosser(uren)) }
     if (vraagPermanent) {
         AlertDialog(
             onDismissRequest = { vraagPermanent = false },
             title = { Text("Lock permanently?") },
             text = {
                 Text(
-                    "You can never turn off or unblock what is blocked now, and you can't undo this in the app. You can still add more.\n\n" +
-                        "A normal site or app that gets blocked by mistake can still be allowed after 3 days.\n\n" +
+                    "You can never turn off or unblock what you block, now or later, and you can't undo this in the app.\n\n" +
+                        "A normal site or new app that gets blocked by mistake can still be allowed after 3 days. " +
+                        "Browsers the app can't read stay blocked, unless you allow them first.\n\n" +
                         "The only way back is a computer or a factory reset. Try a normal lock for a few days first.",
                 )
             },

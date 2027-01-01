@@ -78,7 +78,7 @@ object Opslag {
         stroom.value = nieuw
     }
 
-    private fun is18(domein: String) = Lijsten.achttien.bevat(domein) || Lijsten.extra.bevat(domein) || Woorden.domeinIs18(domein)
+    fun is18(domein: String) = Lijsten.achttien.bevat(domein) || Lijsten.extra.bevat(domein) || Woorden.domeinIs18(domein)
 
     fun mag(w: Wijziging) = Regels.mag(nu, w, ::is18)
     fun vraag(w: Wijziging) = zet { Regels.vraag(it, w, moment(), ::is18) }

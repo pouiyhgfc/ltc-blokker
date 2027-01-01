@@ -73,7 +73,8 @@ fun HoofdScherm(i: Instellingen, ga: (Scherm) -> Unit) {
     val browsers = remember(tel) { onleesbareBrowsers(context) }
     val filterWerkt = remember(tel, filter) { filterWerkt(context) }
     val losser = losser()
-    fun zet(s: Schakel, aan: Boolean) = if (aan) Opslag.zet { it.copy(aan = it.aan + s) } else losser(Wijziging.Uitzetten(s))
+    val strenger = strenger()
+    fun zet(s: Schakel, aan: Boolean) = if (aan) strenger(s.naam) { Opslag.zet { it.copy(aan = it.aan + s) } } else losser(Wijziging.Uitzetten(s))
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 32.dp)) {
         Text("LTC Blokker", Modifier.padding(start = 4.dp, top = 20.dp, bottom = 14.dp), style = MaterialTheme.typography.headlineMedium)
@@ -228,7 +229,7 @@ private fun Wachtrij(rij: List<Verzoek>) {
         rij.forEach { v ->
             val rest = v.nogTeWachten(nu)
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Row { Tekst(omschrijf(v.wijziging), if (rest > 0) "Possible in ${wachttijd(rest)}" else "Ready now, for one day") }
+                Row { Tekst(omschrijf(v.wijziging), if (rest > 0) "Possible in ${wachttijd(rest)}" else if (v.dagenKlaar == 1) "Ready now, for one day" else "Ready now, for ${v.dagenKlaar} days") }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     StilleKnop("Cancel") { Opslag.annuleer(v) }
                     if (rest <= 0) Knop("Apply") { Opslag.toepassen(v) }

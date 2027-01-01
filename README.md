@@ -152,10 +152,10 @@ Cloudflare then handles the address lookups of your phone. **No internet on hote
 Finish all the steps above first and test the app for a day. The lock also closes the settings pages that can turn off or uninstall the blocker, so you can't reach App info any more.
 
 - **Lock your blocks:** choose how long turning something off takes: 1 hour, 24 hours, 3 days or your own number of days (up to 365). Making it stricter always works right away.
-- **Permanent:** your blocks can't be turned off in the app any more, ever. You can still add more. A normal site or app that was blocked by mistake can be allowed after 3 days, unless it is rated or listed as 18+. The only way back is a computer or a factory reset, so try a normal lock for a few days first.
+- **Permanent:** you can't turn off or unblock anything you block, now or later. The app asks first when you add something. What you can still do, after 3 days: allow a normal site or new app that was blocked by mistake, and turn off **VPN filter** and **Automatic repair**. Sites and apps that are rated or listed as 18+ stay closed, and so do browsers the app can't read, so allow your own browser first. The only way back is a computer or a factory reset. Try a normal lock for a few days first.
 - **Prevent uninstalling:** makes the app a device admin, so it can't be removed right away.
 
-**Want to uninstall?** This works with every lock except the permanent one. Turn off the lock in the app, wait until the time is over, and tap **Apply**. Then turn off LTC Blokker under device admin apps in Settings, and uninstall it. Your settings are removed with the app.
+**Want to uninstall?** This works with every lock except the permanent one. Turn off the lock in the app, wait until the time is over, and tap **Apply**. You have 1 day for that, or 7 days with a lock of more than 3 days. Then turn off LTC Blokker under device admin apps in Settings, and uninstall it. Your settings are removed with the app.
 
 The lock recognises settings pages in English and Dutch. In other languages it is easier to get around.
 

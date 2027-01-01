@@ -12,4 +12,5 @@
         <item name="android:statusBarColor">@color/zwart</item>
         <item name="android:navigationBarColor">@color/zwart</item>
     </style>
+    <string name="beheer_uitleg">This keeps LTC Blokker on your phone. It uses no other admin rights.</string>
 </resources>

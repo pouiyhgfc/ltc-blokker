@@ -26,6 +26,7 @@ import nl.ltc.blokker.kern.Pagina
 import nl.ltc.blokker.kern.Regels
 import nl.ltc.blokker.kern.Schakel
 import nl.ltc.blokker.kern.Woorden
+import nl.ltc.blokker.ui.Nodig
 
 /** Kijkt welke app of welk onderdeel open is en grijpt in. Er wordt niets bewaard of verstuurd van wat er op het scherm staat. */
 class WachtDienst : AccessibilityService() {
@@ -163,7 +164,9 @@ class WachtDienst : AccessibilityService() {
                 val naam = getString(R.string.app_name)
                 val dicht = if (pakket in startschermen) Bewaking.isVerwijdervraag(t, naam)
                 else Bewaking.isGevaarlijk(t, naam, getString(R.string.dienst_herken), eigenDns(this) == Bewaking.GEZINS_DNS && internetWerkt(this))
-                if (dicht) terug(pakket, "The lock is on. Change this in LTC Blokker.")
+                // Onze eigen vraag om beheerder te worden noemt de app ook, met een knop om te verwijderen ernaast
+                val beheervraag = !Nodig.beheerder(this) && t.any { it.contains(getString(R.string.beheer_uitleg)) }
+                if (dicht && !beheervraag) terug(pakket, "The lock is on. Change this in LTC Blokker.")
             }
         }
     }
@@ -193,7 +196,7 @@ class WachtDienst : AccessibilityService() {
         val tekst = balk.text?.toString() ?: balk.contentDescription?.toString() ?: teksten(balk).joinToString(" ")
         val i = Opslag.nu
         val domein = Domein.uit(tekst)
-        val dicht = domein?.let { Regels.zelfGekozen(it, i) } ?: (Schakel.SITES18 in i.aan && (
+        val dicht = domein?.let { Regels.zelfGekozen(it, i, Opslag::is18) } ?: (Schakel.SITES18 in i.aan && (
             (domein != null && (Lijsten.achttien.bevat(domein) || Lijsten.extra.bevat(domein) || Woorden.domeinIs18(domein))) ||
                 Woorden.is18(tekst) || paginaDicht(wortel, domein)
             ))

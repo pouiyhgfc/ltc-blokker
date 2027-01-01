@@ -31,4 +31,4 @@ GPL-3.0, want er zit werk uit GPL-3.0-projecten in (zie `referenties.md`).
 
 ## Uitgeven
 1. Hoog `LTC_BUILD_NUMBER` op en bouw met de echte sleutel. Controleer de handtekening met `apksigner verify --print-certs` (SHA-256 begint met 3a4d7480).
-2. Zet `LTC-Blokker.apk` en `uitgave.txt` (eerste regel het versienummer, daarna wat er nieuw is) op de branch `uitgave`. De workflow `uitgave.yml` maakt er een release van.
+2. Maak de branch `uitgave` vanaf `main`, want de workflow moet er zelf ook op staan. Zet `LTC-Blokker.apk` en `uitgave.txt` (eerste regel het versienummer, daarna wat er nieuw is) erop en push. De workflow `uitgave.yml` maakt er een release van.

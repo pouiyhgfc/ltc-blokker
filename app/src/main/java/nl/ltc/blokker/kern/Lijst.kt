@@ -29,6 +29,12 @@ object Domein {
     /** Wie per ongeluk een zoekpagina deelt, wil niet heel Google of de Play Store kwijt zijn. */
     fun veelgebruikt(domein: String) = google.matches(domein) || valtOnder(domein, gedeeld)
 
+    private val achtervoegsel = Regex("""(co|com|org|net|gov|edu|ac|or|ne|go|gob)\.[a-z]{2}""")
+    private val verzamel = setOf("blogspot.com", "wordpress.com", "github.io", "web.app", "pages.dev", "netlify.app", "vercel.app", "weebly.com")
+
+    /** Hier vallen duizenden losse sites onder, zoals co.uk of blogspot.com. */
+    fun teBreed(domein: String) = achtervoegsel.matches(domein) || domein in verzamel
+
     fun valtOnder(domein: String, lijst: Set<String>) = lijst.isNotEmpty() && metOuders(domein).any { it in lijst }
 }
 

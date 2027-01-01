@@ -50,7 +50,9 @@ object Melding {
 
     fun status(c: Context, aan: Boolean = WachtDienst.actief.value): Notification {
         beheer(c).createNotificationChannel(NotificationChannel("status", "Blocker status", NotificationManager.IMPORTANCE_LOW))
-        return basis(c, "status").setContentTitle(if (aan) "Blocker is on" else "Blocker is not running").setOngoing(true).build()
+        val klaar = Opslag.nu.wachtrij.any { it.nogTeWachten(Opslag.moment()) <= 0 }
+        return basis(c, "status").setContentTitle(if (aan) "Blocker is on" else "Blocker is not running")
+            .setContentText(if (klaar) "Something you asked for is ready. Tap to see it." else null).setOngoing(true).build()
     }
 
     fun toonStatus(c: Context, aan: Boolean) = beheer(c).notify(STATUS, status(c, aan))

@@ -12,6 +12,10 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.remember
+import androidx.compose.material3.Text
+import androidx.compose.material3.AlertDialog
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,7 +36,15 @@ fun LtcApp() {
     var scherm by rememberSaveable { mutableStateOf(Scherm.HOOFD) }
     val i by Opslag.instellingen.collectAsStateWithLifecycle()
     BackHandler(scherm != Scherm.HOOFD) { scherm = Scherm.HOOFD }
-    CompositionLocalProvider(LocalContentColor provides LtcKleuren.tekst, LocalTextStyle provides MaterialTheme.typography.bodyLarge) {
+    var vraag by remember { mutableStateOf<Vraag?>(null) }
+    vraag?.let { v ->
+        AlertDialog(
+            onDismissRequest = { vraag = null }, title = { Text(v.titel) }, text = { Text(v.uitleg) },
+            confirmButton = { StilleKnop(v.knop) { vraag = null; v.actie() } }, dismissButton = { Knop("Cancel") { vraag = null } },
+            containerColor = LtcKleuren.vlak3, textContentColor = LtcKleuren.tekst,
+        )
+    }
+    CompositionLocalProvider(LokaleVraag provides { vraag = it }, LocalContentColor provides LtcKleuren.tekst, LocalTextStyle provides MaterialTheme.typography.bodyLarge) {
         Box(Modifier.fillMaxSize().background(LtcKleuren.vlak0).windowInsetsPadding(WindowInsets.safeDrawing)) {
             when (scherm) {
                 Scherm.HOOFD -> HoofdScherm(i) { scherm = it }
@@ -42,6 +54,29 @@ fun LtcApp() {
                 Scherm.SLOT -> SlotScherm(i) { scherm = Scherm.HOOFD }
             }
         }
+    }
+}
+
+/** Een nieuwe blokkade bij een permanent slot is voorgoed. Daarom dan eerst een vraag, want een verkeerde tik is zo gemaakt. */
+private class Vraag(val titel: String, val uitleg: String, val knop: String, val actie: () -> Unit)
+private val LokaleVraag = staticCompositionLocalOf<(Vraag) -> Unit> { { } }
+
+@Composable
+fun strenger(): (String, () -> Unit) -> Unit {
+    val stel = LokaleVraag.current
+    return { wat, actie ->
+        if (Opslag.nu.slotUren != Regels.PERMANENT) actie()
+        else stel(Vraag("Block $wat permanently?", "Your lock is permanent, so you can't turn this off any more.", "Block permanently", actie))
+    }
+}
+
+/** Een slot van meer dan drie dagen eerst laten bevestigen: 300 in plaats van 30 is snel getypt. */
+@Composable
+fun langSlot(): (Int, () -> Unit) -> Unit {
+    val stel = LokaleVraag.current
+    return { uren, actie ->
+        if (uren <= 72) actie()
+        else stel(Vraag("Wait ${duur(uren)}?", "From now on, turning something off takes ${duur(uren)}. You can't make this shorter without waiting that long.", "Lock for ${duur(uren)}", actie))
     }
 }
 

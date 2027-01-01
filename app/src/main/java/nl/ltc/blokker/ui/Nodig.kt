@@ -155,7 +155,7 @@ object Nodig {
 
     fun beheerVragen(c: Context): Intent = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN)
         .putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, BeheerOntvanger.naam(c))
-        .putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, "This keeps ${c.getString(R.string.app_name)} from being uninstalled right away. The app uses no other admin rights.")
+        .putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, c.getString(R.string.beheer_uitleg))
 
     fun open(c: Context, intent: Intent) {
         try {
