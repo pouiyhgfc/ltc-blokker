@@ -15,7 +15,7 @@ android {
         minSdk = 33
         targetSdk = 36
         versionCode = bouwNummer
-        versionName = "0.4.$bouwNummer"
+        versionName = "0.5.$bouwNummer"
     }
 
     // De echte sleutel staat niet in de repo. Zonder sleutel bouw je een testversie met de standaardsleutel van Android Studio;

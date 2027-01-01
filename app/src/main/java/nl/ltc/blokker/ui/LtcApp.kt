@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import nl.ltc.blokker.data.Opslag
+import nl.ltc.blokker.kern.Regels
 import nl.ltc.blokker.kern.Wijziging
 import nl.ltc.blokker.ui.theme.LtcKleuren
 
@@ -49,9 +50,14 @@ fun LtcApp() {
 fun losser(): (Wijziging) -> Unit {
     val context = LocalContext.current
     return { w ->
-        val uren = Opslag.nu.slotUren
+        val uren = Regels.wachtUren(Opslag.nu)
+        val melding = when {
+            uren == 0 -> null
+            Opslag.mag(w) -> "Possible in ${duur(uren)}. You'll find it at the top of the main screen."
+            else -> "The lock is permanent. This can't be turned off any more."
+        }
         Opslag.vraag(w)
-        if (uren > 0) Toast.makeText(context, "Possible in ${duur(uren)}. You'll find it at the top of the main screen.", Toast.LENGTH_LONG).show()
+        melding?.let { Toast.makeText(context, it, Toast.LENGTH_LONG).show() }
     }
 }
 

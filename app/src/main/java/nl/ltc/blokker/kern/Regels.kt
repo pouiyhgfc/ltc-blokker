@@ -32,11 +32,13 @@ data class Instellingen(
     val nieuw: Map<String, NieuweApp> = emptyMap(),
     /** Apps die al gecontroleerd zijn of er al stonden. Null: nog nooit gekeken. */
     val bekend: Set<String>? = null,
-    /** Zoveel uur wachten voordat iets losser mag. 0: geen slot. */
+    /** Zoveel uur wachten voordat iets losser mag. 0: geen slot. [Regels.PERMANENT]: nooit meer. */
     val slotUren: Int = 0,
     val wachtrij: List<Verzoek> = emptyList(),
     /** Browsers zonder leesbare adresbalk die toch open mogen. */
     val browsersGoed: Set<String> = emptySet(),
+    /** Een vers, hadith of uitspraak op het blokscherm en het beginscherm. */
+    val herinneringen: Boolean = true,
 ) {
     val sitesDicht get() = Schakel.SITES18 in aan || sites.isNotEmpty()
     val filterNodig get() = sitesDicht && Schakel.VPNFILTER in aan
@@ -112,15 +114,41 @@ sealed interface Wijziging {
 }
 
 object Regels {
-    /** Zonder slot meteen, met slot in de wachtrij. Twee keer vragen begint niet opnieuw. */
-    fun vraag(i: Instellingen, w: Wijziging, nu: Moment): Instellingen = when {
-        i.slotUren == 0 -> w.toepassen(i)
-        i.wachtrij.any { it.wijziging == w } -> i
-        else -> i.copy(wachtrij = i.wachtrij + Verzoek(w, nu, i.slotUren))
+    const val PERMANENT = Int.MAX_VALUE
+
+    /** Zo lang duurt het herstellen van een vergissing als het slot permanent is. */
+    private const val VERGISSING_UREN = 72
+
+    fun wachtUren(i: Instellingen) = if (i.slotUren == PERMANENT) VERGISSING_UREN else i.slotUren
+
+    /**
+     * Met een permanent slot kan alleen een vergissing nog terug: een gewone site of app die per ongeluk dicht zit. Wat echt 18+ is
+     * ([is18]) en wat je zelf koos blijft dicht.
+     */
+    fun mag(i: Instellingen, w: Wijziging, is18: (String) -> Boolean): Boolean = i.slotUren != PERMANENT || when (w) {
+        is Wijziging.Uitzondering -> !is18(w.domein)
+        is Wijziging.NieuweAppGoed -> i.nieuw[w.pakket]?.reden?.startsWith("Play Store:") != true
+        is Wijziging.Uitzetten -> w.schakel == Schakel.HERSTEL || w.schakel == Schakel.VPNFILTER
+        is Wijziging.AppVrij, is Wijziging.BrowserGoed, is Wijziging.SiteVrij, is Wijziging.SlotLosser -> false
     }
 
-    fun toepassen(i: Instellingen, v: Verzoek, nu: Moment): Instellingen =
-        if (v !in i.wachtrij || v.nogTeWachten(nu) > 0) i else v.wijziging.toepassen(i.copy(wachtrij = i.wachtrij - v))
+    /** Zonder slot meteen, met slot in de wachtrij. Twee keer vragen begint niet opnieuw. */
+    fun vraag(i: Instellingen, w: Wijziging, nu: Moment, is18: (String) -> Boolean): Instellingen = when {
+        i.slotUren == 0 -> w.toepassen(i)
+        !mag(i, w, is18) || i.wachtrij.any { it.wijziging == w } -> i
+        else -> i.copy(wachtrij = i.wachtrij + Verzoek(w, nu, wachtUren(i)))
+    }
+
+    fun toepassen(i: Instellingen, v: Verzoek, nu: Moment, is18: (String) -> Boolean): Instellingen =
+        if (v !in i.wachtrij || v.nogTeWachten(nu) > 0 || !mag(i, v.wijziging, is18)) i
+        else v.wijziging.toepassen(i.copy(wachtrij = i.wachtrij - v))
+
+    /** Het slot strenger zetten. Wordt het permanent, dan vervallen de aanvragen die dan niet meer mogen. */
+    fun slotStrenger(i: Instellingen, uren: Int, is18: (String) -> Boolean): Instellingen {
+        if (uren <= i.slotUren) return i
+        val nieuw = i.copy(slotUren = uren)
+        return nieuw.copy(wachtrij = nieuw.wachtrij.filter { mag(nieuw, it.wijziging, is18) })
+    }
 
     fun annuleer(i: Instellingen, v: Verzoek) = i.copy(wachtrij = i.wachtrij - v)
 

@@ -20,6 +20,7 @@ import nl.ltc.blokker.dienst.WaakDienst
 import nl.ltc.blokker.dienst.eigenDns
 import nl.ltc.blokker.kern.Bewaking
 import nl.ltc.blokker.kern.Instellingen
+import nl.ltc.blokker.kern.Regels
 import nl.ltc.blokker.kern.Schakel
 
 /** Een stap die in Android zelf geregeld moet worden voordat alles werkt. */
@@ -134,7 +135,11 @@ object Nodig {
                 "Don't pause this app",
                 (if (xiaomi) "In App info, turn off Pause app activity if unused. Also set Battery saver to No restrictions."
                 else "In App info, turn off Pause app activity if unused.") +
-                    if (i.slotUren > 0) " The lock keeps App info closed, so turn the lock off first." else "",
+                    when (i.slotUren) {
+                        0 -> ""
+                        Regels.PERMANENT -> " The permanent lock keeps App info closed, so this can't be done any more."
+                        else -> " The lock keeps App info closed, so turn the lock off first."
+                    },
                 "App info", eigenPagina, gedaan = it,
             )
         }

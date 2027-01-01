@@ -19,6 +19,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.MaterialTheme
@@ -50,6 +51,7 @@ import nl.ltc.blokker.data.NieuweApps
 import nl.ltc.blokker.data.Opslag
 import nl.ltc.blokker.kern.Domein
 import nl.ltc.blokker.kern.Instellingen
+import nl.ltc.blokker.kern.Regels
 import nl.ltc.blokker.kern.Wijziging
 import nl.ltc.blokker.ui.theme.LtcKleuren
 
@@ -158,12 +160,40 @@ private fun SiteLijst(titel: String, voorbeeld: String, sites: Set<String>, erbi
 }
 
 @Composable
+private fun Keuze(titel: String, uitleg: String?, gekozen: Boolean, klik: () -> Unit) =
+    Rij(Modifier.selectable(gekozen, role = Role.RadioButton, onClick = klik)) {
+        Tekst(titel, uitleg)
+        RadioButton(gekozen, null)
+    }
+
+@Composable
 fun SlotScherm(i: Instellingen, terug: () -> Unit) {
     val context = LocalContext.current
     val losser = losser()
     var tel by remember { mutableIntStateOf(0) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { tel++ }
     val beheerder = remember(tel) { Nodig.beheerder(context) }
+    val vast = listOf(0, 1, 24, 72)
+    var dagenOpen by rememberSaveable { mutableStateOf(false) }
+    var dagen by rememberSaveable { mutableStateOf("") }
+    var vraagPermanent by rememberSaveable { mutableStateOf(false) }
+    val kies = { uren: Int -> if (uren > i.slotUren) Opslag.slotStrenger(uren) else if (uren < i.slotUren) losser(Wijziging.SlotLosser(uren)) }
+    if (vraagPermanent) {
+        AlertDialog(
+            onDismissRequest = { vraagPermanent = false },
+            title = { Text("Lock permanently?") },
+            text = {
+                Text(
+                    "You can never turn off or unblock what is blocked now, and you can't undo this in the app. You can still add more.\n\n" +
+                        "A normal site or app that gets blocked by mistake can still be allowed after 3 days.\n\n" +
+                        "The only way back is a computer or a factory reset. Try a normal lock for a few days first.",
+                )
+            },
+            confirmButton = { StilleKnop("Lock permanently") { vraagPermanent = false; Opslag.slotStrenger(Regels.PERMANENT) } },
+            dismissButton = { Knop("Cancel") { vraagPermanent = false } },
+            containerColor = LtcKleuren.vlak3, textContentColor = LtcKleuren.tekst,
+        )
+    }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 32.dp)) {
         Balk("Lock", terug)
         Text(
@@ -171,15 +201,29 @@ fun SlotScherm(i: Instellingen, terug: () -> Unit) {
             Modifier.padding(4.dp, 4.dp, 4.dp, 14.dp), style = MaterialTheme.typography.bodyMedium, color = LtcKleuren.neutraal,
         )
         Vlak {
-            listOf(0, 1, 24, 72).forEach { uren ->
-                Rij(
-                    Modifier.selectable(i.slotUren == uren, role = Role.RadioButton) {
-                        if (uren > i.slotUren) Opslag.zet { it.copy(slotUren = uren) } else if (uren < i.slotUren) losser(Wijziging.SlotLosser(uren))
-                    },
-                ) {
-                    Tekst(if (uren == 0) "No lock" else "Wait ${duur(uren)}")
-                    RadioButton(i.slotUren == uren, null)
+            vast.forEach { uren ->
+                Keuze(if (uren == 0) "No lock" else "Wait ${duur(uren)}", null, i.slotUren == uren) { kies(uren) }
+            }
+            val eigen = i.slotUren !in vast && i.slotUren != Regels.PERMANENT
+            Keuze("Your own number of days", if (eigen) "Wait ${duur(i.slotUren)}" else null, eigen) { dagenOpen = !dagenOpen }
+            if (dagenOpen) {
+                Row(Modifier.padding(16.dp, 0.dp, 16.dp, 14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    OutlinedTextField(
+                        dagen, { t -> dagen = t.filter { it.isDigit() }.take(3) }, Modifier.weight(1f),
+                        placeholder = { Text("1 to 365 days") }, singleLine = true, shape = RoundedCornerShape(16.dp),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
+                    )
+                    Knop("Set") {
+                        dagen.toIntOrNull()?.takeIf { it in 1..365 }?.let {
+                            kies(it * 24)
+                            dagen = ""
+                            dagenOpen = false
+                        }
+                    }
                 }
+            }
+            Keuze("Permanent", "Your blocks can't be turned off any more", i.slotUren == Regels.PERMANENT) {
+                if (i.slotUren != Regels.PERMANENT) vraagPermanent = true
             }
         }
         Kop("Prevent uninstalling")

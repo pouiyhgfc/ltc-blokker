@@ -10,8 +10,11 @@ import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import nl.ltc.blokker.R
+import nl.ltc.blokker.data.Herinneringen
+import nl.ltc.blokker.data.Opslag
 
 /** Het scherm over een geblokkeerde app of site. Een gewone weergave: vanuit een dienst is dat het lichtst en betrouwbaarst. */
 class Blokscherm(private val dienst: AccessibilityService) {
@@ -48,22 +51,39 @@ class Blokscherm(private val dienst: AccessibilityService) {
         val kolom = LinearLayout(dienst).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
+            setPadding(0, dp(32), 0, dp(24))
+        }
+        val geheel = LinearLayout(dienst).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
             setBackgroundColor(Color.BLACK)
-            setPadding(dp(32), dp(32), dp(32), dp(32))
+            setPadding(dp(32), dp(24), dp(32), dp(56))
             // Houdt aanrakingen tegen voor wat eronder ligt
             isClickable = true
+            // De knop blijft in beeld, ook als de tekst lang is of de letters groot staan
+            addView(
+                ScrollView(dienst).apply { isFillViewport = true; addView(kolom) },
+                LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f),
+            )
         }
-        fun tekst(t: String, maat: Float, kleur: Int, lettertype: Int, onder: Int) = TextView(dienst).apply {
+        fun tekst(t: String, maat: Float, kleur: Int, lettertype: Int?, onder: Int) = TextView(dienst).apply {
             text = t
             textSize = maat
             setTextColor(kleur)
-            typeface = letter(lettertype)
+            lettertype?.let { typeface = letter(it) }
             gravity = Gravity.CENTER
             kolom.addView(this, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(onder) })
         }
         tekst(titel, 26f, 0xFFEDEDED.toInt(), R.font.figtree_bold, 10)
-        tekst(uitleg, 16f, 0xFF9E9EA3.toInt(), R.font.figtree_medium, 32)
-        kolom.addView(
+        tekst(uitleg, 16f, 0xFF9E9EA3.toInt(), R.font.figtree_medium, 36)
+        if (Opslag.nu.herinneringen) {
+            val h = Herinneringen.willekeurig(dienst)
+            // Het lettertype van Android zelf: Figtree heeft geen Arabisch
+            tekst(h.arabisch, 24f, 0xFFEDEDED.toInt(), null, 14).apply { textDirection = View.TEXT_DIRECTION_RTL; setLineSpacing(0f, 1.25f) }
+            tekst(h.vertaling, 17f, 0xFFEDEDED.toInt(), R.font.figtree_medium, 8)
+            tekst(h.bron, 14f, 0xFFE8925A.toInt(), R.font.figtree_semibold, 0)
+        }
+        geheel.addView(
             TextView(dienst).apply {
                 text = "Back"
                 textSize = 16f
@@ -76,6 +96,6 @@ class Blokscherm(private val dienst: AccessibilityService) {
             },
             LinearLayout.LayoutParams(dp(180), LinearLayout.LayoutParams.WRAP_CONTENT),
         )
-        return kolom
+        return geheel
     }
 }

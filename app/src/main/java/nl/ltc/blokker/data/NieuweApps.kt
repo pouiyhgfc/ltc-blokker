@@ -73,6 +73,7 @@ class NieuweApps(private val context: Context) : LauncherApps.Callback() {
                     }
                 }
             }
+            mislukt.keys.retainAll(Opslag.nu.nieuw.keys)
             Opslag.nu.nieuw.filter { (p, a) -> p !in gepland && (a.reden == CONTROLE || a.reden == GEEN_INTERNET) }.forEach { (pakket, app) -> beoordeel(pakket, app) }
         } catch (e: Exception) {
             Log.e("LTC", "Nieuwe apps nakijken mislukt", e)
@@ -108,14 +109,14 @@ class NieuweApps(private val context: Context) : LauncherApps.Callback() {
             mislukt -= pakket
             return
         }
-        // Steeds wat langer wachten, tot hooguit tien minuten
+        // Steeds wat langer wachten, tot hooguit drie minuten: is er weer internet, dan moet de app snel open
         val keer = (mislukt[pakket] ?: 0) + 1
         mislukt[pakket] = keer
         gepland += pakket
         werk.schedule({
             gepland -= pakket
             if (pakket in Opslag.nu.nieuw) beoordeel(pakket, app)
-        }, minOf(keer, 10).toLong(), TimeUnit.MINUTES)
+        }, minOf(keer, 3).toLong(), TimeUnit.MINUTES)
     }
 
     companion object {

@@ -125,7 +125,7 @@ class WachtDienst : AccessibilityService() {
         val i = Opslag.nu
         if (blokscherm.open || rust() || (i.apps.isEmpty() && i.nieuw.isEmpty() && !i.sitesDicht)) return
         val onleesbaar = browsers()
-        val pakket = zichtbareApps().firstOrNull { it != packageName && it !in onmisbaar && (i.appDicht(it) || (it in onleesbaar && i.browserDicht(it, FilterDienst.actief.value))) } ?: return
+        val pakket = zichtbareApps().firstOrNull { it != packageName && it !in onmisbaar && (i.appDicht(it) || (it in onleesbaar && i.browserDicht(it, filterWerkt(this)))) } ?: return
         val nieuw = if (pakket in i.apps) null else i.nieuw[pakket]
         val naam = nieuw?.naam ?: try {
             packageManager.getApplicationLabel(packageManager.getApplicationInfo(pakket, 0)).toString()

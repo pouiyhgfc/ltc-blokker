@@ -13,6 +13,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class KernTest {
+    private val geen18 = { _: String -> false }
     private val lijst = HashLijst.van(ByteBuffer.wrap(File("src/main/assets/achttien.bin").readBytes()))
     private val doh = HashLijst.van(ByteBuffer.wrap(File("src/main/assets/doh.bin").readBytes()))
 
@@ -70,14 +71,14 @@ class KernTest {
 
     @Test fun `zonder slot meteen en met slot pas na wachten`() {
         val w = Wijziging.Uitzetten(Schakel.SITES18)
-        assertFalse(Schakel.SITES18 in Regels.vraag(Instellingen(), w, nu).aan)
-        var i = Regels.vraag(Instellingen(slotUren = 24), w, nu)
+        assertFalse(Schakel.SITES18 in Regels.vraag(Instellingen(), w, nu, geen18).aan)
+        var i = Regels.vraag(Instellingen(slotUren = 24), w, nu, geen18)
         assertTrue(Schakel.SITES18 in i.aan)
         // Nog eens vragen begint niet opnieuw en geeft geen tweede regel
-        assertEquals(i, Regels.vraag(i, w, na(5.0)))
+        assertEquals(i, Regels.vraag(i, w, na(5.0), geen18))
         val v = i.wachtrij.single()
-        assertEquals(i, Regels.toepassen(i, v, na(23.9)))
-        i = Regels.toepassen(i, v, na(24.0))
+        assertEquals(i, Regels.toepassen(i, v, na(23.9), geen18))
+        i = Regels.toepassen(i, v, na(24.0), geen18)
         assertFalse(Schakel.SITES18 in i.aan)
         assertTrue(i.wachtrij.isEmpty())
     }
@@ -104,7 +105,7 @@ class KernTest {
 
     @Test fun `instellingen gaan heel over en weer`() {
         var i = Instellingen(apps = setOf("a"), nieuw = mapOf("b" to NieuweApp("B", "r")), slotUren = 1, bekend = setOf("c"))
-        for (w in listOf(Wijziging.AppVrij("a", "A"), Wijziging.NieuweAppGoed("b", "B"), Wijziging.SiteVrij("x.nl"), Wijziging.Uitzondering("y.nl"), Wijziging.SlotLosser(0), Wijziging.Uitzetten(Schakel.REELS))) i = Regels.vraag(i, w, nu)
+        for (w in listOf(Wijziging.AppVrij("a", "A"), Wijziging.NieuweAppGoed("b", "B"), Wijziging.SiteVrij("x.nl"), Wijziging.Uitzondering("y.nl"), Wijziging.SlotLosser(0), Wijziging.Uitzetten(Schakel.REELS))) i = Regels.vraag(i, w, nu, geen18)
         assertEquals(i, Json.decodeFromString<Instellingen>(Json.encodeToString(Instellingen.serializer(), i)))
         assertEquals(6, i.wachtrij.size)
     }
@@ -227,5 +228,49 @@ class KernTest {
     @Test fun `delen blokkeert geen sites die iedereen nodig heeft`() {
         for (d in listOf("google.com", "google.com.tw", "google.co.uk", "play.google.com", "maps.app.goo.gl", "m.youtube.com", "t.me")) assertTrue(d, Domein.veelgebruikt(d))
         for (d in listOf("tiktok.com", "notgoogle.com", "google.evil-site.com", "reddit.com")) assertFalse(d, Domein.veelgebruikt(d))
+    }
+
+    @Test fun `permanent slot laat alleen vergissingen terugdraaien`() {
+        val nu = Moment(0, 0, 1)
+        val later = Moment(72 * Verzoek.UUR, 72 * Verzoek.UUR, 1)
+        val is18 = { d: String -> d == "stout.com" }
+        val open = Instellingen(
+            apps = setOf("a"), sites = setOf("tiktok.com"), slotUren = 24,
+            nieuw = mapOf("bank" to NieuweApp("Bank", "Not in the Play Store"), "stout" to NieuweApp("Stout", "Play Store: PEGI 18")),
+        )
+        // Een aanvraag die al liep telt niet meer als het slot daarna permanent wordt
+        val metVraag = Regels.vraag(Regels.vraag(open, Wijziging.AppVrij("a", "A"), nu, is18), Wijziging.Uitzondering("gewoon.nl"), nu, is18)
+        val i = Regels.slotStrenger(metVraag, Regels.PERMANENT, is18)
+        assertEquals(listOf<Wijziging>(Wijziging.Uitzondering("gewoon.nl")), i.wachtrij.map { it.wijziging })
+        val nooit = listOf(
+            Wijziging.AppVrij("a", "A"), Wijziging.SiteVrij("tiktok.com"), Wijziging.SlotLosser(0), Wijziging.SlotLosser(72), Wijziging.BrowserGoed("b", "B"),
+            Wijziging.Uitzondering("stout.com"), Wijziging.NieuweAppGoed("stout", "Stout"),
+        ) + Schakel.entries.filter { it != Schakel.HERSTEL && it != Schakel.VPNFILTER }.map { Wijziging.Uitzetten(it) }
+        for (w in nooit) assertEquals("$w", i, Regels.vraag(i, w, nu, is18))
+        // Een vergissing kan na drie dagen wel
+        val bank = Regels.vraag(i.copy(wachtrij = emptyList()), Wijziging.NieuweAppGoed("bank", "Bank"), nu, is18)
+        assertEquals(bank, Regels.toepassen(bank, bank.wachtrij.single(), Moment(1, 1, 1), is18))
+        assertFalse("bank" in Regels.toepassen(bank, bank.wachtrij.single(), later, is18).nieuw)
+        // Losser zetten kan nooit via de weg voor strenger
+        assertEquals(i, Regels.slotStrenger(i, 24, is18))
+        assertEquals(i, Inlezen.lees(Inlezen.schrijf(i)))
+    }
+
+    @Test fun `eigen aantal dagen wacht ook echt zo lang`() {
+        val i = Regels.slotStrenger(Instellingen(apps = setOf("a")), 30 * 24, geen18)
+        val v = Regels.vraag(i, Wijziging.AppVrij("a", "A"), Moment(0, 0, 1), geen18)
+        assertTrue(v.wachtrij.single().nogTeWachten(Moment(29 * 24 * Verzoek.UUR, 29 * 24 * Verzoek.UUR, 1)) > 0)
+        assertEquals(0, v.wachtrij.single().nogTeWachten(Moment(720 * Verzoek.UUR, 720 * Verzoek.UUR, 1)))
+    }
+
+    @Test fun `elke herinnering heeft arabisch, vertaling en bron`() {
+        val alle = Herinnering.lees(File("src/main/assets/herinneringen.tsv").readText())
+        assertTrue(alle.size >= 25)
+        for (h in alle) {
+            assertTrue(h.bron, h.arabisch.any { it in '\u0621'..'\u064a' } && h.arabisch.none { it in 'a'..'z' })
+            assertTrue(h.bron, h.vertaling.length > 20)
+            assertTrue(h.bron, Regex("""Quran \d+:\d+|Bukhari \d+|Muslim \d+|Tirmidhi \d+ \(|Ibn al-Qayyim, """).containsMatchIn(h.bron))
+        }
+        assertEquals(alle.size, alle.map { it.arabisch }.toSet().size)
     }
 }

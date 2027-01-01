@@ -12,7 +12,9 @@ A free Android app that blocks what you choose: apps, 18+ sites, new 18+ apps an
 | **New 18+ apps** | Looks up the age rating in the Play Store. Apps rated 18+ stay closed |
 | **Your own sites** | Add them in the app, or share a page from your browser to LTC Blokker |
 
-You can also turn on a **lock**: then turning something off takes 1 hour, 24 hours or 3 days.
+You can also turn on a **lock**: then turning something off takes 1 hour, 24 hours, 3 days or your own number of days. Or make it permanent.
+
+**Islamic reminders:** the block screen shows a short verse, hadith or saying of Ibn al-Qayyim, in Arabic and English and with its source. You can turn this off.
 
 ## Contents
 
@@ -134,7 +136,7 @@ The app reads the address bar of your browser. Private DNS also covers 18+ sites
 2. Choose the option with a hostname (*Private DNS provider hostname*).
 3. Enter `family.cloudflare-dns.com` and save.
 
-Cloudflare then handles the address lookups of your phone. **No internet on hotel or school Wi-Fi?** Some networks block this. Set Private DNS to **Automatic** while you are there.
+Cloudflare then handles the address lookups of your phone. **No internet on hotel or school Wi-Fi?** Some networks block this. Set Private DNS to **Automatic** while you are there. That also works with the lock on, as long as the phone has no working internet.
 
 **Want it stricter?** Turn on **VPN filter** in the app. It covers every browser and app, but you can't use another VPN at the same time. Set Private DNS to **Automatic** if you use it.
 
@@ -143,16 +145,17 @@ Cloudflare then handles the address lookups of your phone. **No internet on hote
 - **Blocked apps:** tick the apps you want closed.
 - **Scrolling:** turn on Spotlight, Stories, Reels or Shorts. *Snapchat Stories* may also close photos in your chats.
 - **18+ sites:** on by default. It recognises Chrome, Firefox, Edge, Brave, Opera, Vivaldi and Samsung Internet. Browsers it can't read are blocked until you allow them.
-- **Your own sites:** add an address. Is a normal site blocked by mistake? Add it under **Never block as 18+**.
+- **Your own sites:** add an address, or share a page from your browser to LTC Blokker and tap **Block**. Is a normal site blocked by mistake? Add it under **Never block as 18+**.
 
 ## 6. Turn on the lock (last)
 
 Finish all the steps above first and test the app for a day. The lock also closes the settings pages that can turn off or uninstall the blocker, so you can't reach App info any more.
 
-- **Lock your blocks:** choose how long turning something off takes. Making it stricter always works right away.
+- **Lock your blocks:** choose how long turning something off takes: 1 hour, 24 hours, 3 days or your own number of days (up to 365). Making it stricter always works right away.
+- **Permanent:** your blocks can't be turned off in the app any more, ever. You can still add more. A normal site or app that was blocked by mistake can be allowed after 3 days, unless it is rated or listed as 18+. The only way back is a computer or a factory reset, so try a normal lock for a few days first.
 - **Prevent uninstalling:** makes the app a device admin, so it can't be removed right away.
 
-**Want to uninstall?** Turn off the lock in the app, wait until the time is over, and tap **Apply**. Then turn off LTC Blokker under device admin apps in Settings, and uninstall it.
+**Want to uninstall?** This works with every lock except the permanent one. Turn off the lock in the app, wait until the time is over, and tap **Apply**. Then turn off LTC Blokker under device admin apps in Settings, and uninstall it. Your settings are removed with the app.
 
 The lock recognises settings pages in English and Dutch. In other languages it is easier to get around.
 
@@ -191,6 +194,12 @@ This permission lets the app change protected settings. It only uses it to turn 
 
 So far it has been tested on an emulator with Android 14, not on every brand in this list. Reports are welcome in [Issues](../../issues).
 
+## Islamic reminders
+
+The app has 30 short texts from the Quran, Sahih al-Bukhari, Sahih Muslim, Jami at-Tirmidhi and the books of Ibn al-Qayyim. The Arabic was taken from digital source texts. The English is our own simple rendering of the meaning and has not been checked by a scholar. Found a mistake? Please open an [issue](../../issues). Sources: [docs/herinneringen.md](docs/herinneringen.md) (in Dutch).
+
+Turn them off under **Reminders** in the app.
+
 ## Privacy
 
 To block, the app has to see which app or page is open. For that it uses Android's Accessibility permission, which allows an app to read the screen. LTC Blokker checks this **on your phone only**: it saves nothing and sends nothing.
@@ -205,7 +214,7 @@ You need JDK 17 or newer, the Android SDK (platform 37) and Gradle 9.9.4.
 LTC_BUILD_NUMBER=1 gradle :app:testDebugUnitTest :app:assembleRelease
 ```
 
-Your own build has a different signature, so it can't be installed over a release from this page. Uninstall the other one first. Technical notes (in Dutch) are in [docs/techniek.md](docs/techniek.md).
+Your own build has a different signature, so it can't be installed over a release from this page. Uninstall the other one first, which also removes your settings. Technical notes (in Dutch) are in [docs/techniek.md](docs/techniek.md).
 
 ## Credits and licence
 

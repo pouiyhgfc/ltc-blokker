@@ -16,6 +16,7 @@ import nl.ltc.blokker.kern.Moment
 import nl.ltc.blokker.kern.Regels
 import nl.ltc.blokker.kern.Verzoek
 import nl.ltc.blokker.kern.Wijziging
+import nl.ltc.blokker.kern.Woorden
 
 /** Alle instellingen in één bestand. Elke wijziging staat meteen op schijf. */
 object Opslag {
@@ -28,22 +29,25 @@ object Opslag {
     fun start(context: Context) {
         app = context.applicationContext
         bestand = AtomicFile(File(app.filesDir, "instellingen.json"))
-        if (!bestand.baseFile.exists()) return
         // Van de laatste goede stand blijft een kopie staan. Is het bestand stuk, dan ben je zo niet al je blokkades en het slot kwijt.
-        val kopie = File(app.filesDir, "instellingen-vorige.json")
-        stroom.value = try {
-            val tekst = bestand.readFully().decodeToString()
-            Inlezen.lees(tekst).also { schrijf(AtomicFile(kopie), tekst) }
-        } catch (e: Exception) {
-            Log.e("LTC", "Instellingen niet leesbaar", e)
+        val kopie = AtomicFile(File(app.filesDir, "instellingen-vorige.json"))
+        if (!bestand.baseFile.exists() && !kopie.baseFile.exists()) return
+        val gelezen = lees(bestand)?.also { schrijf(kopie, Inlezen.schrijf(it)) } ?: run {
             try {
                 bestand.baseFile.copyTo(File(app.filesDir, "instellingen-stuk.json"), overwrite = true)
-                Inlezen.lees(AtomicFile(kopie).readFully().decodeToString())
-            } catch (e2: Exception) {
-                Log.e("LTC", "Ook geen bruikbare kopie", e2)
-                Instellingen()
+            } catch (e: Exception) {
+                Log.w("LTC", "Stuk bestand niet weggelegd", e)
             }
-        }.let { i -> i.copy(nieuw = i.nieuw.mapValues { (_, a) -> a.copy(reden = NieuweApps.oudeRedenen[a.reden] ?: a.reden) }) }
+            lees(kopie) ?: Instellingen()
+        }
+        stroom.value = gelezen.copy(nieuw = gelezen.nieuw.mapValues { (_, a) -> a.copy(reden = NieuweApps.oudeRedenen[a.reden] ?: a.reden) })
+    }
+
+    private fun lees(waar: AtomicFile): Instellingen? = try {
+        Inlezen.lees(waar.readFully().decodeToString())
+    } catch (e: Exception) {
+        Log.e("LTC", "${waar.baseFile.name} niet leesbaar", e)
+        null
     }
 
     private fun schrijf(waar: AtomicFile, tekst: String) {
@@ -74,8 +78,12 @@ object Opslag {
         stroom.value = nieuw
     }
 
-    fun vraag(w: Wijziging) = zet { Regels.vraag(it, w, moment()) }
-    fun toepassen(v: Verzoek) = zet { Regels.toepassen(it, v, moment()) }
+    private fun is18(domein: String) = Lijsten.achttien.bevat(domein) || Lijsten.extra.bevat(domein) || Woorden.domeinIs18(domein)
+
+    fun mag(w: Wijziging) = Regels.mag(nu, w, ::is18)
+    fun vraag(w: Wijziging) = zet { Regels.vraag(it, w, moment(), ::is18) }
+    fun toepassen(v: Verzoek) = zet { Regels.toepassen(it, v, moment(), ::is18) }
+    fun slotStrenger(uren: Int) = zet { Regels.slotStrenger(it, uren, ::is18) }
     fun annuleer(v: Verzoek) = zet { Regels.annuleer(it, v) }
     fun opruimen() = zet { Regels.opruimen(it, moment()) }
 }

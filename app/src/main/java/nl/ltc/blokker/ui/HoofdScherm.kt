@@ -26,7 +26,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -37,13 +41,16 @@ import java.util.Locale
 import kotlin.concurrent.thread
 import kotlinx.coroutines.delay
 import nl.ltc.blokker.R
+import nl.ltc.blokker.data.Herinneringen
 import nl.ltc.blokker.data.Lijsten
 import nl.ltc.blokker.data.Opslag
 import nl.ltc.blokker.dienst.FilterDienst
 import nl.ltc.blokker.dienst.WachtDienst
 import nl.ltc.blokker.dienst.WaakDienst
+import nl.ltc.blokker.dienst.filterWerkt
 import nl.ltc.blokker.dienst.onleesbareBrowsers
 import nl.ltc.blokker.kern.Instellingen
+import nl.ltc.blokker.kern.Regels
 import nl.ltc.blokker.kern.Schakel
 import nl.ltc.blokker.kern.Verzoek
 import nl.ltc.blokker.kern.Wijziging
@@ -64,6 +71,7 @@ fun HoofdScherm(i: Instellingen, ga: (Scherm) -> Unit) {
         stappen = Nodig.stappen(context, i, dienst)
     }
     val browsers = remember(tel) { onleesbareBrowsers(context) }
+    val filterWerkt = remember(tel, filter) { filterWerkt(context) }
     val losser = losser()
     fun zet(s: Schakel, aan: Boolean) = if (aan) Opslag.zet { it.copy(aan = it.aan + s) } else losser(Wijziging.Uitzetten(s))
 
@@ -73,7 +81,11 @@ fun HoofdScherm(i: Instellingen, ga: (Scherm) -> Unit) {
             Vlak {
                 Rij {
                     Icon(painterResource(R.drawable.ic_vink), null, tint = LtcKleuren.accent)
-                    Tekst("Everything is set up", if (i.slotUren > 0) "The lock is on: loosening takes ${duur(i.slotUren)}." else null)
+                    Tekst("Everything is set up", when (i.slotUren) {
+                        0 -> null
+                        Regels.PERMANENT -> "The lock is permanent."
+                        else -> "The lock is on: loosening takes ${duur(i.slotUren)}."
+                    })
                 }
             }
         } else {
@@ -106,7 +118,7 @@ fun HoofdScherm(i: Instellingen, ga: (Scherm) -> Unit) {
         val lijst by Lijsten.stand.collectAsStateWithLifecycle()
         Vlak {
             SchakelRij("18+ sites", "Checks the address and the words on the page", Schakel.SITES18 in i.aan) { zet(Schakel.SITES18, it) }
-            browsers.filterKeys { i.browserDicht(it, filter) }.forEach { (pakket, naam) ->
+            browsers.filterKeys { i.browserDicht(it, filterWerkt) }.forEach { (pakket, naam) ->
                 Rij {
                     Tekst("$naam is blocked", "18+ sites can't be recognised here")
                     StilleKnop("Allow") { losser(Wijziging.BrowserGoed(pakket, naam)) }
@@ -141,7 +153,29 @@ fun HoofdScherm(i: Instellingen, ga: (Scherm) -> Unit) {
 
         Kop("Lock")
         Vlak {
-            DoorRij("Lock your blocks", if (i.slotUren == 0) "Off: you can turn everything off right away" else "Turning off takes ${duur(i.slotUren)}") { ga(Scherm.SLOT) }
+            DoorRij("Lock your blocks", when (i.slotUren) {
+                0 -> "Off: you can turn everything off right away"
+                Regels.PERMANENT -> "Permanent: your blocks can't be turned off"
+                else -> "Turning off takes ${duur(i.slotUren)}"
+            }) { ga(Scherm.SLOT) }
+        }
+
+        Kop("Reminders")
+        Vlak {
+            SchakelRij("Islamic reminders", "Quran, hadith and Ibn al-Qayyim, also on the block screen", i.herinneringen) { aan ->
+                Opslag.zet { it.copy(herinneringen = aan) }
+            }
+            if (i.herinneringen) {
+                val h = remember(tel) { Herinneringen.vanVandaag(context) }
+                Column(Modifier.fillMaxWidth().padding(16.dp, 4.dp, 16.dp, 18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        h.arabisch, Modifier.fillMaxWidth(), fontSize = 24.sp, lineHeight = 42.sp, fontFamily = FontFamily.Default,
+                        style = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Rtl), textAlign = TextAlign.Start,
+                    )
+                    Text(h.vertaling, style = MaterialTheme.typography.bodyLarge)
+                    Text(h.bron, style = MaterialTheme.typography.labelMedium, color = LtcKleuren.accent)
+                }
+            }
         }
 
         Kop("Setup")

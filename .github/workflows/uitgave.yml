@@ -1,0 +1,22 @@
+name: Uitgave
+# Maakt een release van de APK die op de branch uitgave staat. De sleutel komt nooit op GitHub, dus bouwen gebeurt lokaal.
+on:
+  push:
+    branches: [ "uitgave" ]
+permissions:
+  contents: write
+jobs:
+  uitgave:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Handtekening controleren
+        run: |
+          signer=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
+          "$signer" verify --print-certs LTC-Blokker.apk | grep -q "3a4d7480e165345761551294511952098dfceadd0fd927c55decd97d6a273023"
+      - name: Release maken
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          v=$(head -1 uitgave.txt); tail -n +2 uitgave.txt > /tmp/nieuw.md
+          gh release create "v$v" LTC-Blokker.apk --title "LTC Blokker $v" --notes-file /tmp/nieuw.md --target main
