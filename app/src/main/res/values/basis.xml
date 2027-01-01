@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="zwart">#000000</color>
+    <string name="app_name">LTC Blokker</string>
+    <string name="deel">Block this site</string>
+    <!-- De app herkent hieraan zijn eigen uitzetscherm. Moet letterlijk in dienst_uitleg staan. -->
+    <string name="dienst_herken">This service guards your blocks</string>
+    <string name="dienst_uitleg">This service guards your blocks: it sees which app or screen is open and closes what you have blocked. Nothing on your screen is saved or sent.</string>
+    <!-- Alleen voor het opstartmoment; de rest van het uiterlijk komt uit LtcTheme (Compose). -->
+    <style name="Theme.LtcBlokker" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/zwart</item>
+        <item name="android:statusBarColor">@color/zwart</item>
+        <item name="android:navigationBarColor">@color/zwart</item>
+    </style>
+</resources>

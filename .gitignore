@@ -1,0 +1,16 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+captures/
+.kotlin/
+# sleutels nooit in de repo
+*.jks
+*.keystore
+*.p12
+key.properties
+
+__pycache__/
+uitslag/

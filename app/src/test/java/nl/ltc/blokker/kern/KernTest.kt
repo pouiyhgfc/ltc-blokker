@@ -1,0 +1,200 @@
+package nl.ltc.blokker.kern
+
+import java.io.File
+import java.net.InetAddress
+import java.nio.ByteBuffer
+import kotlinx.serialization.json.Json
+import org.junit.Assert.assertArrayEquals
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class KernTest {
+    private val lijst = HashLijst.van(ByteBuffer.wrap(File("src/main/assets/achttien.bin").readBytes()))
+    private val doh = HashLijst.van(ByteBuffer.wrap(File("src/main/assets/doh.bin").readBytes()))
+
+    @Test fun `echte lijst blokkeert 18+ en laat gewone sites door`() {
+        for (d in listOf("pornhub.com", "nl.pornhub.com", "xvideos.com", "onlyfans.com", "missav.ws", "coomer.su", "motherless.com", "kinky.nl")) assertTrue(d, lijst.bevat(d))
+        for (d in listOf(
+            "google.com", "www.google.com", "youtube.com", "snapchat.com", "app.snapchat.com", "instagram.com", "whatsapp.net", "reddit.com",
+            "hr.nl", "ntu.edu.tw", "essex.ac.uk", "sussex.ac.uk", "quran.com", "ing.nl", "agoda.com", "grab.com", "play.google.com", "nsfw.oisd.nl",
+        )) assertFalse(d, lijst.bevat(d))
+        assertTrue(doh.bevat("dns.google"))
+        assertFalse(doh.bevat("www.google.com"))
+        assertFalse(doh.bevat("play.google.com"))
+        // De app moet zijn eigen bronnen kunnen bereiken
+        for (d in listOf("nsfw.oisd.nl", "raw.githubusercontent.com", "play.google.com")) assertFalse(d, doh.bevat(d))
+    }
+
+    @Test fun `lijst maken uit alle regelvormen`() {
+        val l = HashLijst.van(HashLijst.maak(sequenceOf("# kop", "a.com", "*.b.com", "0.0.0.0 c.com # x", "127.0.0.1", "", "A.com", "geenpunt")))
+        assertEquals(3, l.aantal)
+        for (d in listOf("a.com", "x.b.com", "c.com")) assertTrue(d, l.bevat(d))
+        assertFalse(l.bevat("com"))
+        assertFalse(l.bevat("xa.com"))
+        assertFalse(HashLijst.leeg.bevat("a.com"))
+    }
+
+    @Test fun `domein uit adresbalk`() {
+        assertEquals("nl.site.com", Domein.uit("https://nl.site.com/pad?x=1"))
+        assertEquals("site.com", Domein.uit(" Site.com:443/abc "))
+        assertEquals("site.com", Domein.uit("site.com?q=a/b"))
+        for (t in listOf("", "wat eten we", "chrome://settings", "file:///x", "site", "1.2.3.4")) assertNull(t, Domein.uit(t))
+    }
+
+    @Test fun `woorden zonder valse meldingen`() {
+        for (t in listOf("freeporntube.xyz", "google.com/search?q=xxx", "milf videos", "x.com/a%20xxx")) assertTrue(t, Woorden.is18(t))
+        for (t in listOf("essex.ac.uk", "milford sound", "maat xxxl", "ford escort", "analyse data", "middlesex", "cumulus", "chrome://history", "")) assertFalse(t, Woorden.is18(t))
+    }
+
+    @Test fun `leeftijd uit de Play Store`() {
+        fun p(s: String) = Leeftijd.uitPagina("""x,"contentRating":"$s","y""").first
+        for (s in listOf("PEGI 18", "Rated for 18+", "Mature 17+", "Adults only 18+", "USK: Ages 18+")) assertEquals(s, Leeftijd.Oordeel.ACHTTIEN, p(s))
+        for (s in listOf("PEGI 3", "PEGI 16", "Parental guidance", "Everyone", "Teen", "Rated for 12+")) assertEquals(s, Leeftijd.Oordeel.GOED, p(s))
+        assertEquals(Leeftijd.Oordeel.ONBEKEND, p("Unrated"))
+        assertEquals(Leeftijd.Oordeel.ONBEKEND, Leeftijd.uitPagina("<html></html>").first)
+    }
+
+    @Test fun `app-pagina op het scherm`() {
+        assertTrue(Leeftijd.appPaginaIs18(listOf("Tinder", "4,1", "PEGI 18", "Installeren")))
+        assertTrue(Leeftijd.appPaginaIs18(listOf("Rated for 18+", "18+")))
+        assertFalse(Leeftijd.appPaginaIs18(listOf("PEGI 3", "118+ levels", "Je moet 18+ zijn om deze app te mogen gebruiken van ons")))
+        assertFalse(Leeftijd.appPaginaIs18(emptyList()))
+    }
+
+    private val nu = Moment(klok = 1_000_000_000, sindsStart = 5_000_000, start = 7)
+    private fun na(uren: Double) = nu.copy(klok = nu.klok + (uren * Verzoek.UUR).toLong(), sindsStart = nu.sindsStart + (uren * Verzoek.UUR).toLong())
+
+    @Test fun `zonder slot meteen en met slot pas na wachten`() {
+        val w = Wijziging.Uitzetten(Schakel.SITES18)
+        assertFalse(Schakel.SITES18 in Regels.vraag(Instellingen(), w, nu).aan)
+        var i = Regels.vraag(Instellingen(slotUren = 24), w, nu)
+        assertTrue(Schakel.SITES18 in i.aan)
+        // Nog eens vragen begint niet opnieuw en geeft geen tweede regel
+        assertEquals(i, Regels.vraag(i, w, na(5.0)))
+        val v = i.wachtrij.single()
+        assertEquals(i, Regels.toepassen(i, v, na(23.9)))
+        i = Regels.toepassen(i, v, na(24.0))
+        assertFalse(Schakel.SITES18 in i.aan)
+        assertTrue(i.wachtrij.isEmpty())
+    }
+
+    @Test fun `klok vooruitzetten helpt niet en oude aanvraag vervalt`() {
+        val v = Verzoek(Wijziging.SlotLosser(0), nu, 24)
+        assertTrue(v.nogTeWachten(nu.copy(klok = nu.klok + 100 * Verzoek.UUR)) > 0)
+        // Na herstart telt de klok
+        assertTrue(v.nogTeWachten(Moment(nu.klok + 25 * Verzoek.UUR, 1000, 8)) <= 0)
+        assertFalse(v.verlopen(na(47.0)))
+        assertTrue(v.verlopen(na(49.0)))
+        val i = Instellingen(slotUren = 24, wachtrij = listOf(v))
+        assertTrue(Regels.opruimen(i, na(49.0)).wachtrij.isEmpty())
+        assertEquals(24, Regels.opruimen(i, na(49.0)).slotUren)
+    }
+
+    @Test fun `eigen site gaat voor uitzondering en die gaat voor de lijst`() {
+        val i = Instellingen(sites = setOf("tiktok.com"), uitzonderingen = setOf("kinky.nl", "tiktok.com"))
+        assertTrue(Regels.siteDicht("www.tiktok.com", i, lijst))
+        assertFalse(Regels.siteDicht("kinky.nl", i, lijst))
+        assertTrue(Regels.siteDicht("pornhub.com", i, lijst))
+        assertFalse(Regels.siteDicht("pornhub.com", i.copy(aan = emptySet()), lijst))
+    }
+
+    @Test fun `instellingen gaan heel over en weer`() {
+        var i = Instellingen(apps = setOf("a"), nieuw = mapOf("b" to NieuweApp("B", "r")), slotUren = 1, bekend = setOf("c"))
+        for (w in listOf(Wijziging.AppVrij("a", "A"), Wijziging.NieuweAppGoed("b", "B"), Wijziging.SiteVrij("x.nl"), Wijziging.Uitzondering("y.nl"), Wijziging.SlotLosser(0), Wijziging.Uitzetten(Schakel.REELS))) i = Regels.vraag(i, w, nu)
+        assertEquals(i, Json.decodeFromString<Instellingen>(Json.encodeToString(Instellingen.serializer(), i)))
+        assertEquals(6, i.wachtrij.size)
+    }
+
+    @Test fun `slot bewaakt alleen de eigen schermen`() {
+        val uitleg = "Deze dienst bewaakt je blokkades"
+        fun g(vararg t: String) = Bewaking.isGevaarlijk(t.toList(), "LTC Blokker", uitleg, dnsStaat = false)
+        assertTrue(g("App-info", "LTC Blokker", "Gedwongen stoppen", "Verwijderen"))
+        assertTrue(g("LTC Blokker", "Force stop", "Uninstall"))
+        assertTrue(g("Gebruik LTC Blokker", "$uitleg: hij ziet"))
+        assertTrue(g("LTC Blokker deactiveren"))
+        assertFalse(g("App-info", "Snapchat", "Verwijderen"))
+        assertFalse(g("Toegankelijkheid", "LTC Blokker", "Aan", "TalkBack"))
+        assertTrue(Bewaking.isVerwijdervraag(listOf("LTC Blokker verwijderen?"), "LTC Blokker"))
+        assertFalse(Bewaking.isVerwijdervraag(listOf("LTC Blokker", "Verwijderen"), "LTC Blokker"))
+    }
+
+    @Test fun `zonder vpn is de standaard, ook na een update`() {
+        assertFalse(Instellingen().filterNodig)
+        assertTrue(Instellingen().sitesDicht)
+        // Zo stonden de instellingen van versie 0.1 op de telefoon
+        val oud = Json.decodeFromString<Instellingen>("""{"aan":["SPOTLIGHT","SITES18","APPS18"],"apps":["a"],"slotUren":24,"wachtrij":[]}""")
+        assertFalse(oud.filterNodig)
+        assertEquals(setOf("a"), oud.apps)
+        assertTrue(oud.browserDicht("onbekend"))
+        assertFalse(oud.copy(aan = oud.aan + Schakel.VPNFILTER).browserDicht("onbekend"))
+        assertFalse(Wijziging.BrowserGoed("onbekend", "X").toepassen(oud).browserDicht("onbekend"))
+        assertFalse(oud.copy(aan = emptySet()).browserDicht("onbekend"))
+    }
+
+    @Test fun `slot bewaakt het venster van prive-dns en niet de pagina erboven`() {
+        var dnsStaat = true
+        fun g(vararg t: String) = Bewaking.isGevaarlijk(t.toList(), "LTC Blokker", "Deze dienst bewaakt", dnsStaat)
+        assertTrue(g("Privé-DNS", "Automatisch", "family.cloudflare-dns.com", "Annuleren", "Opslaan"))
+        assertFalse(g("Verbindingen", "VPN", "Privé-DNS", "family.cloudflare-dns.com"))
+        assertFalse(g("Privé-DNS", "Uit", "Opslaan"))
+        // Invullen moet kunnen met het slot al aan
+        dnsStaat = false
+        assertFalse(g("Privé-DNS", "family.cloudflare-dns.com", "Opslaan"))
+    }
+
+    // Een vraag zoals Android hem in het VPN-kanaal zet
+    private fun pakket(naam: String, soort: Int = 1): ByteArray {
+        val dns = DnsVraag.kopVraag(0x1234, naam, soort)
+        val p = ByteArray(28 + dns.size)
+        p[0] = 0x45; p.zet16(2, p.size); p[8] = 64; p[9] = 17
+        byteArrayOf(10, 111, -34, 1).copyInto(p, 12); byteArrayOf(10, 111, -34, 2).copyInto(p, 16)
+        p.zet16(20, 40000); p.zet16(22, 53); p.zet16(24, 8 + dns.size)
+        dns.copyInto(p, 28)
+        return p
+    }
+
+    @Test fun `dns lezen en weigeren`() {
+        val v = DnsVraag.lees(pakket("WWW.Site.com"), pakket("WWW.Site.com").size)!!
+        assertEquals("www.site.com", v.naam)
+        assertEquals(1, v.soort)
+        val nee = v.bestaatNiet()
+        assertEquals(0x1234, nee.lees16(0)); assertEquals(3, nee[3].toInt() and 0xf); assertTrue(nee[2].toInt() and 0x80 != 0)
+        val p = v.pakket(nee)
+        assertArrayEquals(byteArrayOf(10, 111, -34, 2), p.copyOfRange(12, 16))
+        assertArrayEquals(byteArrayOf(10, 111, -34, 1), p.copyOfRange(16, 20))
+        assertEquals(53, p.lees16(20)); assertEquals(40000, p.lees16(22)); assertEquals(p.size, p.lees16(2)); assertEquals(p.size - 20, p.lees16(24))
+        assertEquals(0, controlesom(p, 20))
+    }
+
+    @Test fun `kapotte pakketten geven niets en geen fout`() {
+        val goed = pakket("www.site.com")
+        for (n in 0..goed.size) DnsVraag.lees(goed.copyOf(n), n)
+        val r = java.util.Random(1)
+        repeat(50_000) {
+            val p = goed.copyOf(); repeat(1 + r.nextInt(6)) { p[r.nextInt(p.size)] = r.nextInt().toByte() }
+            DnsVraag.lees(p, p.size)?.let { v -> v.pakket(v.bestaatNiet()); v.vraagVoor("a.nl") }
+            DnsVraag.adressen(p.copyOfRange(28, p.size))
+        }
+    }
+
+    @Test fun `veilig zoeken`() {
+        assertEquals("forcesafesearch.google.com", VeiligZoeken.adres("www.google.com"))
+        assertEquals("forcesafesearch.google.com", VeiligZoeken.adres("www.google.nl"))
+        assertEquals("forcesafesearch.google.com", VeiligZoeken.adres("www.google.com.my"))
+        for (n in listOf("play.google.com", "maps.google.com", "google-analytics.com", "accounts.google.com", "www.googleapis.com")) assertNull(n, VeiligZoeken.adres(n))
+        val v = DnsVraag.lees(pakket("www.google.nl"), pakket("www.google.nl").size)!!
+        // Antwoord met twee regels: een CNAME en een A
+        val ander = v.vraagVoor("x.nl").let { q ->
+            q.zet16(6, 2)
+            q + byteArrayOf(0xC0.toByte(), 12, 0, 5, 0, 1, 0, 0, 0, 9, 0, 2, 0xC0.toByte(), 12) + byteArrayOf(0xC0.toByte(), 12, 0, 1, 0, 1, 0, 0, 0, 9, 0, 4, -40, -17, 38, 120)
+        }
+        val uit = v.metAdressenUit(ander)
+        assertEquals("216.239.38.120", InetAddress.getByAddress(DnsVraag.adressen(uit).single()).hostAddress)
+        assertEquals("www.google.nl", DnsVraag.lees(v.pakket(uit).also { it[30] = 0; it.zet16(22, 53) }, v.pakket(uit).size)?.naam)
+        assertNotNull(v.leeg())
+    }
+}
