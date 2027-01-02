@@ -7,11 +7,13 @@ package nl.ltc.blokker.kern
  */
 object Woorden {
     private val overal = listOf(
-        "porn", "nsfw", "xvideos", "xhamster", "redtube", "brazzers", "onlyfans", "hentai", "rule34", "camgirl", "camsoda",
+        "nsfw", "xvideos", "xhamster", "redtube", "brazzers", "onlyfans", "hentai", "rule34", "camgirl", "camsoda",
         "chaturbate", "bukkake", "bdsm", "deepthroat", "cumshot", "blowjob", "handjob", "fapello", "spankbang", "nudez",
         "redgifs", "xnxx", "tnaflix", "youjizz", "spankwire", "keezmovies", "hqporner", "faphouse", "stripchat", "bongacams",
         "livejasmin", "myfreecams", "gangbang", "gloryhole", "sexgif", "sextube", "camwhore",
     )
+    /** Pornic is een badplaats in Frankrijk. */
+    private val porn = Regex("""porn(?!ic(?![a-z]))""")
     private val los = Regex("""(?:(?<!\p{L})|(?<=%[0-9a-f]{2}))(?:milf|xxx|sexvideo|seksfilm|neukfilm|naaktfoto)s?(?!\p{L})""")
 
     /**
@@ -37,13 +39,7 @@ object Woorden {
     )
     private val einden = setOf("xxx", "porn", "sex", "adult", "sexy")
 
-    /** Sites die juist helpen om te stoppen. Die hebben vaak een 18+ woord in de naam. */
-    private val hulp = setOf(
-        "yourbrainonporn.com", "fightthenewdrug.org", "easypeasymethod.org", "nofap.com", "rebootnation.org", "pornhelp.org",
-        "quitpornaddiction.com", "sexaa.org", "sa.org", "covenanteyes.com", "purifyyourgaze.com",
-    )
-
-    fun domeinIs18(naam: String): Boolean = !Domein.valtOnder(naam, hulp) && heeft18Woord(naam)
+    fun domeinIs18(naam: String): Boolean = !Toegestaan.site(naam) && heeft18Woord(naam)
 
     private fun heeft18Woord(naam: String) =
         naam.substringAfterLast('.') in einden || domein.containsMatchIn(naam.substringBeforeLast('.'))
@@ -51,6 +47,6 @@ object Woorden {
     fun is18(tekst: String): Boolean {
         val t = tekst.trim().lowercase()
         if (t.isEmpty() || t.startsWith("chrome://") || t.startsWith("about:")) return false
-        return overal.any { it in t } || los.containsMatchIn(t)
+        return porn.containsMatchIn(t) || overal.any { it in t } || los.containsMatchIn(t)
     }
 }

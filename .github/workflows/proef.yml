@@ -22,6 +22,14 @@ jobs:
         with: { gradle-version: "9.9.4" }
       - name: Tests
         run: gradle --no-daemon testDebugUnitTest
+      # Echte sites veranderen elke dag. Een fout hier is een seintje om naar te kijken en houdt de bouw niet tegen.
+      - name: Echte pagina's van vandaag
+        continue-on-error: true
+        env:
+          LTC_PAGINAS: ${{ github.workspace }}/paginas.txt
+        run: |
+          python3 hulp/haal-testpaginas.py
+          gradle --no-daemon :app:testDebugUnitTest --tests '*PaginaTest*'
       - name: App zoals hij uitgaat
         run: |
           mkdir -p uit proef

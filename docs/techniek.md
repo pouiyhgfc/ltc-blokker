@@ -8,7 +8,8 @@ De schermen zijn in het Engels (sinds 0.3), de code en uitleg in het Nederlands.
 | Onderdeel | Techniek | Code |
 |---|---|---|
 | Apps en scrolschermen | Toegankelijkheidsdienst ziet welke app of welk schermdeel open is | `dienst/WachtDienst.kt`, `dienst/Schermen.kt` |
-| Websites (standaard) | Adresbalk van de browser lezen en vergelijken met ruim 630.000 sites en woorden. Browsers zonder leesbare adresbalk gaan dicht. Privé-DNS op family.cloudflare-dns.com dekt de rest | `dienst/WachtDienst.kt`, `dienst/Schermen.kt` |
+| Websites (standaard) | Adresbalk van de browser lezen en vergelijken met ruim 630.000 sites, verstopte adressen (`translate.goog`, `web.archive.org`, `translate.google.com/translate?u=`) en een meertalige woordenlijst in 151 talen (`assets/woorden.tsv`, buiten de hoofddraad geladen via `data/WoordenLader.kt`). Browsers zonder leesbare adresbalk gaan dicht. Privé-DNS op family.cloudflare-dns.com dekt de rest | `dienst/WachtDienst.kt`, `kern/Zoek.kt`, `kern/Kaal.kt`, `kern/Lijst.kt`, `kern/Pagina.kt` |
+| Wat open blijft | `kern/Toegestaan.kt`: vertrouwde sites (islam, onderzoek, gezondheid, stoppen met porno) en zoekopdrachten die over het onderwerp gaan, zoals "is porn haram" of "pornography research". Het onderwerpwoord wordt weggedacht en elk ander woord moet bekend en onschuldig zijn (`kern/Woordkeus.kt`); een onbekend woord houdt de zoekopdracht dicht. Nooit bij afbeeldingen- en videozoeken, op platforms waar iedereen plaatst (Reddit, X, Telegram), of in een zoekopdracht met een woord over kinderen. In het adres van een gewone pagina staan namen en titels, dus daar mag een onbekend woord wel. Eigen geblokkeerde sites gaan voor, en de woorden op de pagina tellen buiten de vertrouwde sites gewoon mee |
 | Filter via VPN (keuze, standaard uit) | Lokale VPN die alleen DNS-vragen bekijkt. Strenger, maar dan kan er geen andere VPN naast | `dienst/FilterDienst.kt`, `kern/Dns.kt` |
 | Nieuwe apps | Nieuwe app gaat dicht, leeftijd komt van de Play Store-pagina (Nederland), onder 18 gaat hij vanzelf open | `data/NieuweApps.kt`, `kern/Leeftijd.kt` |
 | Blijven draaien | Vaste melding, controle bij ontgrendelen en elke 5 minuten, vangnet elk kwartier. Met WRITE_SECURE_SETTINGS (via adb) zet de app zijn eigen toegang weer aan | `dienst/Waak.kt`, `ui/Nodig.kt` |
@@ -19,6 +20,7 @@ De schermen zijn in het Engels (sinds 0.3), de code en uitleg in het Nederlands.
 Android SDK (platform 37) en Gradle 9.9.4. `versionCode` en `versionName` staan in `app/build.gradle.kts`; `versionCode` moet bij elke versie hoger zijn.
 
     python3 hulp/maak-lijsten.py app/src/main/assets   # nieuwste sitelijsten in de app
+    python3 hulp/maak-woorden.py                       # app/src/main/assets/woorden.tsv
     gradle testDebugUnitTest :app:assembleRelease
 
 De sleutel voor officiële versies staat niet in de repo. Zet hem als `app/proef.p12` neer (of wijs hem aan met `LTC_SLEUTEL`) en geef het wachtwoord mee in `LTC_SLEUTEL_WACHTWOORD`. Alleen met deze sleutel kan een nieuwe versie over de oude heen.
