@@ -119,6 +119,11 @@ class KernTest {
         assertTrue(g("LTC Blokker deactiveren"))
         assertFalse(g("App-info", "Snapchat", "Verwijderen"))
         assertFalse(g("Toegankelijkheid", "LTC Blokker", "Aan", "TalkBack"))
+        // een update van de app zelf moet ook met het slot erop kunnen
+        assertFalse(g("LTC Blokker", "Do you want to update this app?", "Cancel", "Update"))
+        assertFalse(g("LTC Blokker", "Wil je deze app updaten?", "Annuleren", "Updaten"))
+        assertFalse(g("Onbekende apps installeren", "LTC Blokker", "Toestaan van deze bron"))
+        assertFalse(g("LTC Blokker", "App geïnstalleerd.", "Klaar", "Openen"))
         assertTrue(Bewaking.isVerwijdervraag(listOf("LTC Blokker verwijderen?"), "LTC Blokker"))
         assertFalse(Bewaking.isVerwijdervraag(listOf("LTC Blokker", "Verwijderen"), "LTC Blokker"))
     }

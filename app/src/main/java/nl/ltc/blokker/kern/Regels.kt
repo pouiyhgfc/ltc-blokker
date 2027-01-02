@@ -168,7 +168,7 @@ object Regels {
     }
 
     fun siteDicht(domein: String, i: Instellingen, lijst18: HashLijst): Boolean =
-        zelfGekozen(domein, i, lijst18::bevat) ?: (Schakel.SITES18 in i.aan && lijst18.bevat(domein))
+        zelfGekozen(domein, i, lijst18::bevat) ?: (Schakel.SITES18 in i.aan && !Toegestaan.site(domein) && lijst18.bevat(domein))
 }
 
 /** Schermen vol instellingen herkennen waarmee je de blokker kunt uitzetten. */

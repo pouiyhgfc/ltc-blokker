@@ -19,13 +19,14 @@ import nl.ltc.blokker.R
 import nl.ltc.blokker.data.Lijsten
 import nl.ltc.blokker.data.NieuweApps
 import nl.ltc.blokker.data.Opslag
+import nl.ltc.blokker.data.WoordenLader
 import nl.ltc.blokker.kern.Bewaking
 import nl.ltc.blokker.kern.Domein
 import nl.ltc.blokker.kern.Leeftijd
 import nl.ltc.blokker.kern.Pagina
 import nl.ltc.blokker.kern.Regels
 import nl.ltc.blokker.kern.Schakel
-import nl.ltc.blokker.kern.Woorden
+import nl.ltc.blokker.kern.Toegestaan
 import nl.ltc.blokker.ui.Nodig
 
 /** Kijkt welke app of welk onderdeel open is en grijpt in. Er wordt niets bewaard of verstuurd van wat er op het scherm staat. */
@@ -43,6 +44,7 @@ class WachtDienst : AccessibilityService() {
 
     override fun onServiceConnected() {
         actief.value = true
+        WoordenLader.start(this)
         WaakDienst.onthoud(this)
         WaakDienst.start(this)
         nieuweApps?.stop()
@@ -196,16 +198,19 @@ class WachtDienst : AccessibilityService() {
         val tekst = balk.text?.toString() ?: balk.contentDescription?.toString() ?: teksten(balk).joinToString(" ")
         val i = Opslag.nu
         val domein = Domein.uit(tekst)
-        val dicht = domein?.let { Regels.zelfGekozen(it, i, Opslag::is18) } ?: (Schakel.SITES18 in i.aan && (
-            (domein != null && (Lijsten.achttien.bevat(domein) || Lijsten.extra.bevat(domein) || Woorden.domeinIs18(domein))) ||
-                Woorden.is18(tekst) || paginaDicht(wortel, domein)
-            ))
+        val verstopt = Domein.verstoptDicht(tekst, i) { Lijsten.achttien.bevat(it) || Lijsten.extra.bevat(it) }
+        val dicht = verstopt != null || (domein?.let { Regels.zelfGekozen(it, i, Opslag::is18) } ?: (Schakel.SITES18 in i.aan && is18(wortel, domein, tekst)))
         if (!dicht) return
         performGlobalAction(GLOBAL_ACTION_BACK)
-        blokscherm.toon("This site is blocked", domein ?: "This search is 18+.") {
+        blokscherm.toon("This site is blocked", verstopt ?: domein ?: "This search is 18+.") {
             // Staat de pagina er nog, dan heb je even om het tabblad te sluiten
             rustTot = SystemClock.uptimeMillis() + 5_000
         }
+    }
+
+    private fun is18(wortel: AccessibilityNodeInfo, domein: String?, tekst: String): Boolean {
+        if (domein != null && Toegestaan.site(domein)) return false
+        return (domein != null && Opslag.is18(domein)) || Toegestaan.adresIs18(tekst) || paginaDicht(wortel, domein)
     }
 
     private var laatstePagina = 0L

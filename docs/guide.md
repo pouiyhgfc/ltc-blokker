@@ -10,7 +10,7 @@ A free Android app that blocks what you choose: apps, 18+ sites, new 18+ apps an
 |---|---|
 | **Apps** | You pick which apps stay closed |
 | **Scrolling** | Snapchat Spotlight, Snapchat Stories, Instagram Reels, YouTube Shorts. The rest of the app keeps working |
-| **18+ sites** | A list of more than 630,000 sites, plus a check of the address and the words on the page in about 20 languages |
+| **18+ sites** | A list of more than 630,000 sites, plus a check of your searches in 151 languages and of the words on the page |
 | **New 18+ apps** | Looks up the age rating in the Play Store. Apps rated 18+ stay closed |
 | **Your own sites** | Add them in the app, or share a page from your browser to LTC Blokker |
 
@@ -35,7 +35,11 @@ You can also turn on a **lock**: then turning something off takes 1 hour, 24 hou
 2. Open the file. If your phone asks, allow your browser or file manager to install apps.
 3. Tap **Install**. If Play Protect shows a warning, read it and decide for yourself: the app is not in the Play Store, and it asks for a powerful permission (see [Privacy](#privacy)).
 
-**Updating:** install the new APK over the old one. Your settings stay.
+### Updates
+
+When there's a new version, a line appears at the top the next time you open the app. Tap **View** and then **Update**. Your blocks, settings and lock stay. The first time, Android asks whether LTC Blokker may install apps: allow it, go back and tap **Update** again.
+
+Your version is at the bottom of the main screen, with the button **Check for updates**. Version 0.5.7 and older can't do this yet: install the new version once from the download link, over the old one.
 
 ## 2. Turn on blocking
 
@@ -196,6 +200,14 @@ This permission lets the app change protected settings. It only uses it to turn 
 
 So far it has been tested on an emulator with Android 14, not on every brand in this list. Reports are welcome in [Issues](https://github.com/pouiyhgfc/ltc-blokker/issues).
 
+## What stays open
+Some pages and searches are about the subject without being 18+. These stay open:
+
+- **Trusted sites** for Islam, research, health and quitting, such as sunnah.com, IslamQA, PubMed and JSTOR. If you block one yourself, your block wins.
+- **Searches about the subject**, such as "is porn haram" or "pornography research". Every other word in the search has to be a known, ordinary word, so a good question with an unusual word can still be blocked. Search on the trusted site itself then.
+
+Image and video search, and places where anyone can post, such as Reddit, X and Telegram, never get this exception.
+
 ## Islamic reminders
 
 The app has 30 short texts from the Quran, Sahih al-Bukhari, Sahih Muslim, Jami at-Tirmidhi and the books of Ibn al-Qayyim. The Arabic was taken from digital source texts. The English is our own simple rendering of the meaning and has not been checked by a scholar. Found a mistake? Please open an [issue](https://github.com/pouiyhgfc/ltc-blokker/issues). Sources: [herinneringen.md](herinneringen.md) (in Dutch).
@@ -206,14 +218,14 @@ Turn them off under **Reminders** in the app.
 
 To block, the app has to see which app or page is open. For that it uses Android's Accessibility permission, which allows an app to read the screen. LTC Blokker checks this **on your phone only**: it saves nothing and sends nothing.
 
-It does go online for three things: the site lists (OISD and HaGeZi), the Play Store page of an app you just installed, and, only if you turn on the VPN filter, address lookups at Cloudflare.
+It does go online for four things: the site lists (OISD and HaGeZi), the Play Store page of an app you just installed, a check on GitHub for a new version (at most once a day, and you can turn it off), and, only if you turn on the VPN filter, address lookups at Cloudflare.
 
 ## Build it yourself
 
 You need JDK 17 or newer, the Android SDK (platform 37) and Gradle 9.9.4.
 
 ```
-LTC_BUILD_NUMBER=1 gradle :app:testDebugUnitTest :app:assembleRelease
+gradle testDebugUnitTest :app:assembleRelease
 ```
 
 Your own build has a different signature, so it can't be installed over a release from this page. Uninstall the other one first, which also removes your settings. Technical notes (in Dutch) are in [techniek.md](techniek.md).
