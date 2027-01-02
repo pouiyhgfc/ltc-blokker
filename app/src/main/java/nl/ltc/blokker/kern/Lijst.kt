@@ -36,6 +36,76 @@ object Domein {
     fun teBreed(domein: String) = achtervoegsel.matches(domein) || domein in verzamel
 
     fun valtOnder(domein: String, lijst: Set<String>) = lijst.isNotEmpty() && metOuders(domein).any { it in lijst }
+
+    private val ingebedAdres = Regex("""https?://([^\s/?#&"'<>]+)""", RegexOption.IGNORE_CASE)
+    private val translateU = Regex("""(?:[?&#]|^)u=([^&#]+)""", RegexOption.IGNORE_CASE)
+
+    /**
+     * Haalt verstopte domeinen uit proxy- en vertaaladressen:
+     * - a-b--c-com.translate.goog wordt a.b-c.com ('--' is '-', '-' is '.')
+     * - elk http:// of https:// verderop in het adres, ook met %-codes (en bij translate.google.* ook u= zonder schema)
+     */
+    fun verstopt(adres: String): List<String> {
+        val buiten = uit(adres)
+        val gevondene = LinkedHashSet<String>()
+
+        fun voegToe(kandidaat: String?) {
+            val d = kandidaat?.let(::uit) ?: return
+            if (d != buiten) gevondene += d
+            if (d.endsWith(".translate.goog")) {
+                val kop = d.removeSuffix(".translate.goog")
+                val hersteld = kop.split("--").joinToString("-") { it.replace('-', '.') }
+                uit(hersteld)?.takeIf { it != buiten }?.let(gevondene::add)
+            }
+        }
+
+        if (buiten != null && buiten.endsWith(".translate.goog")) {
+            val kop = buiten.removeSuffix(".translate.goog")
+            val hersteld = kop.split("--").joinToString("-") { it.replace('-', '.') }
+            uit(hersteld)?.takeIf { it != buiten }?.let(gevondene::add)
+        }
+
+        // Zoek verderop in de tekst (na het buitenste schema + domein)
+        val naSchema = adres.trim().let {
+            val zonder = if ("://" in it) it.substringAfter("://") else it
+            val padStart = zonder.indexOfFirst { c -> c == '/' || c == '?' || c == '#' }
+            if (padStart >= 0) zonder.substring(padStart) else ""
+        }
+        val varianten = ArrayList<String>(3)
+        varianten += naSchema
+        val dec1 = Zoek.decodeerProcent(naSchema, plusAlsSpatie = false)
+        if (dec1 != naSchema) {
+            varianten += dec1
+            val dec2 = Zoek.decodeerProcent(dec1, plusAlsSpatie = false)
+            if (dec2 != dec1) varianten += dec2
+        }
+        for (v in varianten) {
+            for (m in ingebedAdres.findAll(v)) {
+                voegToe(m.groupValues[1])
+            }
+        }
+        if (buiten != null && google.matches(buiten) && "translate" in buiten) {
+            val query = naSchema.substringAfter('?', "").substringBefore('#')
+            for (m in translateU.findAll(query)) {
+                val w = Zoek.decodeerProcent(Zoek.decodeerProcent(m.groupValues[1], plusAlsSpatie = true), plusAlsSpatie = false)
+                voegToe(w)
+            }
+        }
+        return gevondene.toList()
+    }
+
+    /**
+     * Controleert elk verstopt domein afzonderlijk (eigen sites, uitzonderingen, lijsten, naam).
+     * Een uitzondering voor de buitenste site geldt nooit voor de binnenste.
+     */
+    fun verstoptDicht(adres: String, i: Instellingen, opLijst: (String) -> Boolean): String? {
+        val is18 = { d: String -> opLijst(d) || Woorden.domeinIs18(d) }
+        for (d in verstopt(adres)) {
+            val dicht = Regels.zelfGekozen(d, i, is18) ?: (Schakel.SITES18 in i.aan && is18(d))
+            if (dicht) return d
+        }
+        return null
+    }
 }
 
 /**

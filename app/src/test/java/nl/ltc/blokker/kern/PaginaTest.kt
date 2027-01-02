@@ -9,17 +9,49 @@ import org.junit.Test
 class PaginaTest {
     /** Gewone pagina's van het echte web, met opzet ook lastige. LTC_PAGINAS wijst naar het bestand (zie hulp/). */
     @Test fun `gewone paginas blijven open`() {
+        val opGithub = System.getenv("GITHUB_ACTIONS") == "true"
         val pad = System.getenv("LTC_PAGINAS")
-        assumeTrue(pad != null)
-        val fout = mutableListOf<String>()
-        File(pad!!).readText().split("#URL ").filter { it.isNotBlank() }.forEach { p ->
-            val regels = p.lines()
-            val s = Pagina.score(regels.drop(1))
-            if (s >= 2) println("SCORE $s ${regels[0]} ${Pagina.welke(regels.drop(1))}")
-            if (s >= Pagina.GENOEG) fout += regels[0]
+        if (opGithub) {
+            assertTrue("LTC_PAGINAS ontbreekt op GitHub Actions", !pad.isNullOrBlank() && File(pad).isFile)
+        } else {
+            assumeTrue(pad != null)
         }
-        assertTrue("$fout", fout.all { Pagina.uitgezonderd(Domein.uit(it.trim())!!) })
-        println("FOUT ${fout.size} $fout")
+        val tekst = File(pad!!).readText(Charsets.UTF_8)
+        val kop = Regex("""(?m)^(#(?:URL|LASTIG) .+)$""")
+        val stukken = kop.split(tekst)
+        val koppen = kop.findAll(tekst).map { it.value.trim() }.toList()
+        var nietUitgezonderd = 0
+        val fout = mutableListOf<String>()
+        val lastigTalen = HashSet<String>()
+        val lastigFout = mutableListOf<String>()
+        for (idx in koppen.indices) {
+            val h = koppen[idx]
+            val regels = stukken[idx + 1].lines()
+            val s = Pagina.score(regels)
+            if (h.startsWith("#URL ")) {
+                val url = h.removePrefix("#URL ").trim()
+                val dom = Domein.uit(url)
+                if (s >= 2) println("SCORE $s $url ${Pagina.welke(regels)}")
+                if (dom != null && !Pagina.uitgezonderd(dom)) {
+                    nietUitgezonderd++
+                    if (s >= Pagina.GENOEG) fout += "$s $url"
+                }
+            } else {
+                val delen = h.removePrefix("#LASTIG ").split(' ', limit = 2)
+                val taal = delen[0]
+                val url = delen.getOrElse(1) { h }
+                lastigTalen += taal
+                if (s >= 2) println("LASTIG $s $taal $url ${Pagina.welke(regels)}")
+                if (s >= Pagina.GENOEG) lastigFout += "$s $taal $url"
+            }
+        }
+        println("GEWOON nietUitgezonderd=$nietUitgezonderd fout=${fout.size} | LASTIG talen=${lastigTalen.size} fout=${lastigFout.size}")
+        if (opGithub) {
+            assertTrue("Minder dan 150 niet-uitgezonderde pagina's: $nietUitgezonderd", nietUitgezonderd >= 150)
+        }
+        assertTrue("Gewone pagina's dicht: $fout", fout.isEmpty())
+        assertTrue("Te weinig lastige Wikipedia-talen (${lastigTalen.size})", lastigTalen.size >= 30)
+        assertTrue("Lastige Wikipedia-artikelen dicht (zonder uitzondering): $lastigFout", lastigFout.isEmpty())
     }
 
     @Test fun `kleine 18+ sites in andere talen`() {
@@ -30,6 +62,13 @@ class PaginaTest {
             "tr" to listOf("Türbanlı", "Sikiş izle", "Liseli ifşa", "Amcık"), "id" to listOf("Bokep terbaru", "Ngentot", "Colmek"), "vi" to listOf("Địt nhau", "Lồn đẹp", "vlxx"),
             "es" to listOf("Culonas", "Follando duro", "Mamada"), "pt" to listOf("Novinha", "Buceta", "Gostosas"), "nl" to listOf("Geile milf", "Lekker neuken", "Pijpen", "Sex"),
             "pl" to listOf("Ruchanie", "Cipka", "Cycki"), "hi" to listOf("चुदाई", "चूत", "भाभी सेक्स", "लंड"),
+            "sw" to listOf("Kutomba", "Kufira", "Punyeto", "Ngono"),
+            "fi" to listOf("Nussia", "Pornografia", "Runkkaus"),
+            "sv" to listOf("Knulla", "Porrfilm", "Runka"),
+            "bn" to listOf("পর্নোগ্রাফি", "চুদা", "চোদন"),
+            "ta" to listOf("ஆபாசத் திரைப்படம்", "ஓலு", "ஊம்பு"),
+            "ka" to listOf("პორნოგრაფია", "პორნოფილმი", "შიშველი"),
+            "ms" to listOf("Bersetubuh", "Kongkek", "Lucah", "Melancap"),
         )
         for ((taal, t) in paginas) assertTrue("$taal ${Pagina.score(t)}", Pagina.is18(t))
     }

@@ -20,7 +20,11 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "9.9.4" }
+      - name: Testpagina's ophalen
+        run: python3 hulp/haal-testpaginas.py
       - name: Tests
+        env:
+          LTC_PAGINAS: ${{ github.workspace }}/paginas.txt
         run: gradle --no-daemon testDebugUnitTest
       - name: App zoals hij uitgaat
         run: |

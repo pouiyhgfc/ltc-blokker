@@ -71,28 +71,78 @@ object Pagina {
 
     private val scheiding = Regex("""[^\p{L}\p{M}\p{N}]+""")
     private val verklaring = Regex("""\b2257\b|rta label|restricted to adults""", RegexOption.IGNORE_CASE)
+    private val chromosoom = Regex("""47\s*,\s*xxx|chromosom|kromosom|xromosom|хромосом|χρωμοσ|染色體|染色体|核型|karyotyp|syndrome|syndrom|síndrome|σύνδρομο""", RegexOption.IGNORE_CASE)
 
     /** Punten voor de verschillende woorden op deze pagina. De verklaring die Amerikaanse 18+ sites onderaan zetten telt voor drie punten. */
     fun score(teksten: Collection<String>): Int {
-        val (gevonden, extra) = zoek(teksten)
-        val zacht = gevonden.count { it in gewoon }
-        return minOf(zacht, 3) + (gevonden.size - zacht) * 2 + extra
+        val (gevonden, nieuweSterk, nieuweZacht, extra) = zoekAlles(teksten)
+        val zacht = gevonden.count { it in gewoon } + nieuweZacht.size
+        return minOf(zacht, 3) + (gevonden.count { it !in gewoon } + nieuweSterk.size) * 2 + extra
     }
 
-    internal fun welke(teksten: Collection<String>): Set<String> = zoek(teksten).first
+    internal fun welke(teksten: Collection<String>): Set<String> {
+        val (gevonden, nieuweSterk, nieuweZacht, _) = zoekAlles(teksten)
+        return gevonden + nieuweSterk + nieuweZacht
+    }
 
-    private fun zoek(teksten: Collection<String>): Pair<Set<String>, Int> {
+    private class Treffers(val bestaand: Set<String>, val nieuwH: Set<String>, val nieuwZacht: Set<String>, val extra: Int)
+
+    private operator fun Treffers.component1() = bestaand
+    private operator fun Treffers.component2() = nieuwH
+    private operator fun Treffers.component3() = nieuwZacht
+    private operator fun Treffers.component4() = extra
+
+    private fun zoekAlles(teksten: Collection<String>): Treffers {
         val gevonden = HashSet<String>()
+        val bestaandKaal = HashSet<String>()
+        val nieuwH = HashSet<String>()
+        val nieuwZacht = HashSet<String>()
+        val lijst = Zoek.actieveLijst()
+        val extraTreffers = ArrayList<Woord>()
         var extra = 0
         for (t in teksten) {
             // Lange teksten zijn artikelen. Titels, labels en knoppen zijn kort.
             if (t.length > 160) continue
             val klein = t.lowercase()
-            klein.split(scheiding).filterTo(gevonden) { it in woorden }
-            if (klein.any { it.code > 0x0dff }) stukken.filterTo(gevonden) { it in klein }
+            val isChromosoom = "xxx" in klein && chromosoom.containsMatchIn(klein)
+            for (tok in klein.split(scheiding)) {
+                if (tok == "xxx" && isChromosoom) continue
+                if (tok in woorden && gevonden.add(tok)) bestaandKaal += Kaal.kaal(tok)
+            }
+            if (klein.any { it.code > 0x0dff }) {
+                for (st in stukken) {
+                    if (st in klein && gevonden.add(st)) bestaandKaal += Kaal.kaal(st)
+                }
+            }
+            if (lijst.aantal > 0) {
+                extraTreffers.clear()
+                val kale = Kaal.kaal(t)
+                if (kale.isNotEmpty()) {
+                    lijst.zoekTokens(kale.split(scheiding).filter { it.isNotEmpty() }, extraTreffers)
+                    lijst.zoekZonderSpaties(kale, extraTreffers)
+                    for (w in extraTreffers) {
+                        if (w.tekst == "xxx" && isChromosoom) continue
+                        if (w.tekst in bestaandKaal) continue
+                        when (w.soort) {
+                            Soort.H -> {
+                                nieuwZacht.remove(w.tekst)
+                                nieuwH += w.tekst
+                            }
+                            Soort.B, Soort.S, Soort.Z -> {
+                                if (!w.botst && w.tekst !in nieuwH) nieuwZacht += w.tekst
+                            }
+                            Soort.V, Soort.P, Soort.G -> Unit
+                        }
+                    }
+                }
+            }
             if (extra == 0 && verklaring.containsMatchIn(t)) extra = 3
         }
-        return gevonden to extra
+        // Tel een spatievrij H-woord niet dubbel als het deel is van een langer gevonden H-woord (zoals ポルノ in ポルノグラフィ)
+        val uniekH = nieuwH.filterTo(HashSet()) { h ->
+            !(h.any { it.code >= 0x0E00 } && nieuwH.any { o -> o.length > h.length && h in o })
+        }
+        return Treffers(gevonden, uniekH, nieuwZacht, extra)
     }
 
     fun is18(teksten: Collection<String>) = score(teksten) >= GENOEG

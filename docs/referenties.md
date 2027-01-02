@@ -26,3 +26,16 @@ Getest op 28 bekende 18+ sites en ongeveer 55 gewone sites (school, bank, reizen
 - `hulp/extra-sites.txt`: 2.275 sites zonder herkenbare naam, uit v2fly category-porn (MIT) en de lijsten hierboven, alleen als 1.1.1.3 ze ook weigert. Torrent- en downloadsites zijn eruit gehaald.
 - `kern/Pagina.kt`: telt verschillende 18+ woorden op de pagina in ongeveer 20 talen, grens 6 punten. Getest op 113 gewone pagina's (nieuws, islam, voorlichting, winkels): hoogste score 3, op Wikipedia-artikelen over het onderwerp na. Die zijn uitgezonderd.
 - Opnieuw testen: `python3 hulp/haal-testpaginas.py`, daarna de tests draaien met `LTC_PAGINAS=paginas.txt`.
+
+## Meertalige woordenlijst (2 januari 2027)
+Alle bronnen zijn verenigbaar met GPL-3.0 (geen "niet-commercieel" in de licentie).
+
+| Bron | Licentie | Gebruikt voor |
+|---|---|---|
+| Toxicity-200 (dl.fbaipublicfiles.com/nllb/NLLB-200_TWL.zip, github.com/facebookresearch/flores/tree/main/toxicity) | CC-BY-SA 4.0 | Geverifieerde seksuele H- en Z-woorden in 151 Google Translate-talen |
+| LDNOOBW (github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words) | CC-BY 4.0 | Aanvullende seksuele H- en Z-woorden in meerdere talen |
+| Wikidata (wikidata.org, Q291/Q185529 en basisbegrippen) | CC0 | Labels en aliassen voor porno/pornofilm (H) en basisbegrippen voor B, S, V, P en G |
+| FrequencyWords `content/2018` (github.com/hermitdave/FrequencyWords) | CC-BY-SA 4.0 | Botsingscontrole tegen de 5.000 meest gebruikte woorden per taal |
+
+- Overzicht per taal, onvolledige talen en zelf vertaalde B- en S-woorden: zie `docs/talen.md`.
+- Opnieuw opbouwen: `python3 hulp/maak-woorden.py` (maakt `app/src/main/assets/woorden.tsv` uit `hulp/woorden.tsv`).
