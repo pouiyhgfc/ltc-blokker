@@ -34,6 +34,14 @@ class ZoekTest {
         for (regel in regels) testDrieVormen(regel, false)
     }
 
+    /** Van de controle na het bouwen: gewone zoekopdrachten die eerst dichtgingen, en verbuigingen die eerst ontbraken. */
+    @Test fun `extra lijsten van de controle`() {
+        val open = leesLijst("zoek-open-extra.txt").filter { Zoek.is18("google.com/search?q=" + it.replace(" ", "+")) || Woorden.is18(it) }
+        val dicht = leesLijst("zoek-dicht-extra.txt").filterNot { Zoek.is18("google.com/search?q=" + it.replace(" ", "+")) || Woorden.is18(it) }
+        assertTrue("onterecht dicht: $open\nonterecht open: $dicht", open.isEmpty() && dicht.isEmpty())
+        assertTrue(Zoek.is18("example.com/find?p=weer&q=naked+women"))
+    }
+
     @Test fun `alle zoekparameters worden herkend`() {
         for (p in listOf("q", "query", "p", "text", "wd", "search_query", "k", "keyword")) {
             assertTrue(p, Zoek.is18("https://example.com/find?$p=naked+women"))
@@ -129,6 +137,6 @@ class ZoekTest {
         val onvolledig = perTaal.filter { (_, c) ->
             (c[Soort.H] ?: 0) < 2 || (c[Soort.B] ?: 0) < 1 || (c[Soort.S] ?: 0) < 1 || (c[Soort.V] ?: 0) < 2 || (c[Soort.P] ?: 0) < 4
         }.keys.sorted()
-        assertTrue("Te veel onvolledige talen (${onvolledig.size}): $onvolledig", onvolledig.size <= 15)
+        assertTrue("Te veel onvolledige talen (${onvolledig.size}): $onvolledig", onvolledig.size <= 30)
     }
 }

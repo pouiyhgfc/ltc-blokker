@@ -60,18 +60,11 @@ object Zoek {
         return null
     }
 
-    private fun zoekParameter(query: String): String? {
-        if (query.isEmpty()) return null
-        for (deel in query.split('&')) {
-            val eq = deel.indexOf('=')
-            if (eq <= 0) continue
-            val sleutel = deel.substring(0, eq).lowercase()
-            if (sleutel in parameters) {
-                return decodeerProcent(deel.substring(eq + 1), plusAlsSpatie = true)
-            }
-        }
-        return null
-    }
+    /** Alle zoekvelden samen: met alleen het eerste zou ?p=x&q=… erlangs glippen. */
+    private fun zoekParameter(query: String): String? = query.split('&')
+        .filter { it.substringBefore('=').lowercase() in parameters && '=' in it }
+        .joinToString(" | ") { decodeerProcent(it.substringAfter('='), plusAlsSpatie = true) }
+        .ifEmpty { null }
 
     internal fun decodeerProcent(tekst: String, plusAlsSpatie: Boolean): String {
         if ('%' !in tekst && (!plusAlsSpatie || '+' !in tekst)) return tekst
@@ -155,11 +148,8 @@ object Zoek {
 
     private fun paarMag(eerste: Woord, tweede: Woord): Boolean {
         if (eerste.soort == Soort.B && eerste.botst && tweede.soort != Soort.P) return false
-        return if (eerste.botst) {
-            eerste.taal == tweede.taal
-        } else {
-            eerste.taal == tweede.taal || eerste.taal == "en" || tweede.taal == "en"
-        }
+        // "video" en "film" zijn overal hetzelfde. Een los woord uit een kleine taal mag daar niet mee blokkeren; "naked" en "sex" wel.
+        return eerste.taal == tweede.taal || (!eerste.botst && eerste.taal == "en")
     }
 
     private fun heeftG(eerste: Woord, tweede: Woord, gs: List<Woord>): Boolean =

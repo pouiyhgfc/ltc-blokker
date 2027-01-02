@@ -18,6 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 IN_FILE = ROOT / "hulp" / "woorden.tsv"
+GEEN_H = {r.strip() for r in (ROOT / "hulp" / "geen-h.txt").read_text("utf-8").splitlines() if r.strip() and not r.startswith("#")}
 OUT_FILE = ROOT / "app" / "src" / "main" / "assets" / "woorden.tsv"
 
 ZONDER_SPATIES = {"zh", "yue", "ja", "th", "lo", "km", "my"}
@@ -216,6 +217,8 @@ def bouw(in_pad: Path, out_pad: Path, freq_dir: Path | None) -> None:
             continue
         if soort in ("H", "B", "S", "Z") and w in FIQH:
             raise ValueError(f"Fiqh-woord in {soort} op regel {nr}: {taal} {woord!r}")
+        if soort == "H" and w in GEEN_H:
+            raise ValueError(f"Staat in geen-h.txt, dus geen H, regel {nr}: {taal} {woord!r}")
         if taal in ZONDER_SPATIES and soort in ("B", "S") and len(w) < 2:
             raise ValueError(f"B/S te kort in spatievrije taal op regel {nr}: {taal} {soort} {w!r}")
         ruw.append((taal, soort, w, bron))

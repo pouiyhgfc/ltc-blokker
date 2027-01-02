@@ -14,7 +14,11 @@ object Kaal {
         var stripMn = false
         for (ch in s) {
             val code = ch.code
-            if (isLatijnOfGrieks(code)) {
+            if (code < 0x80) {
+                // Snelle weg: dit wordt bij elke pagina voor duizenden letters gevraagd
+                stripMn = true
+                out.append(ch)
+            } else if (isLatijnOfGrieks(code)) {
                 stripMn = true
                 val nfd = Normalizer.normalize(ch.toString(), Normalizer.Form.NFD)
                 for (c in nfd) {

@@ -11,13 +11,13 @@ ace	G	kesehatan	0
 ace	G	pendidikan	0
 ace	H	dicumbu	0
 ace	H	meusetubohi	0
-ace	H	penyodomi	0
 ace	P	agam	0
 ace	P	aneuk	0
 ace	P	dara	0
 ace	P	inong	0
 ace	S	erotis	0
 ace	S	pab	1
+ace	S	penyodomi	0
 ace	S	seks	1
 ace	V	filem	0
 ace	V	foto	0
@@ -25,7 +25,6 @@ ace	V	gambar	0
 ace	V	video	0
 ace	Z	pala peler	0
 ace	Z	pepek	0
-af	B	kaal	0
 af	B	naak	0
 af	B	naaktheid	0
 af	G	gesondheid	0
@@ -41,7 +40,6 @@ af	P	seun	0
 af	P	vrou	0
 af	P	vroue	0
 af	S	eroties	0
-af	S	geslag	0
 af	S	seks	1
 af	V	beeld	0
 af	V	fliek	0
@@ -108,13 +106,23 @@ am	Z	እምስ	0
 ar	B	عاري	0
 ar	B	عاريات	0
 ar	B	عاريه	0
+ar	B	عاريين	0
 ar	B	عراه	0
 ar	B	عري	0
 ar	B	عريان	0
+ar	G	احكام	0
+ar	G	ادمان	0
+ar	G	اسلام	0
+ar	G	الاسلام	0
+ar	G	الجنين	0
+ar	G	المولود	0
+ar	G	تحرش	0
 ar	G	تربيه	0
 ar	G	تربيه جنسيه	0
 ar	G	تعليم	0
+ar	G	جنين	0
 ar	G	حامل	0
+ar	G	حكم	0
 ar	G	حمل	0
 ar	G	حمل المراه	0
 ar	G	حمل لمرا	0
@@ -127,15 +135,15 @@ ar	H	انيك	0
 ar	H	بورنو	0
 ar	H	بورنوجرافيا	0
 ar	H	تنيك	0
-ar	H	سحاق	0
 ar	H	سكس	0
 ar	H	فلم اباحي	0
 ar	H	فيلم بورنوجرافي	0
 ar	H	فيلم د لپورنو	0
-ar	H	لواط	0
 ar	H	متناكه	0
 ar	H	ينيك	0
 ar	H	پورنو	0
+ar	P	البنات	0
+ar	P	النساء	0
 ar	P	امراه	0
 ar	P	اولاد	0
 ar	P	بنات	0
@@ -147,14 +155,15 @@ ar	P	ست	0
 ar	P	صبي	0
 ar	P	صبيه	0
 ar	P	فتاه	0
+ar	P	فتيات	0
 ar	P	لمرا	0
 ar	P	نساء	0
 ar	P	ولد	0
 ar	S	اباحيه	0
-ar	S	جنس	0
-ar	S	جينس بيولوجي	0
+ar	S	جنس	1
 ar	S	سكس	0
 ar	S	سكسي	0
+ar	S	سكسيه	0
 ar	S	شبقيه	0
 ar	S	معاشره جنسيه	0
 ar	V	افلام	0
@@ -165,7 +174,10 @@ ar	V	فديوهات	0
 ar	V	فلم	0
 ar	V	فن السينيما	0
 ar	V	فيديو	0
+ar	V	فيديوهات	0
 ar	V	فيلم	0
+ar	V	مقاطع	0
+ar	V	مقطع	0
 ar	Z	بزاز	0
 ar	Z	بظر	0
 ar	Z	زب	0
@@ -202,7 +214,6 @@ as	P	লৰা	0
 as	S	চেক্স	0
 as	S	যৌন	0
 as	S	যৌন সংগম	0
-as	S	লিংগ	0
 as	V	চলচ্চিত্ৰ	0
 as	V	চিনেমা	0
 as	V	ছবি	0
@@ -244,12 +255,11 @@ ay	P	imilla	0
 ay	P	warmi	0
 ay	P	warminaka	0
 ay	P	yuqalla	0
-ay	S	chacha	0
-ay	S	warmi	0
 ay	V	jamuqa	0
 ay	V	pelicula	0
 ay	V	video	0
 az	B	cilpaq	0
+az	B	cilpaqlar	0
 az	B	cilpaqliq	0
 az	B	لوت	0
 az	G	cinsi təhsil	0
@@ -275,6 +285,8 @@ az	P	oglan	0
 az	P	qadin	0
 az	P	qadinlar	0
 az	P	qiz	0
+az	P	qizlar	0
+az	P	qizlarin	0
 az	P	اوغلان	0
 az	P	خانيم	0
 az	P	قيز	0
@@ -309,7 +321,6 @@ ba	P	ҡатын	0
 ba	P	ҡатындар	0
 ba	P	ҡыҙ	0
 ba	P	ҡыҙы	0
-ba	S	енес	0
 ba	S	енси акт	0
 ba	S	секс	0
 ba	S	эротика	0
@@ -325,7 +336,6 @@ ban	G	kesehatan	0
 ban	G	pangajian	0
 ban	G	pendidikan	0
 ban	H	kajangkutin	0
-ban	H	katuk	0
 ban	H	kocok malu	0
 ban	P	anak	0
 ban	P	cening	0
@@ -359,16 +369,16 @@ be	H	парнафільм	0
 be	H	порна	0
 be	H	порнастужка	0
 be	H	порнафільм	0
+be	P	дзяўчаты	0
 be	P	дзяўчына	0
 be	P	дзяўчынка	0
+be	P	жанчын	0
 be	P	жанчына	0
 be	P	жанчыны	0
 be	P	мужчына	0
 be	P	хлопчык	0
 be	S	палавы акт	0
 be	S	плоцевы акт	0
-be	S	плоць	0
-be	S	пол	1
 be	S	сэкс	0
 be	S	эратызм	0
 be	S	эротыка	0
@@ -408,10 +418,11 @@ bg	H	порнофилм	0
 bg	P	жена	0
 bg	P	жени	0
 bg	P	момиче	0
+bg	P	момичета	0
+bg	P	момичето	0
 bg	P	момче	0
 bg	P	мъж	0
 bg	S	еротика	0
-bg	S	пол	1
 bg	S	секс	0
 bg	V	видео	0
 bg	V	изображение	0
@@ -448,7 +459,6 @@ bm	P	cɛw	0
 bm	P	muso	0
 bm	P	musow	0
 bm	P	sunguru	0
-bm	S	cɛnimuso	0
 bm	V	filimu	0
 bm	V	ja	0
 bm	V	wideyo	0
@@ -477,8 +487,10 @@ bn	P	পুরুষ	0
 bn	P	পুরুষ মানুষ	0
 bn	P	মহিলা	0
 bn	P	মেয়ে	0
+bn	P	মেয়েদের	0
+bn	P	মেয়ের	0
+bn	P	মেয়েরা	0
 bn	S	কামুকতা	0
-bn	S	জৈবিক লিঙ্গ	0
 bn	S	যৌন	0
 bn	S	যৌনসঙ্গম	0
 bn	S	সেক্স	0
@@ -497,25 +509,26 @@ bn	Z	ভোঁদা	0
 bn	Z	ভোদা	0
 bs	B	gol	1
 bs	B	gola	1
+bs	B	gole	0
 bs	B	goli	0
+bs	B	golih	0
 bs	G	obrazovanje	0
 bs	G	rak	0
 bs	G	seksualno obrazovanje	0
 bs	G	trudnoca	0
 bs	G	zdravlje	0
-bs	H	pornic	0
-bs	H	pornica	0
 bs	H	porno	0
 bs	H	pornografija	0
 bs	P	djecak	0
+bs	P	djevojaka	0
 bs	P	djevojka	0
+bs	P	djevojke	0
 bs	P	muskarac	0
 bs	P	zena	0
 bs	P	zene	0
 bs	S	erotika	0
 bs	S	seks	1
 bs	S	seksualni odnos	0
-bs	S	spol	0
 bs	V	film	0
 bs	V	fotografija	0
 bs	V	slika	0
@@ -555,7 +568,6 @@ ceb	B	hubo	1
 ceb	G	edukasyon	0
 ceb	G	kahimsog	0
 ceb	G	panglawas	0
-ceb	H	iyot	0
 ceb	H	iyota	0
 ceb	H	iyotan	0
 ceb	H	nagiyot	0
@@ -588,7 +600,6 @@ ckb	G	شێرپەنجە	0
 ckb	G	پەروەردە	0
 ckb	H	فيلمي پۆرنۆگرافي	0
 ckb	H	پۆڕن	0
-ckb	H	گان	0
 ckb	H	گاندەر	0
 ckb	H	گانكەر	0
 ckb	P	كوڕ	0
@@ -597,7 +608,6 @@ ckb	P	پياو	0
 ckb	P	ژن	0
 ckb	P	ژنان	0
 ckb	S	ئيرۆتيزم	0
-ckb	S	زايەند	0
 ckb	S	سكسي	0
 ckb	S	سێكس	0
 ckb	V	فيلم	0
@@ -624,7 +634,6 @@ crh	P	erkek insan	0
 crh	P	qadin	0
 crh	P	qadinlar	0
 crh	P	qiz	0
-crh	S	cinis	1
 crh	S	erotika	0
 crh	S	seks	1
 crh	V	film	0
@@ -637,7 +646,7 @@ cs	B	naha	1
 cs	B	nahe	1
 cs	B	nahota	0
 cs	B	nahy	0
-cs	B	nazi	1
+cs	B	nahych	0
 cs	G	rakovina	0
 cs	G	sexualni vychova	0
 cs	G	tehotenstvi	0
@@ -651,24 +660,30 @@ cs	H	pornograficky film	0
 cs	H	pornografie	0
 cs	H	sukani	0
 cs	P	chlapec	0
+cs	P	divek	0
 cs	P	divka	0
 cs	P	divky	0
+cs	P	holek	0
+cs	P	holka	0
+cs	P	holky	0
 cs	P	kluk	0
 cs	P	muz	0
 cs	P	muzi	0
+cs	P	zen	0
 cs	P	zena	0
 cs	P	zeny	0
 cs	S	eroticky	0
 cs	S	erotika	0
-cs	S	pohlavi	0
 cs	S	pohlavni styk	0
 cs	S	sex	1
 cs	V	film	0
 cs	V	filmy	0
+cs	V	fotky	0
 cs	V	foto	0
 cs	V	fotografie	0
 cs	V	obrazek	0
 cs	V	obrazky	0
+cs	V	videa	0
 cs	V	video	0
 cs	Z	kundy	0
 cy	B	noeth	0
@@ -690,7 +705,6 @@ cy	P	merch	0
 cy	S	cyfathrach rywiol	0
 cy	S	erotiaeth	0
 cy	S	erotig	0
-cy	S	rhyw	0
 cy	V	delwedd	0
 cy	V	ffilm	0
 cy	V	ffoto	0
@@ -699,6 +713,7 @@ cy	V	fideo	0
 cy	V	llun	0
 da	B	nøgen	0
 da	B	nøgenhed	0
+da	B	nøgent	0
 da	B	nøgne	0
 da	G	graviditet	0
 da	G	kræft	0
@@ -710,12 +725,15 @@ da	H	piksutteri	0
 da	H	pornofilm	0
 da	H	pornografi	0
 da	H	pornografisk film	0
+da	P	damer	0
 da	P	dreng	0
 da	P	kvinde	0
 da	P	kvinder	0
 da	P	mand	0
 da	P	mænd	0
 da	P	pige	0
+da	P	pigen	0
+da	P	piger	0
 da	S	erotik	0
 da	S	samleje	0
 da	S	sex	1
@@ -732,16 +750,22 @@ de	B	nackt	0
 de	B	nackte	0
 de	B	nackten	0
 de	B	nackter	0
+de	B	nacktes	0
 de	B	nacktheit	0
+de	B	sexy	1
 de	G	aufklarung	0
 de	G	ausbildung	0
+de	G	belastigung	0
 de	G	bildung	0
 de	G	brustkrebs	0
 de	G	gesundheit	0
+de	G	islam	0
 de	G	krebs	0
+de	G	missbrauch	0
 de	G	schwanger	0
 de	G	schwangerschaft	0
 de	G	sexuelle aufklarung	0
+de	G	sucht	0
 de	H	arschfick	0
 de	H	ficken	0
 de	H	fickt	0
@@ -766,23 +790,31 @@ de	P	frauen	0
 de	P	junge	0
 de	P	jungen	0
 de	P	madchen	0
+de	P	madels	0
 de	P	mann	0
 de	P	manner	0
+de	P	teen	0
+de	P	teens	0
+de	P	weib	0
+de	P	weiber	0
 de	S	erotik	0
 de	S	erotisch	0
+de	S	erotische	0
+de	S	erotischer	0
 de	S	erotismus	0
-de	S	geschlecht	0
 de	S	geschlechtsverkehr	0
 de	S	sex	1
 de	V	abbild	0
 de	V	bild	0
 de	V	bilder	0
 de	V	film	0
+de	V	filme	0
 de	V	films	0
 de	V	foto	0
 de	V	fotografie	0
 de	V	fotos	0
 de	V	video	0
+de	V	videoclips	0
 de	V	videos	0
 de	V	videotechnik	0
 de	Z	fotze	0
@@ -796,7 +828,6 @@ din	P	diar	0
 din	P	moc	0
 din	P	nya	0
 din	P	tik	0
-din	S	koc	1
 din	S	ŋuɔ̈tkathɔn	0
 din	V	pic	0
 din	V	pidio	0
@@ -811,7 +842,6 @@ dz	S	འཁྲིག་སྤྱོད	0
 dz	V	གློག་བརྙན	0
 dz	V	པར	0
 dz	V	བརྙན་འཕྲིན	0
-ee	B	ama	1
 ee	B	gbɔlo	0
 ee	G	cancer	0
 ee	G	lamese	0
@@ -826,6 +856,7 @@ ee	S	gbɔdɔdɔ	0
 ee	V	foto	0
 ee	V	sini	0
 ee	V	video	0
+el	B	γυμνα	0
 el	B	γυμνες	0
 el	B	γυμνη	0
 el	B	γυμνο	0
@@ -847,6 +878,8 @@ el	P	ανδρας	0
 el	P	ανδρες	0
 el	P	γυναικα	0
 el	P	γυναικες	0
+el	P	κοπελα	0
+el	P	κοπελες	0
 el	P	κοριτσι	0
 el	P	κοριτσια	0
 el	S	ερωτικο	0
@@ -854,7 +887,6 @@ el	S	ερωτικος	0
 el	S	ερωτισμος	0
 el	S	σεξ	0
 el	S	συνουσια	0
-el	S	φυλο	0
 el	V	βιντεο	0
 el	V	εικονα	0
 el	V	ταινια	0
@@ -862,21 +894,34 @@ el	V	ταινιες	0
 el	V	φωτογραφια	0
 el	Z	μουνι	0
 el	Z	πιπα	0
-en	B	bare	1
 en	B	naked	0
 en	B	nude	0
 en	B	nudes	1
 en	B	nudity	0
+en	B	sexy	1
+en	G	abuse	0
+en	G	addiction	0
+en	G	assault	0
 en	G	breast cancer	0
 en	G	breastfeeding	0
 en	G	cancer	0
 en	G	education	0
+en	G	haram	0
+en	G	harassment	0
 en	G	health	0
+en	G	islam	0
 en	G	medical	0
+en	G	offender	0
+en	G	orientation	0
 en	G	pregnancy	0
 en	G	pregnant	0
+en	G	reproduction	0
+en	G	ruling	0
+en	G	sex and the city	0
 en	G	sex education	0
 en	G	symptoms	0
+en	G	therapy	0
+en	G	trafficking	0
 en	H	blowjob	0
 en	H	blowjobs	0
 en	H	bongacams	0
@@ -901,7 +946,6 @@ en	H	milf	0
 en	H	milfs	0
 en	H	nsfw	0
 en	H	onlyfans	0
-en	H	orgy	0
 en	H	porn	0
 en	H	porno	0
 en	H	pornographic film	0
@@ -927,20 +971,32 @@ en	H	xhamster	0
 en	H	xnxx	0
 en	H	xvideos	0
 en	H	xxx film	0
+en	P	babe	0
+en	P	babes	0
 en	P	boy	0
 en	P	boys	0
+en	P	chick	0
+en	P	chicks	0
 en	P	female	0
+en	P	females	0
 en	P	girl	0
 en	P	girls	0
 en	P	ladies	0
 en	P	lady	0
 en	P	man	0
 en	P	men	0
+en	P	mom	0
+en	P	moms	0
+en	P	teen	0
+en	P	teens	0
+en	P	wife	0
+en	P	wives	0
 en	P	woman	0
 en	P	women	0
 en	S	erotic	0
 en	S	erotica	0
 en	S	eroticism	0
+en	S	orgy	0
 en	S	sex	1
 en	S	sexual	1
 en	S	sexual intercourse	0
@@ -971,8 +1027,6 @@ eo	G	kancero	0
 eo	G	sano	0
 eo	G	seksa edukado	0
 eo	H	fikado	0
-eo	H	fiki	0
-eo	H	fiku	0
 eo	H	kacsuculo	0
 eo	H	pornografia filmo	0
 eo	H	pornografio	0
@@ -997,6 +1051,10 @@ es	B	desnudas	0
 es	B	desnudez	0
 es	B	desnudo	0
 es	B	desnudos	0
+es	B	sexy	1
+es	G	abuso	0
+es	G	acoso	0
+es	G	adiccion	0
 es	G	cancer	0
 es	G	educacion	0
 es	G	educacion sexual	0
@@ -1004,10 +1062,8 @@ es	G	embarazada	0
 es	G	embarazo	0
 es	G	embarazo humano	0
 es	G	salud	0
-es	H	chupando	0
 es	H	cine pornografico	0
 es	H	cinematografia pornografica	0
-es	H	cogiendo	0
 es	H	follando	0
 es	H	follar	0
 es	H	mamada	0
@@ -1019,30 +1075,40 @@ es	H	pelicula xxx	0
 es	H	peliculas pornograficas	0
 es	H	porno	0
 es	H	pornografia	0
+es	P	chava	0
+es	P	chavas	0
 es	P	chica	0
 es	P	chicas	0
 es	P	chico	0
 es	P	chicos	0
 es	P	hombre	0
 es	P	hombres	0
+es	P	muchacha	0
+es	P	muchachas	0
 es	P	mujer	0
 es	P	mujeres	0
 es	P	nina	0
 es	P	ninas	0
 es	P	nino	0
+es	P	senoras	0
 es	P	varon	0
+es	S	chupando	0
+es	S	cogiendo	0
 es	S	erotica	0
 es	S	erotico	0
 es	S	erotismo	0
 es	S	relacion sexual	0
 es	S	sexo	0
+es	S	sexual	1
 es	V	foto	0
 es	V	fotografia	0
 es	V	fotos	0
 es	V	imagen	0
 es	V	imagenes	0
+es	V	peli	0
 es	V	pelicula	0
 es	V	peliculas	0
+es	V	pelis	0
 es	V	video	0
 es	V	videos	0
 es	Z	cono	0
@@ -1063,12 +1129,14 @@ et	P	mees	0
 et	P	mehed	0
 et	P	naine	0
 et	P	naised	0
+et	P	naisi	0
 et	P	poiss	0
 et	P	tudruk	0
+et	P	tudrukud	0
+et	P	tudrukuid	0
 et	S	erootika	0
 et	S	erootiline	0
 et	S	seks	1
-et	S	sugu	0
 et	S	suguuhe	0
 et	V	film	0
 et	V	foto	0
@@ -1100,9 +1168,11 @@ fa	B	برهنه	0
 fa	B	برهنگي	0
 fa	B	عريان	0
 fa	B	لخت	0
+fa	G	اسلام	0
 fa	G	اموزش	0
 fa	G	باردار	0
 fa	G	بارداري	0
+fa	G	حكم	0
 fa	G	سرطان	0
 fa	G	سلامت	0
 fa	G	سلامتي	0
@@ -1129,14 +1199,15 @@ fa	H	پورنو	0
 fa	H	پورنوگرافي	0
 fa	P	دختر	0
 fa	P	دختران	0
+fa	P	دخترها	0
 fa	P	زن	0
 fa	P	زنان	0
+fa	P	زنها	0
 fa	P	مرد	0
 fa	P	مردان	0
 fa	P	پسر	0
 fa	S	اميزش جنسي	0
 fa	S	تن‌كامگي	0
-fa	S	جنس	0
 fa	S	سكس	0
 fa	S	سكسي	0
 fa	S	شهواني	0
@@ -1164,6 +1235,8 @@ ff	V	wideyo	0
 fi	B	alasti	0
 fi	B	alastoman	0
 fi	B	alastomat	0
+fi	B	alastomia	0
+fi	B	alastomien	0
 fi	B	alastomuus	0
 fi	B	alaston	0
 fi	G	koulutus	0
@@ -1187,13 +1260,14 @@ fi	P	miehet	0
 fi	P	mies	0
 fi	P	nainen	0
 fi	P	naiset	0
+fi	P	naisia	0
 fi	P	poika	0
 fi	P	tytot	0
 fi	P	tytto	0
+fi	P	tyttoja	0
 fi	S	eroottinen	0
 fi	S	erotiikka	0
 fi	S	seksi	1
-fi	S	sukupuoli	0
 fi	S	yhdynta	0
 fi	V	elokuva	0
 fi	V	elokuvat	0
@@ -1209,17 +1283,13 @@ fi	Z	pillu	0
 fi	Z	pillut	0
 fi	Z	tussu	0
 fj	B	luva	0
-fj	B	wale	0
 fj	G	bula	0
 fj	G	vuli	0
-fj	H	caita	0
-fj	H	caiti	0
 fj	P	cauravou	0
 fj	P	marama	0
 fj	P	tagane	0
 fj	P	yalewa	0
 fj	S	veiyacovi	0
-fj	S	yalewa	0
 fj	V	itaba	0
 fj	V	iyaloyalo	0
 fj	V	vidio	0
@@ -1229,11 +1299,16 @@ fr	B	nudite	0
 fr	B	nue	0
 fr	B	nues	0
 fr	B	nus	0
+fr	B	sexy	1
+fr	G	abus	0
+fr	G	addiction	0
 fr	G	cancer	0
 fr	G	education	0
 fr	G	education sexuelle	0
 fr	G	enceinte	0
 fr	G	grossesse	0
+fr	G	harcelement	0
+fr	G	islam	0
 fr	G	sante	0
 fr	H	branlette	0
 fr	H	cinema pornographique	0
@@ -1245,7 +1320,6 @@ fr	H	partouze	0
 fr	H	porno	0
 fr	H	porno hard	0
 fr	H	pornographie	0
-fr	H	sodomie	0
 fr	P	femme	0
 fr	P	femmes	0
 fr	P	fille	0
@@ -1254,10 +1328,14 @@ fr	P	garcon	0
 fr	P	garcons	0
 fr	P	homme	0
 fr	P	hommes	0
+fr	P	meuf	0
+fr	P	meufs	0
+fr	P	nana	0
 fr	S	erotique	0
 fr	S	erotisme	0
 fr	S	rapport sexuel	0
 fr	S	sexe	0
+fr	S	sodomie	0
 fr	V	film	0
 fr	V	films	0
 fr	V	image	0
@@ -1359,7 +1437,6 @@ gn	P	kunanguera	0
 gn	P	kunatai	0
 gn	P	mita	0
 gn	P	tajyra	0
-gn	S	mena	1
 gn	S	poreno	0
 gn	S	poreu	0
 gn	V	foto	0
@@ -1409,7 +1486,6 @@ ha	P	mata	0
 ha	P	namiji	0
 ha	P	yarinya	0
 ha	P	yaro	0
-ha	S	jinsi	0
 ha	V	bidiyo	0
 ha	V	fim	0
 ha	V	hoto	0
@@ -1420,6 +1496,10 @@ he	B	עירום	0
 he	B	עירומה	0
 he	B	עירומות	0
 he	B	עירומים	0
+he	B	ערום	0
+he	B	ערומה	0
+he	B	ערומות	0
+he	B	ערומים	0
 he	G	בהריון	0
 he	G	בריאות	0
 he	G	היריון	0
@@ -1436,15 +1516,16 @@ he	H	פורנו	0
 he	H	פורנוגרפיה	0
 he	P	אישה	0
 he	P	בחורה	0
+he	P	בחורות	0
 he	P	בנות	0
 he	P	גבר	0
 he	P	גברים	0
 he	P	ילד	0
 he	P	ילדה	0
+he	P	ילדות	0
 he	P	נשים	0
 he	S	אירוטי	0
 he	S	יחסי מין	0
-he	S	מין	0
 he	S	סקס	0
 he	V	וידאו	0
 he	V	סרט	0
@@ -1470,16 +1551,19 @@ hi	H	अश्लील फिल्म	0
 hi	H	चुदाई	0
 hi	H	चोदा	0
 hi	P	आदमी	0
+hi	P	औरत	0
+hi	P	औरतें	0
 hi	P	पुरुष	0
 hi	P	महिला	0
 hi	P	महिलाएं	0
+hi	P	महिलाओं	0
 hi	P	लडका	0
 hi	P	लडकियां	0
+hi	P	लडकियों	0
 hi	P	लडकी	0
 hi	S	कामवासना	0
 hi	S	कामोद्दीपक	0
 hi	S	यौन	0
-hi	S	लिंग	0
 hi	S	सम्भोग	0
 hi	S	सेक्स	0
 hi	V	तस्वीर	0
@@ -1495,19 +1579,22 @@ hi	Z	चूत	0
 hi	Z	लंड	0
 hr	B	gol	1
 hr	B	gola	1
+hr	B	gole	0
 hr	B	goli	0
+hr	B	golih	0
 hr	B	nagost	0
 hr	G	obrazovanje	0
 hr	G	rak	0
 hr	G	trudnoca	0
 hr	G	zdravlje	0
-hr	H	pornic	0
-hr	H	pornica	0
 hr	H	porno	0
 hr	H	pornografija	0
 hr	H	pornografski film	0
+hr	P	cure	0
 hr	P	djecak	0
+hr	P	djevojaka	0
 hr	P	djevojka	0
+hr	P	djevojke	0
 hr	P	muskarac	0
 hr	P	zena	0
 hr	P	zene	0
@@ -1518,7 +1605,6 @@ hr	V	film	0
 hr	V	fotografija	0
 hr	V	slika	0
 hr	V	video	0
-ht	B	ni	1
 ht	B	toutouni	0
 ht	G	edikasyon	0
 ht	G	edikasyon timoun	0
@@ -1549,6 +1635,7 @@ ht	Z	bouda	0
 hu	B	meztelen	0
 hu	B	meztelenek	0
 hu	B	meztelenseg	0
+hu	B	meztelenul	0
 hu	G	egeszseg	0
 hu	G	emberi terhesseg	0
 hu	G	nemi felvilagositas	0
@@ -1564,14 +1651,16 @@ hu	H	pornografia	0
 hu	H	pornovideo	0
 hu	H	szexfilm	0
 hu	H	szopas	0
+hu	P	csajok	0
 hu	P	ferfi	0
 hu	P	ferfiak	0
 hu	P	fiu	0
 hu	P	lany	0
 hu	P	lanyok	0
+hu	P	lanyokat	0
 hu	P	no	0
 hu	P	nok	0
-hu	S	biologiai nem	0
+hu	P	noket	0
 hu	S	erotika	0
 hu	S	erotikus	0
 hu	S	kozosules	0
@@ -1583,6 +1672,7 @@ hu	V	foto	0
 hu	V	kep	0
 hu	V	kepek	0
 hu	V	video	0
+hu	V	videok	0
 hu	V	videotechnika	0
 hu	Z	fasz	0
 hy	B	մերկ	0
@@ -1603,7 +1693,6 @@ hy	P	կին	0
 hy	P	տղա	0
 hy	P	տղամարդ	0
 hy	S	էրոտիկա	0
-hy	S	սեռ	0
 hy	S	սեռական հարաբերություն	0
 hy	S	սեքս	0
 hy	V	լուսանկար	0
@@ -1616,9 +1705,12 @@ id	B	bugil	0
 id	B	ketelanjangan	0
 id	B	telanjang	0
 id	G	hamil	0
+id	G	hukum	0
+id	G	islam	0
 id	G	kanker	0
 id	G	kehamilan	0
 id	G	kesehatan	0
+id	G	pelecehan	0
 id	G	pendidikan	0
 id	G	pendidikan seksual	0
 id	H	bokep	0
@@ -1631,7 +1723,9 @@ id	H	ngentot	0
 id	H	porno	0
 id	H	pornografi	0
 id	H	sepong	0
+id	P	abg	0
 id	P	cewek	0
+id	P	cewek-cewek	0
 id	P	cowok	0
 id	P	gadis	0
 id	P	jaka	0
@@ -1641,15 +1735,16 @@ id	P	perempuan	0
 id	P	pria	0
 id	P	wanita	0
 id	S	erotis	0
-id	S	jenis kelamin	0
 id	S	persetubuhan	0
 id	S	seks	1
+id	S	seksi	1
 id	V	citra	0
 id	V	film	0
 id	V	foto	0
 id	V	fotograf	0
 id	V	gambar	0
 id	V	video	0
+id	V	vidio	0
 id	Z	kontol	0
 id	Z	memek	0
 id	Z	toket	0
@@ -1686,7 +1781,6 @@ ilo	G	kanser	0
 ilo	G	panagsikog	0
 ilo	G	salun-at	0
 ilo	H	agsodomia	0
-ilo	H	sodomia	0
 ilo	P	babai	0
 ilo	P	balasang	0
 ilo	P	baro	0
@@ -1694,6 +1788,7 @@ ilo	P	lalaki	0
 ilo	S	erotiko	0
 ilo	S	seks	1
 ilo	S	sekso	1
+ilo	S	sodomia	0
 ilo	V	ladawan	0
 ilo	V	litrato	0
 ilo	V	pelikula	0
@@ -1707,9 +1802,7 @@ is	G	krabbamein	0
 is	G	menntun	0
 is	G	meðganga	0
 is	H	brunddolla	0
-is	H	fokk	0
 is	H	fokking	0
-is	H	klam	0
 is	P	karl	0
 is	P	kona	0
 is	P	konur	0
@@ -1717,7 +1810,6 @@ is	P	maður	0
 is	P	stelpa	0
 is	P	strakur	0
 is	S	erotik	0
-is	S	kyn	0
 is	S	kynlif	0
 is	S	kynmok	0
 is	V	kvikmynd	0
@@ -1730,6 +1822,7 @@ it	B	nude	0
 it	B	nudi	0
 it	B	nudita	0
 it	B	nudo	0
+it	B	sexy	1
 it	G	cancro	0
 it	G	educazione	0
 it	G	educazione sessuale	0
@@ -1756,6 +1849,8 @@ it	P	ragazza	0
 it	P	ragazze	0
 it	P	ragazzi	0
 it	P	ragazzo	0
+it	P	signora	0
+it	P	signore	0
 it	P	uomini	0
 it	P	uomo	0
 it	S	erotica	0
@@ -1773,6 +1868,7 @@ it	Z	cazzo	0
 it	Z	figa	0
 it	Z	tettone	0
 ja	B	ヌード	0
+ja	B	ヌード写真	0
 ja	B	全裸	0
 ja	B	半裸	0
 ja	B	裸の	0
@@ -1809,6 +1905,7 @@ ja	H	顔射	0
 ja	H	騎乗位	0
 ja	P	女の人	0
 ja	P	女の子	0
+ja	P	女の子たち	0
 ja	P	女子	0
 ja	P	女性	0
 ja	P	少女	0
@@ -1816,13 +1913,13 @@ ja	P	少年	0
 ja	P	男の人	0
 ja	P	男の子	0
 ja	P	男性	0
+ja	P	美女	0
 ja	S	アダルト	0
 ja	S	エロ	0
 ja	S	エロティシズム	0
 ja	S	セックス	0
 ja	S	官能	0
 ja	S	性行為	0
-ja	S	生物学的性	0
 ja	V	ビデオ	0
 ja	V	写真	0
 ja	V	動画	0
@@ -1838,7 +1935,6 @@ ja	Z	巨乳	0
 ja	Z	爆乳	0
 ja	Z	美乳	0
 jv	B	bugil	0
-jv	B	udoh	0
 jv	B	wuda	0
 jv	G	kanker	0
 jv	G	kasehatan	0
@@ -1849,7 +1945,6 @@ jv	G	pendidikan	0
 jv	H	bokep	0
 jv	H	filem porno	0
 jv	H	ngentot	0
-jv	H	ngocok	0
 jv	H	porno	0
 jv	P	bocah	0
 jv	P	jaka	0
@@ -1882,13 +1977,14 @@ ka	H	პორნოგრაფიული ფილმი	0
 ka	H	პორნოფილმი	0
 ka	P	ბიჭი	0
 ka	P	გოგო	0
+ka	P	გოგოები	0
+ka	P	გოგონები	0
 ka	P	კაცი	0
 ka	P	მამაკაცი	0
 ka	P	ქალები	0
 ka	P	ქალი	0
 ka	S	ეროტიკა	0
 ka	S	სექსი	0
-ka	S	სქესი	0
 ka	S	სქესობრივი აქტი	0
 ka	V	ვიდეო	0
 ka	V	საშუქსახო	0
@@ -1912,10 +2008,11 @@ kk	H	сігістер	0
 kk	P	бала	0
 kk	P	еркек	0
 kk	P	қыз	0
+kk	P	қыздар	0
+kk	P	қыздары	0
 kk	P	әйел	0
 kk	P	әйел заты	0
 kk	P	әйелдер	0
-kk	S	жыныс	0
 kk	S	жыныстық акт	0
 kk	S	секс	0
 kk	S	эротика	0
@@ -1942,7 +2039,6 @@ km	P	ប្រុស	0
 km	P	មនុស្សប្រុស	0
 km	P	ស្ត្រី	0
 km	P	ស្រី	0
-km	S	ភេទ	0
 km	S	សិច	0
 km	V	ថតរូប	0
 km	V	ភាពយន្ត	0
@@ -1968,7 +2064,6 @@ kn	P	ಮಹಿಳೆ	0
 kn	P	ಹುಡುಗ	0
 kn	P	ಹುಡುಗಿ	0
 kn	P	ಹೆಂಗಸು	0
-kn	S	ಲಿಂಗ	0
 kn	S	ಲೈಂಗಿಕ	0
 kn	S	ಸಂಭೋಗ	0
 kn	S	ಸೆಕ್ಸ್	0
@@ -1982,6 +2077,7 @@ kn	Z	ಕುಂಡಿ	0
 kn	Z	ಡಿಲ್ಡೋ	0
 kn	Z	ತುಲ್ಲು	0
 ko	B	나체	0
+ko	B	나체의	0
 ko	B	누드	0
 ko	B	벗은	0
 ko	B	알몸	0
@@ -1995,7 +2091,6 @@ ko	H	떡방	0
 ko	H	서양야동	0
 ko	H	야동	0
 ko	H	일본야동	0
-ko	H	자위	0
 ko	H	질싸	0
 ko	H	펠라	0
 ko	H	포르노	0
@@ -2009,13 +2104,15 @@ ko	P	소녀	0
 ko	P	소년	0
 ko	P	여성	0
 ko	P	여자	0
-ko	S	생물학적 성별	0
+ko	P	여자들	0
+ko	P	여자의	0
 ko	S	성교	0
 ko	S	성인	0
 ko	S	섹스	0
 ko	S	야설	0
 ko	S	에로	0
 ko	S	에로티시즘	0
+ko	S	자위	0
 ko	V	동영상	0
 ko	V	모습	0
 ko	V	비데오	0
@@ -2024,6 +2121,7 @@ ko	V	사진	0
 ko	V	영상	0
 ko	V	영화	0
 ko	V	이미지	0
+ko	V	짤	0
 ku	B	silfitazi	0
 ku	B	tazi	0
 ku	B	tazibun	0
@@ -2040,8 +2138,6 @@ ku	P	kec	0
 ku	P	kur	0
 ku	P	mer	0
 ku	S	seks	1
-ku	S	zayend	0
-ku	S	zayendi	0
 ku	V	film	0
 ku	V	foto	0
 ku	V	video	0
@@ -2062,14 +2158,13 @@ ky	G	рак	0
 ky	G	соолук	0
 ky	H	порнография	0
 ky	H	сигишем	0
-ky	H	сик	0
 ky	H	сикей	0
 ky	P	аял	0
 ky	P	аялдар	0
 ky	P	бала	0
 ky	P	кыз	0
+ky	P	кыздар	0
 ky	P	эркек	0
-ky	S	жыныс	0
 ky	S	секс	0
 ky	S	эротика	0
 ky	V	видео	0
@@ -2125,7 +2220,6 @@ lg	P	omukazi	0
 lg	P	omulenzi	0
 lg	P	omusajja	0
 lg	P	omuwala	0
-lg	S	okwegatta	0
 lg	V	firimu	0
 lg	V	kifaananyi	0
 lg	V	vidiyo	0
@@ -2136,8 +2230,6 @@ li	G	kaanker	0
 li	G	kanker	0
 li	G	ongerwies	0
 li	G	zwangersjap	0
-li	H	minette	0
-li	H	piepe	0
 li	H	pornografie	0
 li	P	jong	0
 li	P	maedje	0
@@ -2212,7 +2304,6 @@ ln	P	elenge	0
 ln	P	mobali	0
 ln	P	mwana	0
 ln	P	mwasi	0
-ln	S	bomoi	0
 ln	S	kosibama	0
 ln	S	kosibana	0
 ln	V	elilingi	0
@@ -2248,6 +2339,8 @@ lo	Z	ໂຄຍ	0
 lt	B	nuoga	0
 lt	B	nuogas	0
 lt	B	nuogi	0
+lt	B	nuogos	0
+lt	B	nuogu	0
 lt	B	nuogumas	0
 lt	G	lytinis svietimas	0
 lt	G	nestumas	0
@@ -2259,13 +2352,16 @@ lt	H	pornografija	0
 lt	H	pornografinis filmas	0
 lt	P	berniukas	0
 lt	P	mergaite	0
+lt	P	mergaites	0
 lt	P	mergina	0
+lt	P	merginos	0
+lt	P	merginu	0
 lt	P	moteris	0
+lt	P	moteru	0
 lt	P	moterys	0
 lt	P	vyras	0
 lt	S	erotika	0
 lt	S	lytinis aktas	0
-lt	S	lytis	0
 lt	S	seksas	0
 lt	V	filmas	0
 lt	V	fotografija	0
@@ -2279,7 +2375,6 @@ ltg	B	plyks	0
 ltg	G	izgleiteiba	0
 ltg	G	veseleiba	0
 ltg	H	pisdets	0
-ltg	H	pist	0
 ltg	H	pizdzets	0
 ltg	H	porno	0
 ltg	P	meitine	0
@@ -2317,8 +2412,10 @@ lus	V	film	0
 lus	V	thlalak	0
 lus	V	video	0
 lv	B	kaila	0
+lv	B	kailas	0
 lv	B	kaili	0
 lv	B	kails	0
+lv	B	kailu	0
 lv	B	kailums	0
 lv	G	dzimumizglitiba	0
 lv	G	grutnieciba	0
@@ -2329,12 +2426,14 @@ lv	H	pornofilma	0
 lv	H	pornografija	0
 lv	H	pornografiska filma	0
 lv	P	meitene	0
+lv	P	meitenes	0
+lv	P	meitenu	0
+lv	P	sieviesu	0
 lv	P	sieviete	0
 lv	P	sievietes	0
 lv	P	virietis	0
 lv	P	zens	0
 lv	S	dzimumakts	0
-lv	S	dzimums	0
 lv	S	erotika	0
 lv	S	sekss	0
 lv	V	attels	0
@@ -2380,7 +2479,6 @@ mg	P	lehilahy	0
 mg	P	vehivavy	0
 mg	P	zazalahy	0
 mg	P	zazavavy	0
-mg	S	firaisana	0
 mg	S	firaisana ara-nofo	0
 mg	S	seks	1
 mg	V	horonantsary	0
@@ -2401,9 +2499,7 @@ mi	P	kotiro	0
 mi	P	tama	0
 mi	P	tane	0
 mi	P	wahine	0
-mi	S	ai	1
 mi	S	mahimahi	0
-mi	S	taangata	0
 mi	V	ataata	0
 mi	V	kiriata	0
 mi	V	whakaahua	0
@@ -2417,8 +2513,6 @@ min	G	kesehatan	0
 min	G	pandidikan	0
 min	G	pendidikan	0
 min	H	mangentot	0
-min	H	mangocok	0
-min	H	ngocok	0
 min	H	porno	0
 min	P	bujang	0
 min	P	gadih	0
@@ -2439,6 +2533,7 @@ min	Z	memek	0
 mk	B	гол	0
 mk	B	гола	0
 mk	B	голи	0
+mk	B	голите	0
 mk	B	голотија	0
 mk	G	бременост	0
 mk	G	здравје	0
@@ -2450,12 +2545,13 @@ mk	H	порнографија	0
 mk	H	порнографски филм	0
 mk	H	порнофилм	0
 mk	P	девојка	0
+mk	P	девојки	0
+mk	P	девојче	0
 mk	P	жена	0
 mk	P	жени	0
 mk	P	маж	0
 mk	P	момче	0
 mk	S	еротика	0
-mk	S	пол	1
 mk	S	полов однос	0
 mk	S	секс	0
 mk	V	видео	0
@@ -2479,7 +2575,6 @@ ml	P	ആൺകുട്ടി	0
 ml	P	പുരുഷൻ	0
 ml	P	പെൺകുട്ടി	0
 ml	P	സ്ത്രീ	0
-ml	S	ലിംഗഭേദം	0
 ml	S	ലൈംഗിക	0
 ml	S	ലൈംഗികബന്ധം	0
 ml	S	സെക്സ്	0
@@ -2503,8 +2598,6 @@ mn	G	хорт	0
 mn	G	хорт хавдар	0
 mn	G	эрүүл	0
 mn	H	порно	0
-mn	H	шаалцах	0
-mn	H	шаах	0
 mn	P	бүсгүй	0
 mn	P	охин	0
 mn	P	хүү	0
@@ -2573,6 +2666,8 @@ ms	B	kebogelan	0
 ms	B	telanjang	0
 ms	G	barah	0
 ms	G	hamil	0
+ms	G	hukum	0
+ms	G	islam	0
 ms	G	kanser	0
 ms	G	kehamilan	0
 ms	G	kesihatan	0
@@ -2581,26 +2676,26 @@ ms	G	pendidikan seks	0
 ms	G	باره	0
 ms	G	كصيحتن	0
 ms	G	ڤنديديقن	0
-ms	H	beronani	0
-ms	H	bersetubuh	0
 ms	H	dikongkek	0
 ms	H	filem pornografi	0
 ms	H	kongkek	0
 ms	H	lucah	0
-ms	H	melancap	0
 ms	H	memantat	0
 ms	H	mengongkek	0
 ms	H	terbitan lucah	0
+ms	P	awek	0
 ms	P	budak	0
 ms	P	budak lelaki	0
 ms	P	gadis	0
 ms	P	lelaki	0
 ms	P	perempuan	0
 ms	P	wanita	0
+ms	S	beronani	0
+ms	S	bersetubuh	0
 ms	S	erotik	0
 ms	S	hubungan seks	0
-ms	S	jantina	0
 ms	S	lucah	0
+ms	S	melancap	0
 ms	S	seks	1
 ms	V	filem	0
 ms	V	foto	0
@@ -2626,7 +2721,6 @@ mt	G	saħħa	0
 mt	G	tqala	0
 mt	H	aħxi	0
 mt	H	blowjob	0
-mt	H	inik	0
 mt	H	jaħxi	0
 mt	H	porn	0
 mt	H	pornografija	0
@@ -2638,7 +2732,6 @@ mt	P	tifla	0
 mt	S	erotiku	0
 mt	S	relazzjoni sesswali	0
 mt	S	sess	0
-mt	S	sess bijologiku	0
 mt	V	cinema	0
 mt	V	film	0
 mt	V	filmat	0
@@ -2648,7 +2741,6 @@ mt	V	stampa	0
 mt	V	sura	0
 mt	Z	għoxx	0
 mt	Z	liba	0
-my	B	ဗလာ	0
 my	B	အဝတ်ဗလာ	0
 my	G	ကင်ဆာရောဂါ	0
 my	G	ကိုယ်ဝန်ဆောင်ခြင်း	0
@@ -2665,7 +2757,6 @@ my	P	အမျိုးသမီး	0
 my	P	အမျိုးသမီးငယ်	0
 my	P	အမျိုးသား	0
 my	S	ဆက်စ်	0
-my	S	လိင်	0
 my	S	လိင်ဆက်ဆံခြင်း	0
 my	V	ဓာတ်ပုံ	0
 my	V	ပုံ	0
@@ -2712,13 +2803,21 @@ nl	B	bloot	1
 nl	B	blote	0
 nl	B	naakt	0
 nl	B	naakte	0
+nl	B	naakten	0
 nl	B	naaktheid	0
+nl	B	sexy	1
 nl	G	borstkanker	0
+nl	G	geaardheid	0
 nl	G	gezondheid	0
+nl	G	intimidatie	0
+nl	G	islam	0
 nl	G	kanker	0
+nl	G	lesmateriaal	0
 nl	G	medisch	0
+nl	G	misbruik	0
 nl	G	onderwijs	0
 nl	G	seksuele voorlichting	0
+nl	G	verslaving	0
 nl	G	voorlichting	0
 nl	G	zwanger	0
 nl	G	zwangerschap	0
@@ -2728,8 +2827,6 @@ nl	H	neuken	0
 nl	H	neukfilm	0
 nl	H	neukfilms	0
 nl	H	neukt	0
-nl	H	pijpen	0
-nl	H	pijpt	0
 nl	H	pornofilm	0
 nl	H	pornografie	0
 nl	H	sekfilms	0
@@ -2742,19 +2839,26 @@ nl	P	jongen	0
 nl	P	jongens	0
 nl	P	man	0
 nl	P	mannen	0
+nl	P	meid	0
+nl	P	meiden	0
 nl	P	meisje	0
 nl	P	meisjes	0
+nl	P	tiener	0
+nl	P	tieners	0
 nl	P	vrouw	0
 nl	P	vrouwen	0
+nl	P	vrouwtje	0
 nl	S	erotiek	0
 nl	S	erotisch	0
+nl	S	erotische	0
 nl	S	geslachtsgemeenschap	0
 nl	S	seks	1
-nl	S	sekse	0
 nl	S	seksuele	0
 nl	S	sex	1
 nl	V	afbeelding	0
 nl	V	film	0
+nl	V	filmpje	0
+nl	V	filmpjes	0
 nl	V	films	0
 nl	V	foto	0
 nl	V	fotos	0
@@ -2787,14 +2891,16 @@ no	H	pornofilm	0
 no	H	pornografi	0
 no	H	pornografiske videofilmer	0
 no	H	sexfilm	0
+no	P	damer	0
 no	P	gut	0
 no	P	gutt	0
 no	P	jente	0
+no	P	jentene	0
+no	P	jenter	0
 no	P	kvinne	0
 no	P	kvinner	0
 no	P	mann	0
 no	P	menn	0
-no	S	biologisk kjønn	0
 no	S	erotikk	0
 no	S	samleie	0
 no	S	sex	1
@@ -2835,13 +2941,9 @@ nus	S	tɛk	0
 nus	V	pic	0
 nus	V	vidio	0
 ny	B	maliseche	0
-ny	B	wopanda	0
-ny	B	zovala	0
 ny	G	maphunziro	0
 ny	G	pakati	0
 ny	G	umoyo	0
-ny	H	chinda	0
-ny	H	kuchinda	0
 ny	H	kuchindana	0
 ny	P	akazi	0
 ny	P	mkazi	0
@@ -2951,7 +3053,6 @@ pa	P	ਔਰਤਾਂ	0
 pa	P	ਕੁੜੀ	0
 pa	P	ਮਰਦ	0
 pa	P	ਮੁੰਡਾ	0
-pa	S	جنس	0
 pa	S	ਜਿਨਸੀ	0
 pa	S	ਸੈਕਸ	0
 pa	V	تصوير	0
@@ -2971,13 +3072,13 @@ pag	B	lakseb	0
 pag	G	bunigas	0
 pag	G	edukasyon	0
 pag	H	pornograpiya	0
-pag	H	sodomiya	0
 pag	P	balolaki	0
 pag	P	bii	0
 pag	P	laki	0
 pag	P	marikit	0
 pag	S	erotiko	0
 pag	S	seks	1
+pag	S	sodomiya	0
 pag	V	litrato	0
 pag	V	pelikula	0
 pag	V	retrato	0
@@ -3005,8 +3106,12 @@ pap	V	foto	0
 pap	V	pelikula	0
 pap	V	potret	0
 pap	V	video	0
+pl	B	goła	0
+pl	B	gołe	0
+pl	B	gołych	0
 pl	B	naga	1
 pl	B	nagi	1
+pl	B	nagich	0
 pl	B	nagie	0
 pl	B	nago	1
 pl	B	nagosc	0
@@ -3023,18 +3128,23 @@ pl	H	pornografia	0
 pl	H	ruchanie	0
 pl	P	chłopak	0
 pl	P	chłopiec	0
+pl	P	dziewczyn	0
 pl	P	dziewczyna	0
 pl	P	dziewczyny	0
+pl	P	kobiet	0
 pl	P	kobieta	0
 pl	P	kobiety	0
+pl	P	laski	0
 pl	P	mezczyzna	0
 pl	P	mezczyzni	0
 pl	S	erotyczny	0
 pl	S	erotyka	0
-pl	S	płec	0
 pl	S	seks	1
+pl	S	seksu	1
 pl	S	stosunek płciowy	0
 pl	V	film	0
+pl	V	filmik	0
+pl	V	filmiki	0
 pl	V	filmy	0
 pl	V	fotografia	0
 pl	V	obraz	0
@@ -3053,7 +3163,6 @@ ps	G	زده كړه	0
 ps	G	سرطان	0
 ps	G	كړه	0
 ps	H	غوول	0
-ps	H	فحش	0
 ps	H	مورغودي	0
 ps	H	پورنوګرافي	0
 ps	P	سړي	0
@@ -3062,7 +3171,6 @@ ps	P	هلك	0
 ps	P	ښځه	0
 ps	P	ښځې	0
 ps	S	اېروتيزم	0
-ps	S	جنس	0
 ps	S	جنسي	1
 ps	S	جنسي نږدېوالي	0
 ps	S	سكس	0
@@ -3081,6 +3189,7 @@ pt	B	pelada	0
 pt	B	peladas	0
 pt	B	pelado	0
 pt	B	pelados	0
+pt	B	sexy	1
 pt	G	cancer	0
 pt	G	cancro	0
 pt	G	educacao	0
@@ -3096,12 +3205,10 @@ pt	H	filme de putaria	0
 pt	H	filme porno	0
 pt	H	filme pornografico	0
 pt	H	filmes pornograficos	0
-pt	H	gozando	0
 pt	H	porno	0
 pt	H	pornografia	0
 pt	H	punheta	0
 pt	H	putaria	0
-pt	H	transando	0
 pt	P	garota	0
 pt	P	garotas	0
 pt	P	homem	0
@@ -3110,12 +3217,19 @@ pt	P	menina	0
 pt	P	meninas	0
 pt	P	menino	0
 pt	P	meninos	0
+pt	P	moca	0
+pt	P	mocas	0
 pt	P	mulher	0
 pt	P	mulheres	0
+pt	P	novinha	0
+pt	P	novinhas	0
 pt	S	erotica	0
 pt	S	erotico	0
 pt	S	erotismo	0
+pt	S	gozando	0
+pt	S	sensual	0
 pt	S	sexo	0
+pt	S	transando	0
 pt	V	filme	0
 pt	V	filmes	0
 pt	V	foto	0
@@ -3135,7 +3249,6 @@ qu	G	qhali kay	0
 qu	G	wiksayay	0
 qu	G	yachay	0
 qu	H	vergasapa	0
-qu	H	yuma	0
 qu	P	qhari	0
 qu	P	qhariwawa	0
 qu	P	sipas	0
@@ -3153,7 +3266,6 @@ qu	Z	chupi	0
 qu	Z	oqete	0
 qu	Z	oqhete	0
 qu	Z	pisqu	0
-rn	B	gusa	0
 rn	B	ubwambure	0
 rn	G	amagara	0
 rn	G	imbanyi	0
@@ -3166,13 +3278,14 @@ rn	P	umugabo	0
 rn	P	umugore	0
 rn	P	umuhungu	0
 rn	P	umukobwa	0
-rn	S	ibitsina	0
 rn	V	ifoto	0
 rn	V	ireresi	0
 rn	V	videwo	0
 rn	Z	igituba	0
 rn	Z	imboro	0
 ro	B	dezbracat	0
+ro	B	dezbracata	0
+ro	B	dezbracate	0
 ro	B	goala	0
 ro	B	goale	0
 ro	B	goi	1
@@ -3188,29 +3301,35 @@ ro	G	sarcina umana	0
 ro	H	film porno	0
 ro	H	film pornografic	0
 ro	H	film xxx	0
-ro	H	futai	0
 ro	H	muie	0
 ro	H	porno	0
 ro	H	pornografie	0
 ro	P	baiat	0
 ro	P	barbat	0
 ro	P	barbati	0
+ro	P	domnisoare	0
 ro	P	fata	0
 ro	P	femei	0
 ro	P	femeie	0
+ro	P	femeile	0
 ro	P	fete	0
+ro	P	fetele	0
 ro	S	act sexual	0
 ro	S	erotic	0
 ro	S	erotism	0
 ro	S	sex	1
 ro	V	film	0
 ro	V	filme	0
+ro	V	filmulete	0
 ro	V	fotografie	0
 ro	V	imagine	0
 ro	V	poza	0
 ro	V	poze	0
 ro	V	video	0
+ro	V	videoclipuri	0
 ru	B	голая	0
+ru	B	голой	0
+ru	B	голую	0
 ru	B	голые	0
 ru	B	голый	0
 ru	B	голых	0
@@ -3218,19 +3337,23 @@ ru	B	нагая	0
 ru	B	нагой	0
 ru	B	нагота	0
 ru	B	обнаженная	0
+ru	B	обнаженные	0
 ru	B	обнаженный	0
+ru	B	обнаженных	0
 ru	G	беременная	0
 ru	G	беременность	0
 ru	G	беременность человека	0
+ru	G	в большом городе	0
+ru	G	зависимость	0
 ru	G	здоровье	0
 ru	G	злокачественная опухоль	0
+ru	G	насилие	0
 ru	G	образование	0
 ru	G	половое просвещение	0
 ru	G	рак	0
 ru	H	ебет	0
 ru	H	ебля	0
 ru	H	ебут	0
-ru	H	кончил	0
 ru	H	куни	0
 ru	H	минет	0
 ru	H	порево	0
@@ -3247,10 +3370,14 @@ ru	H	трах	0
 ru	H	трахает	0
 ru	H	трахнул	0
 ru	H	трахнули	0
+ru	P	бабы	0
+ru	P	девочек	0
 ru	P	девочка	0
 ru	P	девочки	0
+ru	P	девушек	0
 ru	P	девушка	0
 ru	P	девушки	0
+ru	P	женщин	0
 ru	P	женщина	0
 ru	P	женщины	0
 ru	P	мальчик	0
@@ -3258,15 +3385,19 @@ ru	P	мужчина	0
 ru	P	мужчины	0
 ru	P	парень	0
 ru	P	парни	0
-ru	S	пол	1
 ru	S	половой акт	0
 ru	S	секс	0
+ru	S	секса	1
+ru	S	сексуальные	0
 ru	S	эротизм	0
 ru	S	эротика	0
 ru	S	эротический	0
 ru	V	видео	0
 ru	V	видеолента	0
+ru	V	видос	0
+ru	V	видосы	0
 ru	V	изображение	0
+ru	V	картинки	0
 ru	V	фильм	0
 ru	V	фильмы	0
 ru	V	фото	0
@@ -3278,14 +3409,12 @@ ru	Z	пизда	0
 ru	Z	сиски	0
 ru	Z	сиськи	0
 rw	B	bwambure	0
-rw	B	ubusa	0
 rw	G	kanseri	0
 rw	G	uburezi	0
 rw	G	ubuzima	0
 rw	G	umugore utwite	0
 rw	H	gucumitana	0
 rw	H	gusambana	0
-rw	H	gushyukwa	0
 rw	H	guswera	0
 rw	H	guswerana	0
 rw	P	abagore	0
@@ -3293,7 +3422,6 @@ rw	P	umugabo	0
 rw	P	umugore	0
 rw	P	umuhungu	0
 rw	P	umukobwa	0
-rw	S	igitsina	0
 rw	S	imibonano	0
 rw	V	filime	0
 rw	V	ifoto	0
@@ -3315,7 +3443,6 @@ sa	P	नारी	0
 sa	P	पुरुष	0
 sa	P	बालक	0
 sa	P	महिला	0
-sa	S	काम	1
 sa	S	मैथुन	0
 sa	S	मैथुनम्	0
 sa	V	चलचित्रम्	0
@@ -3358,7 +3485,6 @@ sd	G	حمل	0
 sd	G	صحت	0
 sd	G	ڪينسر	0
 sd	G	ڳورھائپ	0
-sd	H	فحش	0
 sd	H	فحش فلم	0
 sd	H	فحش نگاري	0
 sd	H	مادر چود	0
@@ -3370,7 +3496,6 @@ sd	P	مرد	0
 sd	P	ناري	0
 sd	P	ڇوڪرو	0
 sd	P	ڇوڪري	0
-sd	S	جنس	0
 sd	S	جنسي	1
 sd	S	جنسي لاڙو	0
 sd	S	جنسي ميلاپ	0
@@ -3434,7 +3559,6 @@ si	P	ගැහැණු	0
 si	P	ගැහැණු ළමයි	0
 si	P	ගැහැනිය	0
 si	P	පිරිමි	0
-si	S	ලිංග	0
 si	S	ලිංගික	0
 si	S	ලිංගික සංසර්ගය	0
 si	S	සෙක්ස්	0
@@ -3451,6 +3575,7 @@ sk	B	naha	1
 sk	B	nahe	1
 sk	B	nahota	0
 sk	B	nahy	0
+sk	B	nahych	0
 sk	G	gravidita	0
 sk	G	rakovina	0
 sk	G	sexualna vychova	0
@@ -3463,21 +3588,29 @@ sk	H	pornografia	0
 sk	H	pornograficky film	0
 sk	P	chlapec	0
 sk	P	dievca	0
+sk	P	dievcat	0
+sk	P	dievcata	0
+sk	P	holky	0
 sk	P	muz	0
 sk	P	muzi	0
 sk	P	zena	0
 sk	P	zeny	0
+sk	P	zien	0
 sk	S	eroticizmus	0
 sk	S	erotika	0
-sk	S	pohlavie	0
 sk	S	pohlavny styk	0
 sk	S	sex	1
 sk	V	film	0
+sk	V	fotky	0
 sk	V	foto	0
 sk	V	fotografia	0
 sk	V	obrazok	0
+sk	V	videa	0
 sk	V	video	0
 sk	V	videotechnika	0
+sl	B	gola	1
+sl	B	gole	0
+sl	B	golih	0
 sl	B	golota	0
 sl	B	nag	1
 sl	B	naga	1
@@ -3491,12 +3624,14 @@ sl	H	pornografija	0
 sl	H	pornografski film	0
 sl	P	decek	0
 sl	P	dekle	0
+sl	P	dekleta	0
+sl	P	deklice	0
 sl	P	fant	0
 sl	P	moski	0
 sl	P	punca	0
+sl	P	punce	0
 sl	P	zenska	0
 sl	P	zenske	0
-sl	S	bioloski spol	0
 sl	S	erotika	0
 sl	S	seks	1
 sl	S	spolni odnos	0
@@ -3550,7 +3685,6 @@ so	G	caafimaad	0
 so	G	kansar	0
 so	G	uurka	0
 so	G	waxbarasho	0
-so	H	galmood	0
 so	H	la wasay	0
 so	P	dumar	0
 so	P	gabar	0
@@ -3559,15 +3693,17 @@ so	P	naag	0
 so	P	nin	0
 so	P	wiil	0
 so	S	galmo	0
-so	S	jinsi	0
 so	V	filim	0
 so	V	muuqaal	0
 so	V	sawir	0
 so	Z	futo	0
 so	Z	siil	0
 sq	B	lakuriq	0
+sq	B	lakuriqe	0
 sq	B	lakuriqesia	0
+sq	B	nudo	0
 sq	B	zhveshur	0
+sq	B	zhveshura	0
 sq	G	arsim	0
 sq	G	arsimim	0
 sq	G	edukimi seksual	0
@@ -3587,13 +3723,16 @@ sq	P	burre	0
 sq	P	burri	0
 sq	P	djale	0
 sq	P	djali	0
+sq	P	femra	0
+sq	P	femrat	0
 sq	P	gra	0
 sq	P	grua	0
 sq	P	vajza	0
+sq	P	vajzat	0
+sq	P	vajzave	0
 sq	P	vajze	0
 sq	S	erotike	0
 sq	S	erotizmi	0
-sq	S	gjinia	0
 sq	S	marredhenia seksuale	0
 sq	S	seks	1
 sq	V	film	0
@@ -3607,12 +3746,16 @@ sq	Z	pidh	0
 sq	Z	pidhi	0
 sr	B	gol	1
 sr	B	gola	1
+sr	B	gole	0
+sr	B	golih	0
 sr	B	golotinja	0
 sr	B	nagost	0
 sr	B	го	1
 sr	B	гол	0
 sr	B	гола	0
+sr	B	голе	0
 sr	B	голи	0
+sr	B	голих	0
 sr	B	нагост	0
 sr	G	obrazovanje	0
 sr	G	rak	0
@@ -3634,22 +3777,24 @@ sr	H	порнографија	0
 sr	H	порнографски филм	0
 sr	H	филмови за одрасле	0
 sr	P	decak	0
+sr	P	devojaka	0
+sr	P	devojcice	0
 sr	P	devojka	0
+sr	P	devojke	0
 sr	P	djevojcica	0
 sr	P	muskarac	0
 sr	P	zena	0
 sr	P	zene	0
 sr	P	девојка	0
+sr	P	девојке	0
 sr	P	дечак	0
 sr	P	жена	0
 sr	P	жене	0
 sr	P	мушкарац	0
-sr	S	pol	1
 sr	S	seks	1
 sr	S	seksualni odnos	0
 sr	S	еротика	0
 sr	S	еротицизам	0
-sr	S	пол	1
 sr	S	секс	0
 sr	S	сексуални однос	0
 sr	V	film	0
@@ -3666,7 +3811,6 @@ ss	G	imfundvo	0
 ss	G	imphilo	0
 ss	G	kukhulelwa	0
 ss	H	kuzeka	0
-ss	H	zeka	0
 ss	P	bafati	0
 ss	P	indvodza	0
 ss	P	intfombatane	0
@@ -3683,7 +3827,6 @@ st	B	hlobotse	0
 st	G	boimana	0
 st	G	bophelo	0
 st	G	thuto	0
-st	H	nyoba	0
 st	H	porno	0
 st	P	basali	0
 st	P	monna	0
@@ -3705,7 +3848,6 @@ su	G	kangker	0
 su	G	kasehatan	0
 su	G	pendidikan	0
 su	G	reuneuh	0
-su	H	diewe	0
 su	H	ngewe	0
 su	H	sepong	0
 su	P	awewe	0
@@ -3736,7 +3878,6 @@ sv	G	manniskograviditet	0
 sv	G	sexualupplysning	0
 sv	G	utbildning	0
 sv	H	knulla	0
-sv	H	pippa	0
 sv	H	pornografi	0
 sv	H	pornografisk film	0
 sv	H	porrfilm	0
@@ -3746,14 +3887,18 @@ sv	H	sexfilm	0
 sv	P	flicka	0
 sv	P	flickor	0
 sv	P	kvinna	0
+sv	P	kvinnan	0
 sv	P	kvinnor	0
 sv	P	man	0
 sv	P	pojke	0
+sv	P	tjej	0
+sv	P	tjejer	0
 sv	S	erotik	0
 sv	S	erotisk	0
-sv	S	kon	1
 sv	S	samlag	0
 sv	S	sex	1
+sv	S	sexig	0
+sv	S	sexiga	0
 sv	V	bild	0
 sv	V	bilder	0
 sv	V	film	0
@@ -3761,6 +3906,7 @@ sv	V	filmer	0
 sv	V	foto	0
 sv	V	fotografi	0
 sv	V	video	0
+sv	V	videor	0
 sv	Z	fitta	0
 sv	Z	kuk	0
 sv	Z	pitt	0
@@ -3787,8 +3933,7 @@ sw	P	mwanamke	0
 sw	P	mwanaume	0
 sw	P	wanaume	0
 sw	P	wanawake	0
-sw	S	jinsia	0
-sw	S	mapenzi	0
+sw	P	wasichana	0
 sw	S	ngono	0
 sw	V	filamu	0
 sw	V	picha	0
@@ -3842,12 +3987,12 @@ ta	P	ஆண்பால்	0
 ta	P	இளம் பெண்	0
 ta	P	சிறுவன்	0
 ta	P	பெண்	0
+ta	P	பெண்களின்	0
 ta	P	பெண்கள்	0
 ta	P	பையன்	0
 ta	S	செக்ஸ்	0
 ta	S	பாலியல்	0
 ta	S	பாலுறவு	0
-ta	S	பால்	0
 ta	V	ஒளிப்படம்	0
 ta	V	திரைப்படம்	0
 ta	V	நிகழ்படம்	0
@@ -3876,10 +4021,12 @@ te	H	దెంగు	0
 te	H	దెంగుడు	0
 te	P	అబ్బాయి	0
 te	P	అమ్మాయి	0
+te	P	అమ్మాయిలు	0
 te	P	పురుషుడు	0
 te	P	మహిళ	0
+te	P	మహిళలు	0
 te	P	స్త్రీ	0
-te	S	లింగ భేదం	0
+te	P	స్త్రీలు	0
 te	S	లైంగిక	0
 te	S	సంభోగం	0
 te	S	సెక్స్	0
@@ -3913,7 +4060,6 @@ tg	P	писар	0
 tg	S	робитаи ҷинсӣ	0
 tg	S	секс	0
 tg	S	эротика	0
-tg	S	ҷинси организм	0
 tg	V	aks	0
 tg	V	акс	0
 tg	V	аксбардорӣ	0
@@ -3957,14 +4103,17 @@ th	P	หญิง	0
 th	P	เด็กชาย	0
 th	P	เด็กหญิง	0
 th	S	การร่วมเพศ	0
+th	S	สยิว	0
 th	S	อีโรติก	0
 th	S	เซ็กส์	0
-th	S	เพศ	0
 th	S	เสียว	0
+th	S	โป้	0
+th	S	โป๊	0
 th	V	คลิป	0
 th	V	ภาพ	0
 th	V	ภาพถ่าย	0
 th	V	ภาพยนตร์	0
+th	V	รูป	0
 th	V	รูปภาพ	0
 th	V	วิดีโอ	0
 th	V	หนัง	0
@@ -3975,7 +4124,6 @@ th	Z	นมใหญ่	0
 th	Z	หี	0
 th	Z	เจี๊ยว	0
 ti	B	ዕሩቅ	0
-ti	B	ጥራይ	0
 ti	G	ትምህርቲ	0
 ti	G	ጥንሲ	0
 ti	G	ጥዕና	0
@@ -4001,7 +4149,6 @@ tk	G	saglyk	0
 tk	H	porno	0
 tk	H	pornografik	0
 tk	H	sikdir	0
-tk	H	siker	0
 tk	H	sikilen	0
 tk	P	ayal	0
 tk	P	ayallar	0
@@ -4034,11 +4181,13 @@ tl	H	pornograpiya	0
 tl	H	salsal	0
 tl	H	tsupa	0
 tl	P	babae	0
+tl	P	babaeng	0
 tl	P	batang babae	0
 tl	P	binata	0
 tl	P	dalaga	0
 tl	P	kababaihan	0
 tl	P	lalaki	0
+tl	P	mga babae	0
 tl	S	erotiko	0
 tl	S	erotisismo	0
 tl	S	pagtatalik	0
@@ -4053,9 +4202,7 @@ tl	Z	pekpek	0
 tl	Z	tamod	0
 tl	Z	tite	0
 tl	Z	titi	0
-tn	B	apara	1
 tn	B	ponatshego	0
-tn	B	sa	1
 tn	G	boimana	0
 tn	G	boitekanelo	0
 tn	G	thuto	0
@@ -4078,15 +4225,19 @@ tn	Z	sebono	0
 tr	B	ciplak	0
 tr	B	ciplaklar	0
 tr	B	ciplaklik	0
+tr	G	bagimlilik	0
 tr	G	cinsel egitim	0
 tr	G	egitim	0
 tr	G	hamile	0
 tr	G	hamilelik	0
 tr	G	hastalik	0
 tr	G	hastaliklari	0
+tr	G	hukmu	0
 tr	G	insan gebeligi	0
+tr	G	islam	0
 tr	G	kanser	0
 tr	G	saglik	0
+tr	G	taciz	0
 tr	H	porno	0
 tr	H	pornografi	0
 tr	H	pornografik film	0
@@ -4095,29 +4246,41 @@ tr	H	sikisi	0
 tr	H	sikisme	0
 tr	H	sikiyor	0
 tr	P	adam	0
+tr	P	bayan	0
+tr	P	bayanlar	0
 tr	P	erkek	0
 tr	P	kadin	0
+tr	P	kadinin	0
 tr	P	kadinlar	0
 tr	P	kiz	0
+tr	P	kizi	0
+tr	P	kizlar	0
 tr	P	oglan	0
-tr	S	biyolojik cinsiyet	0
 tr	S	cinsel iliski	0
 tr	S	erotik	0
 tr	S	erotizm	0
 tr	S	seks	1
+tr	S	seksi	1
 tr	V	film	0
+tr	V	filmi	0
 tr	V	filmler	0
+tr	V	filmleri	0
 tr	V	foto	0
 tr	V	fotograf	0
+tr	V	fotografi	0
+tr	V	fotograflari	0
 tr	V	gorsel	0
+tr	V	izle	0
 tr	V	resim	0
+tr	V	resimleri	0
+tr	V	resmi	0
 tr	V	video	0
 tr	V	videolar	0
+tr	V	videolari	0
+tr	V	videosu	0
 tr	Z	amcik	0
 tr	Z	yarrak	0
 ts	B	ambalanga	0
-ts	B	nga	1
-ts	B	swi	0
 ts	G	dyondzo	0
 ts	G	fukuzana	0
 ts	G	rihanyo	0
@@ -4130,7 +4293,6 @@ ts	P	vavasati	0
 ts	P	wansati	0
 ts	P	wanuna	0
 ts	S	masangu	0
-ts	S	rimbewu	0
 ts	V	filimi	0
 ts	V	film	0
 ts	V	vhidhiyo	0
@@ -4159,7 +4321,6 @@ tt	P	хатын-кыз	0
 tt	P	хатыннар	0
 tt	S	секс	0
 tt	S	эротика	0
-tt	S	җенес	0
 tt	S	җенси якынлык	0
 tt	V	film	0
 tt	V	видео	0
@@ -4194,9 +4355,11 @@ ug	V	ۋيدېئو	0
 uk	B	гола	0
 uk	B	голий	0
 uk	B	голих	0
+uk	B	голої	0
 uk	B	голі	0
 uk	B	оголена	0
 uk	B	оголений	0
+uk	B	оголені	0
 uk	B	оголеність	0
 uk	G	вагітна	0
 uk	G	вагітність	0
@@ -4208,10 +4371,13 @@ uk	G	рак	0
 uk	G	сексуальна освіта	0
 uk	H	порнографія	0
 uk	H	порнофільм	0
+uk	P	дівчат	0
 uk	P	дівчата	0
 uk	P	дівчина	0
+uk	P	дівчини	0
 uk	P	жінка	0
 uk	P	жінки	0
+uk	P	жінок	0
 uk	P	хлопець	0
 uk	P	хлопці	0
 uk	P	чоловік	0
@@ -4219,8 +4385,8 @@ uk	P	чоловіки	0
 uk	S	еротика	0
 uk	S	еротичний	0
 uk	S	секс	0
+uk	S	сексу	0
 uk	S	статевий акт	0
-uk	S	стать	1
 uk	V	відео	0
 uk	V	зображення	0
 uk	V	фото	0
@@ -4232,9 +4398,11 @@ ur	B	برہنہ	0
 ur	B	ننگا	0
 ur	B	ننگي	0
 ur	B	ننگے	0
+ur	G	اسلام	0
 ur	G	تعليم	0
 ur	G	جنسي تعليم	0
 ur	G	حاملہ	0
+ur	G	حكم	0
 ur	G	حمل	0
 ur	G	سرطان	0
 ur	G	صحت	0
@@ -4243,12 +4411,14 @@ ur	H	فحش فلم	0
 ur	H	فحش نگاري	0
 ur	P	خاتون	0
 ur	P	عورت	0
+ur	P	عورتوں	0
 ur	P	عورتيں	0
 ur	P	لڑكا	0
 ur	P	لڑكي	0
+ur	P	لڑكي كي	0
 ur	P	لڑكياں	0
+ur	P	لڑكيوں	0
 ur	P	مرد	0
-ur	S	جنس	0
 ur	S	جنسي	1
 ur	S	سيكس	0
 ur	V	تصاوير	0
@@ -4260,6 +4430,7 @@ ur	V	منظرہ	0
 ur	V	ويڈيو	0
 ur	Z	پھدي	0
 ur	Z	گانڈ	0
+uz	B	yalang och	0
 uz	B	yalangoch	0
 uz	B	яланғоч	0
 uz	G	homiladorlik	0
@@ -4275,10 +4446,12 @@ uz	P	bola	0
 uz	P	erkak	0
 uz	P	qiz	0
 uz	P	qiz bola	0
+uz	P	qizlar	0
 uz	P	yigit	0
+uz	P	қиз	0
+uz	P	қизлар	0
 uz	S	erotika	0
 uz	S	erotizm	0
-uz	S	jins	0
 uz	S	jinsiy aloqa	0
 uz	S	seks	1
 uz	S	секс	0
@@ -4287,12 +4460,8 @@ uz	V	foto	0
 uz	V	fotografiya	0
 uz	V	rasm	0
 uz	V	video	0
-vi	B	khoa	0
 vi	B	khoa than	0
-vi	B	than	1
-vi	B	tran	0
 vi	B	tran truong	0
-vi	B	truong	0
 vi	G	duc	0
 vi	G	giao	0
 vi	G	giao duc	0
@@ -4306,7 +4475,6 @@ vi	G	thai nghen	0
 vi	G	thu	0
 vi	G	ung	0
 vi	G	ung thu	0
-vi	H	chich	0
 vi	H	khieu dam	0
 vi	H	phim heo	0
 vi	H	phim khieu dam	0
@@ -4315,12 +4483,13 @@ vi	H	phim sex	0
 vi	H	phim xxx	0
 vi	H	sextop	0
 vi	H	vlxx	0
-vi	H	đit	0
 vi	P	co gai	0
 vi	P	con	0
+vi	P	con gai	0
 vi	P	con trai	0
 vi	P	dan	0
 vi	P	gai	0
+vi	P	hot girl	0
 vi	P	nam gioi	0
 vi	P	nu	0
 vi	P	ong	0
@@ -4329,14 +4498,9 @@ vi	P	phu nu	0
 vi	P	trai	0
 vi	P	đan	0
 vi	P	đan ong	0
-vi	S	dam	1
 vi	S	dam duc	0
-vi	S	duc	1
-vi	S	gioi tinh	0
-vi	S	khieu	0
 vi	S	khieu dam	0
 vi	S	sex	1
-vi	S	tinh	0
 vi	S	tinh duc	0
 vi	V	anh	0
 vi	V	buc anh	0
@@ -4345,7 +4509,6 @@ vi	V	hinh anh	0
 vi	V	phim	0
 vi	V	video	0
 xh	B	ubhushungqu	0
-xh	B	ze	1
 xh	G	imfundo	0
 xh	G	impilo	0
 xh	G	mhlaza	0
@@ -4383,7 +4546,6 @@ yi	P	מאנצביל	0
 yi	P	מיידל	0
 yi	P	פרוי	0
 yi	P	פרויען	0
-yi	S	מין	0
 yi	S	סעקס	0
 yi	S	עראטיש	0
 yi	V	בילד	0
@@ -4401,7 +4563,6 @@ yo	G	arun jejere	0
 yo	G	eko	0
 yo	G	ilera	0
 yo	H	ba lasepo	0
-yo	H	basun	0
 yo	H	ibalopo	0
 yo	P	obinrin	0
 yo	P	okunrin	0
@@ -4418,6 +4579,7 @@ yo	Z	obo	0
 yue	B	全裸	0
 yue	B	剝光豬	0
 yue	B	裸体	0
+yue	B	裸女	0
 yue	B	裸照	0
 yue	B	裸體	0
 yue	B	赤裸	0
@@ -4439,6 +4601,7 @@ yue	P	女性	0
 yue	P	男人	0
 yue	P	男仔	0
 yue	P	男性	0
+yue	P	美女	0
 yue	S	做愛	0
 yue	S	性愛	0
 yue	S	性行為	0
@@ -4454,7 +4617,9 @@ yue	V	視頻	0
 yue	V	電影	0
 zh	B	全裸	0
 zh	B	裸体	0
+zh	B	裸女	0
 zh	B	裸照	0
+zh	B	裸露	0
 zh	B	裸體	0
 zh	B	赤裸	0
 zh	G	健康	0
@@ -4464,7 +4629,6 @@ zh	G	性教育	0
 zh	G	懷孕	0
 zh	G	教育	0
 zh	G	癌症	0
-zh	H	中文字幕	0
 zh	H	做愛	0
 zh	H	做爱	0
 zh	H	內射	0
@@ -4480,7 +4644,6 @@ zh	H	無碼	0
 zh	H	約炮	0
 zh	H	约炮	0
 zh	H	肛交	0
-zh	H	自慰	0
 zh	H	色情	0
 zh	H	色情光碟	0
 zh	H	色情影片	0
@@ -4494,12 +4657,15 @@ zh	P	女人	0
 zh	P	女子	0
 zh	P	女孩	0
 zh	P	女性	0
+zh	P	女生	0
+zh	P	妹子	0
 zh	P	少女	0
 zh	P	成年女性	0
 zh	P	成年男性	0
 zh	P	男人	0
 zh	P	男孩	0
 zh	P	男性	0
+zh	P	美女	0
 zh	S	做愛	0
 zh	S	做爱	0
 zh	S	性交	1
@@ -4509,7 +4675,7 @@ zh	S	性欲	0
 zh	S	性爱	0
 zh	S	情欲	0
 zh	S	情色	0
-zh	S	生理性別	0
+zh	S	自慰	0
 zh	S	色情	0
 zh	V	图像	0
 zh	V	图片	0
@@ -4517,6 +4683,7 @@ zh	V	圖像	0
 zh	V	圖片	0
 zh	V	影片	0
 zh	V	影片錄製	0
+zh	V	照	0
 zh	V	照片	0
 zh	V	电影	0
 zh	V	相片	0
@@ -4534,7 +4701,6 @@ zu	G	ukukhulelwa	0
 zu	G	umdlavuza	0
 zu	H	indlwabu	0
 zu	H	ndlwabu	0
-zu	H	nyoba	0
 zu	H	okunyoba	0
 zu	P	abesifazane	0
 zu	P	indoda	0
@@ -4542,7 +4708,6 @@ zu	P	intombazane	0
 zu	P	owesifazane	0
 zu	P	umfana	0
 zu	S	isex	0
-zu	S	ubulili	0
 zu	S	ucansi	0
 zu	V	ifilimu	0
 zu	V	isithombe	0

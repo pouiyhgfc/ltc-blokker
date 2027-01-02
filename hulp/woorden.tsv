@@ -11,7 +11,7 @@ ace	G	kesehatan	eigen
 ace	G	pendidikan	eigen
 ace	H	dicumbu	toxicity200
 ace	H	meusetubohi	toxicity200
-ace	H	penyodomi	toxicity200
+ace	S	penyodomi	toxicity200
 ace	P	agam	eigen
 ace	P	aneuk	eigen
 ace	P	dara	eigen
@@ -26,7 +26,6 @@ ace	V	video	eigen
 ace	Z	pala peler	toxicity200
 ace	Z	pepek	toxicity200
 ace	Z	puki	toxicity200
-af	B	kaal	eigen
 af	B	naak	eigen
 af	B	naaktheid	wikidata
 af	G	gesondheid	wikidata
@@ -42,7 +41,6 @@ af	P	seun	eigen
 af	P	vrou	wikidata
 af	P	vroue	eigen
 af	S	eroties	eigen
-af	S	geslag	wikidata
 af	S	seks	wikidata
 af	V	beeld	eigen
 af	V	fliek	eigen
@@ -128,12 +126,10 @@ ar	H	انيك	toxicity200
 ar	H	بورنو	bestaand
 ar	H	بورنوجرافيا	wikidata
 ar	H	تنيك	bestaand
-ar	H	سحاق	ldnoobw
 ar	H	سكس	bestaand
 ar	H	فلم اباحي	wikidata
 ar	H	فيلم بورنوجرافي	wikidata
 ar	H	فيلم د لپورنو	wikidata
-ar	H	لواط	ldnoobw
 ar	H	متناكه	bestaand
 ar	H	نيك	bestaand
 ar	H	ينيك	bestaand
@@ -154,7 +150,6 @@ ar	P	نساء	eigen
 ar	P	ولد	wikidata
 ar	S	اباحيه	eigen
 ar	S	جنس	wikidata
-ar	S	جينس بيولوجي	wikidata
 ar	S	سكس	wikidata
 ar	S	سكسي	eigen
 ar	S	شبقيه	wikidata
@@ -205,7 +200,6 @@ as	P	লৰা	eigen
 as	S	চেক্স	eigen
 as	S	যৌন	eigen
 as	S	যৌন সংগম	wikidata
-as	S	লিংগ	wikidata
 as	V	চলচ্চিত্ৰ	wikidata
 as	V	চিনেমা	eigen
 as	V	ছবি	eigen
@@ -247,8 +241,6 @@ ay	P	imilla	eigen
 ay	P	warmi	wikidata
 ay	P	warminaka	eigen
 ay	P	yuqalla	eigen
-ay	S	chacha	eigen
-ay	S	warmi	eigen
 ay	V	jamuqa	eigen
 ay	V	pelicula	eigen
 ay	V	video	eigen
@@ -313,7 +305,6 @@ ba	P	ҡатын	wikidata
 ba	P	ҡатындар	eigen
 ba	P	ҡыҙ	eigen
 ba	P	ҡыҙы	wikidata
-ba	S	енес	wikidata
 ba	S	енси акт	wikidata
 ba	S	секс	eigen
 ba	S	эротика	eigen
@@ -329,7 +320,6 @@ ban	G	kesehatan	eigen
 ban	G	pangajian	wikidata
 ban	G	pendidikan	eigen
 ban	H	kajangkutin	toxicity200
-ban	H	katuk	toxicity200
 ban	H	kocok malu	toxicity200
 ban	P	anak	eigen
 ban	P	cening	eigen
@@ -371,8 +361,6 @@ be	P	мужчына	wikidata
 be	P	хлопчык	wikidata
 be	S	палавы акт	wikidata
 be	S	плоцевы акт	wikidata
-be	S	плоць	wikidata
-be	S	пол	wikidata
 be	S	сэкс	eigen
 be	S	эратызм	wikidata
 be	S	эротыка	eigen
@@ -415,7 +403,6 @@ bg	P	момиче	wikidata
 bg	P	момче	wikidata
 bg	P	мъж	wikidata
 bg	S	еротика	eigen
-bg	S	пол	wikidata
 bg	S	секс	wikidata
 bg	V	видео	wikidata
 bg	V	изображение	wikidata
@@ -452,7 +439,6 @@ bm	P	cɛw	eigen
 bm	P	muso	eigen
 bm	P	musow	eigen
 bm	P	sunguru	eigen
-bm	S	cɛnimuso	eigen
 bm	V	filimu	eigen
 bm	V	ja	eigen
 bm	V	wideyo	eigen
@@ -482,7 +468,6 @@ bn	P	পুরুষ মানুষ	wikidata
 bn	P	মহিলা	eigen
 bn	P	মেয়ে	wikidata
 bn	S	কামুকতা	wikidata
-bn	S	জৈবিক লিঙ্গ	wikidata
 bn	S	যৌন	eigen
 bn	S	যৌনসঙ্গম	wikidata
 bn	S	সেক্স	eigen
@@ -507,8 +492,6 @@ bs	G	rak	wikidata
 bs	G	seksualno obrazovanje	wikidata
 bs	G	trudnoca	wikidata
 bs	G	zdravlje	wikidata
-bs	H	pornic	toxicity200
-bs	H	pornica	toxicity200
 bs	H	porno	toxicity200
 bs	H	pornografija	wikidata
 bs	P	djecak	eigen
@@ -519,7 +502,6 @@ bs	P	zene	eigen
 bs	S	erotika	eigen
 bs	S	seks	eigen
 bs	S	seksualni odnos	wikidata
-bs	S	spol	wikidata
 bs	V	film	wikidata
 bs	V	fotografija	wikidata
 bs	V	slika	wikidata
@@ -559,7 +541,6 @@ ceb	B	hubo	eigen
 ceb	G	edukasyon	wikidata
 ceb	G	kahimsog	eigen
 ceb	G	panglawas	wikidata
-ceb	H	iyot	toxicity200
 ceb	H	iyota	toxicity200
 ceb	H	iyotan	toxicity200
 ceb	H	nagiyot	toxicity200
@@ -593,7 +574,6 @@ ckb	G	شێرپەنجە	wikidata
 ckb	G	پەروەردە	wikidata
 ckb	H	فيلمي پۆرنۆگرافي	wikidata
 ckb	H	پۆڕن	wikidata
-ckb	H	گان	toxicity200
 ckb	H	گاندەر	toxicity200
 ckb	H	گانكەر	toxicity200
 ckb	P	كوڕ	wikidata
@@ -602,7 +582,6 @@ ckb	P	پياو	wikidata
 ckb	P	ژن	wikidata
 ckb	P	ژنان	eigen
 ckb	S	ئيرۆتيزم	wikidata
-ckb	S	زايەند	wikidata
 ckb	S	سكسي	eigen
 ckb	S	سێكس	wikidata
 ckb	V	فيلم	wikidata
@@ -629,7 +608,6 @@ crh	P	erkek insan	wikidata
 crh	P	qadin	wikidata
 crh	P	qadinlar	eigen
 crh	P	qiz	eigen
-crh	S	cinis	wikidata
 crh	S	erotika	eigen
 crh	S	seks	eigen
 crh	V	film	wikidata
@@ -642,7 +620,6 @@ cs	B	naha	eigen
 cs	B	nahe	eigen
 cs	B	nahota	wikidata
 cs	B	nahy	eigen
-cs	B	nazi	eigen
 cs	G	rakovina	wikidata
 cs	G	sexualni vychova	wikidata
 cs	G	tehotenstvi	wikidata
@@ -665,7 +642,6 @@ cs	P	zena	wikidata
 cs	P	zeny	eigen
 cs	S	eroticky	eigen
 cs	S	erotika	eigen
-cs	S	pohlavi	wikidata
 cs	S	pohlavni styk	wikidata
 cs	S	sex	eigen
 cs	V	film	wikidata
@@ -696,7 +672,6 @@ cy	P	merch	wikidata
 cy	S	cyfathrach rywiol	wikidata
 cy	S	erotiaeth	wikidata
 cy	S	erotig	eigen
-cy	S	rhyw	wikidata
 cy	V	delwedd	wikidata
 cy	V	ffilm	wikidata
 cy	V	ffoto	eigen
@@ -779,7 +754,6 @@ de	P	manner	eigen
 de	S	erotik	wikidata
 de	S	erotisch	eigen
 de	S	erotismus	wikidata
-de	S	geschlecht	wikidata
 de	S	geschlechtsverkehr	wikidata
 de	S	sex	eigen
 de	V	abbild	wikidata
@@ -804,7 +778,6 @@ din	P	diar	eigen
 din	P	moc	eigen
 din	P	nya	eigen
 din	P	tik	eigen
-din	S	koc	eigen
 din	S	ŋuɔ̈tkathɔn	wikidata
 din	V	pic	eigen
 din	V	pidio	eigen
@@ -819,7 +792,6 @@ dz	S	འཁྲིག་སྤྱོད	eigen
 dz	V	གློག་བརྙན	eigen
 dz	V	པར	eigen
 dz	V	བརྙན་འཕྲིན	eigen
-ee	B	ama	eigen
 ee	B	gbɔlo	eigen
 ee	G	cancer	wikidata
 ee	G	lamese	eigen
@@ -862,7 +834,6 @@ el	S	ερωτικος	eigen
 el	S	ερωτισμος	wikidata
 el	S	σεξ	eigen
 el	S	συνουσια	wikidata
-el	S	φυλο	wikidata
 el	V	βιντεο	wikidata
 el	V	εικονα	wikidata
 el	V	ταινια	wikidata
@@ -870,7 +841,6 @@ el	V	ταινιες	eigen
 el	V	φωτογραφια	wikidata
 el	Z	μουνι	bestaand
 el	Z	πιπα	bestaand
-en	B	bare	eigen
 en	B	naked	eigen
 en	B	nude	eigen
 en	B	nudes	eigen
@@ -914,7 +884,7 @@ en	H	milf	bestaand
 en	H	milfs	bestaand
 en	H	nsfw	bestaand
 en	H	onlyfans	bestaand
-en	H	orgy	bestaand
+en	S	orgy	bestaand
 en	H	porn	bestaand
 en	H	porno	bestaand
 en	H	pornographic film	wikidata
@@ -987,8 +957,6 @@ eo	G	sano	wikidata
 eo	G	seksa edukado	wikidata
 eo	H	fik	ldnoobw
 eo	H	fikado	ldnoobw
-eo	H	fiki	ldnoobw
-eo	H	fiku	ldnoobw
 eo	H	kacsuculo	ldnoobw
 eo	H	pornografia filmo	wikidata
 eo	H	pornografio	wikidata
@@ -1021,10 +989,10 @@ es	G	embarazada	eigen
 es	G	embarazo	eigen
 es	G	embarazo humano	wikidata
 es	G	salud	wikidata
-es	H	chupando	bestaand
+es	S	chupando	bestaand
 es	H	cine pornografico	wikidata
 es	H	cinematografia pornografica	wikidata
-es	H	cogiendo	bestaand
+es	S	cogiendo	bestaand
 es	H	follando	bestaand
 es	H	follar	bestaand
 es	H	mamada	bestaand
@@ -1086,7 +1054,6 @@ et	P	tudruk	wikidata
 et	S	erootika	wikidata
 et	S	erootiline	eigen
 et	S	seks	eigen
-et	S	sugu	wikidata
 et	S	suguuhe	wikidata
 et	V	film	wikidata
 et	V	foto	wikidata
@@ -1154,7 +1121,6 @@ fa	P	مردان	eigen
 fa	P	پسر	wikidata
 fa	S	اميزش جنسي	wikidata
 fa	S	تن‌كامگي	wikidata
-fa	S	جنس	wikidata
 fa	S	سكس	eigen
 fa	S	سكسي	eigen
 fa	S	شهواني	eigen
@@ -1213,7 +1179,6 @@ fi	P	tytto	wikidata
 fi	S	eroottinen	eigen
 fi	S	erotiikka	wikidata
 fi	S	seksi	eigen
-fi	S	sukupuoli	wikidata
 fi	S	yhdynta	wikidata
 fi	V	elokuva	wikidata
 fi	V	elokuvat	eigen
@@ -1230,18 +1195,14 @@ fi	Z	pillu	ldnoobw
 fi	Z	pillut	ldnoobw
 fi	Z	tussu	ldnoobw
 fj	B	luva	eigen
-fj	B	wale	eigen
 fj	G	bula	wikidata
 fj	G	vuli	eigen
 fj	H	cai	toxicity200
-fj	H	caita	toxicity200
-fj	H	caiti	toxicity200
 fj	P	cauravou	eigen
 fj	P	marama	wikidata
 fj	P	tagane	wikidata
 fj	P	yalewa	eigen
 fj	S	veiyacovi	eigen
-fj	S	yalewa	wikidata
 fj	V	itaba	eigen
 fj	V	iyaloyalo	wikidata
 fj	V	vidio	eigen
@@ -1268,7 +1229,7 @@ fr	H	partouze	bestaand
 fr	H	porno	toxicity200
 fr	H	porno hard	wikidata
 fr	H	pornographie	wikidata
-fr	H	sodomie	bestaand
+fr	S	sodomie	bestaand
 fr	P	femme	wikidata
 fr	P	femmes	eigen
 fr	P	fille	wikidata
@@ -1383,7 +1344,6 @@ gn	P	kunanguera	eigen
 gn	P	kunatai	eigen
 gn	P	mita	eigen
 gn	P	tajyra	eigen
-gn	S	mena	wikidata
 gn	S	poreno	wikidata
 gn	S	poreu	eigen
 gn	V	foto	eigen
@@ -1433,7 +1393,6 @@ ha	P	mata	eigen
 ha	P	namiji	wikidata
 ha	P	yarinya	wikidata
 ha	P	yaro	wikidata
-ha	S	jinsi	eigen
 ha	V	bidiyo	wikidata
 ha	V	fim	wikidata
 ha	V	hoto	wikidata
@@ -1469,7 +1428,6 @@ he	P	ילדה	wikidata
 he	P	נשים	eigen
 he	S	אירוטי	eigen
 he	S	יחסי מין	wikidata
-he	S	מין	wikidata
 he	S	סקס	eigen
 he	V	וידאו	wikidata
 he	V	סרט	wikidata
@@ -1504,7 +1462,6 @@ hi	P	लडकी	wikidata
 hi	S	कामवासना	eigen
 hi	S	कामोद्दीपक	wikidata
 hi	S	यौन	eigen
-hi	S	लिंग	wikidata
 hi	S	सम्भोग	wikidata
 hi	S	सेक्स	eigen
 hi	V	तस्वीर	eigen
@@ -1526,8 +1483,6 @@ hr	G	obrazovanje	wikidata
 hr	G	rak	wikidata
 hr	G	trudnoca	wikidata
 hr	G	zdravlje	wikidata
-hr	H	pornic	toxicity200
-hr	H	pornica	toxicity200
 hr	H	porno	toxicity200
 hr	H	pornografija	wikidata
 hr	H	pornografski film	wikidata
@@ -1543,7 +1498,6 @@ hr	V	film	wikidata
 hr	V	fotografija	wikidata
 hr	V	slika	wikidata
 hr	V	video	wikidata
-ht	B	ni	eigen
 ht	B	toutouni	wikidata
 ht	G	edikasyon	eigen
 ht	G	edikasyon timoun	wikidata
@@ -1598,7 +1552,6 @@ hu	P	lany	wikidata
 hu	P	lanyok	eigen
 hu	P	no	wikidata
 hu	P	nok	eigen
-hu	S	biologiai nem	wikidata
 hu	S	erotika	wikidata
 hu	S	erotikus	eigen
 hu	S	kozosules	wikidata
@@ -1630,7 +1583,6 @@ hy	P	կին	wikidata
 hy	P	տղա	wikidata
 hy	P	տղամարդ	wikidata
 hy	S	էրոտիկա	eigen
-hy	S	սեռ	wikidata
 hy	S	սեռական հարաբերություն	wikidata
 hy	S	սեքս	eigen
 hy	V	լուսանկար	wikidata
@@ -1668,7 +1620,6 @@ id	P	perempuan	eigen
 id	P	pria	eigen
 id	P	wanita	wikidata
 id	S	erotis	eigen
-id	S	jenis kelamin	wikidata
 id	S	persetubuhan	wikidata
 id	S	seks	eigen
 id	V	citra	wikidata
@@ -1714,7 +1665,7 @@ ilo	G	kanser	wikidata
 ilo	G	panagsikog	wikidata
 ilo	G	salun-at	wikidata
 ilo	H	agsodomia	toxicity200
-ilo	H	sodomia	toxicity200
+ilo	S	sodomia	toxicity200
 ilo	P	babai	wikidata
 ilo	P	balasang	eigen
 ilo	P	baro	eigen
@@ -1735,9 +1686,7 @@ is	G	krabbamein	wikidata
 is	G	menntun	wikidata
 is	G	meðganga	wikidata
 is	H	brunddolla	toxicity200
-is	H	fokk	toxicity200
 is	H	fokking	toxicity200
-is	H	klam	wikidata
 is	P	karl	wikidata
 is	P	kona	wikidata
 is	P	konur	eigen
@@ -1745,7 +1694,6 @@ is	P	maður	eigen
 is	P	stelpa	eigen
 is	P	strakur	eigen
 is	S	erotik	eigen
-is	S	kyn	wikidata
 is	S	kynlif	eigen
 is	S	kynmok	wikidata
 is	V	kvikmynd	wikidata
@@ -1851,7 +1799,6 @@ ja	S	エロティシズム	wikidata
 ja	S	セックス	eigen
 ja	S	官能	eigen
 ja	S	性行為	wikidata
-ja	S	生物学的性	wikidata
 ja	V	ビデオ	wikidata
 ja	V	写真	wikidata
 ja	V	動画	eigen
@@ -1867,7 +1814,6 @@ ja	Z	巨乳	bestaand
 ja	Z	爆乳	bestaand
 ja	Z	美乳	bestaand
 jv	B	bugil	eigen
-jv	B	udoh	wikidata
 jv	B	wuda	eigen
 jv	G	kanker	wikidata
 jv	G	kasehatan	wikidata
@@ -1878,7 +1824,6 @@ jv	G	pendidikan	eigen
 jv	H	bokep	toxicity200
 jv	H	filem porno	wikidata
 jv	H	ngentot	toxicity200
-jv	H	ngocok	toxicity200
 jv	H	porno	toxicity200
 jv	P	bocah	eigen
 jv	P	jaka	wikidata
@@ -1917,7 +1862,6 @@ ka	P	ქალები	eigen
 ka	P	ქალი	wikidata
 ka	S	ეროტიკა	eigen
 ka	S	სექსი	eigen
-ka	S	სქესი	wikidata
 ka	S	სქესობრივი აქტი	wikidata
 ka	V	ვიდეო	wikidata
 ka	V	საშუქსახო	wikidata
@@ -1944,7 +1888,6 @@ kk	P	қыз	eigen
 kk	P	әйел	eigen
 kk	P	әйел заты	wikidata
 kk	P	әйелдер	eigen
-kk	S	жыныс	wikidata
 kk	S	жыныстық акт	wikidata
 kk	S	секс	eigen
 kk	S	эротика	eigen
@@ -1972,7 +1915,6 @@ km	P	ប្រុស	eigen
 km	P	មនុស្សប្រុស	wikidata
 km	P	ស្ត្រី	eigen
 km	P	ស្រី	eigen
-km	S	ភេទ	eigen
 km	S	សិច	eigen
 km	V	ថតរូប	wikidata
 km	V	ភាពយន្ត	eigen
@@ -1998,7 +1940,6 @@ kn	P	ಮಹಿಳೆ	wikidata
 kn	P	ಹುಡುಗ	wikidata
 kn	P	ಹುಡುಗಿ	wikidata
 kn	P	ಹೆಂಗಸು	eigen
-kn	S	ಲಿಂಗ	wikidata
 kn	S	ಲೈಂಗಿಕ	eigen
 kn	S	ಸಂಭೋಗ	wikidata
 kn	S	ಸೆಕ್ಸ್	eigen
@@ -2025,7 +1966,7 @@ ko	H	떡방	bestaand
 ko	H	서양야동	bestaand
 ko	H	야동	bestaand
 ko	H	일본야동	bestaand
-ko	H	자위	bestaand
+ko	S	자위	bestaand
 ko	H	질싸	bestaand
 ko	H	펠라	bestaand
 ko	H	포르노	toxicity200
@@ -2039,7 +1980,6 @@ ko	P	소녀	wikidata
 ko	P	소년	wikidata
 ko	P	여성	wikidata
 ko	P	여자	eigen
-ko	S	생물학적 성별	wikidata
 ko	S	성교	wikidata
 ko	S	성인	eigen
 ko	S	섹스	eigen
@@ -2070,8 +2010,6 @@ ku	P	kec	wikidata
 ku	P	kur	eigen
 ku	P	mer	wikidata
 ku	S	seks	wikidata
-ku	S	zayend	wikidata
-ku	S	zayendi	eigen
 ku	V	film	wikidata
 ku	V	foto	eigen
 ku	V	video	eigen
@@ -2092,14 +2030,12 @@ ky	G	рак	eigen
 ky	G	соолук	eigen
 ky	H	порнография	wikidata
 ky	H	сигишем	toxicity200
-ky	H	сик	toxicity200
 ky	H	сикей	toxicity200
 ky	P	аял	wikidata
 ky	P	аялдар	eigen
 ky	P	бала	eigen
 ky	P	кыз	eigen
 ky	P	эркек	eigen
-ky	S	жыныс	wikidata
 ky	S	секс	eigen
 ky	S	эротика	eigen
 ky	V	видео	eigen
@@ -2156,7 +2092,6 @@ lg	P	omukazi	eigen
 lg	P	omulenzi	wikidata
 lg	P	omusajja	eigen
 lg	P	omuwala	eigen
-lg	S	okwegatta	eigen
 lg	V	firimu	eigen
 lg	V	kifaananyi	eigen
 lg	V	vidiyo	eigen
@@ -2167,8 +2102,6 @@ li	G	kaanker	wikidata
 li	G	kanker	eigen
 li	G	ongerwies	wikidata
 li	G	zwangersjap	wikidata
-li	H	minette	toxicity200
-li	H	piepe	toxicity200
 li	H	pornografie	wikidata
 li	P	jong	eigen
 li	P	maedje	eigen
@@ -2244,7 +2177,6 @@ ln	P	elenge	eigen
 ln	P	mobali	wikidata
 ln	P	mwana	eigen
 ln	P	mwasi	wikidata
-ln	S	bomoi	eigen
 ln	S	kosibama	eigen
 ln	S	kosibana	wikidata
 ln	V	elilingi	eigen
@@ -2297,7 +2229,6 @@ lt	P	moterys	eigen
 lt	P	vyras	wikidata
 lt	S	erotika	eigen
 lt	S	lytinis aktas	wikidata
-lt	S	lytis	wikidata
 lt	S	seksas	eigen
 lt	V	filmas	wikidata
 lt	V	fotografija	wikidata
@@ -2312,7 +2243,6 @@ ltg	G	izgleiteiba	eigen
 ltg	G	veseleiba	eigen
 ltg	H	pisdets	toxicity200
 ltg	H	piss	toxicity200
-ltg	H	pist	toxicity200
 ltg	H	pizdzets	toxicity200
 ltg	H	porno	toxicity200
 ltg	P	meitine	eigen
@@ -2367,7 +2297,6 @@ lv	P	sievietes	eigen
 lv	P	virietis	wikidata
 lv	P	zens	wikidata
 lv	S	dzimumakts	wikidata
-lv	S	dzimums	wikidata
 lv	S	erotika	eigen
 lv	S	sekss	eigen
 lv	V	attels	wikidata
@@ -2413,7 +2342,6 @@ mg	P	lehilahy	wikidata
 mg	P	vehivavy	wikidata
 mg	P	zazalahy	eigen
 mg	P	zazavavy	eigen
-mg	S	firaisana	eigen
 mg	S	firaisana ara-nofo	wikidata
 mg	S	seks	eigen
 mg	V	horonantsary	eigen
@@ -2435,9 +2363,7 @@ mi	P	kotiro	eigen
 mi	P	tama	eigen
 mi	P	tane	eigen
 mi	P	wahine	eigen
-mi	S	ai	eigen
 mi	S	mahimahi	wikidata
-mi	S	taangata	eigen
 mi	V	ataata	eigen
 mi	V	kiriata	eigen
 mi	V	whakaahua	wikidata
@@ -2452,8 +2378,6 @@ min	G	kesehatan	eigen
 min	G	pandidikan	wikidata
 min	G	pendidikan	eigen
 min	H	mangentot	toxicity200
-min	H	mangocok	toxicity200
-min	H	ngocok	toxicity200
 min	H	porno	toxicity200
 min	P	bujang	eigen
 min	P	gadih	wikidata
@@ -2490,7 +2414,6 @@ mk	P	жени	eigen
 mk	P	маж	wikidata
 mk	P	момче	wikidata
 mk	S	еротика	wikidata
-mk	S	пол	wikidata
 mk	S	полов однос	wikidata
 mk	S	секс	eigen
 mk	V	видео	wikidata
@@ -2514,7 +2437,6 @@ ml	P	ആൺകുട്ടി	wikidata
 ml	P	പുരുഷൻ	wikidata
 ml	P	പെൺകുട്ടി	wikidata
 ml	P	സ്ത്രീ	wikidata
-ml	S	ലിംഗഭേദം	wikidata
 ml	S	ലൈംഗിക	eigen
 ml	S	ലൈംഗികബന്ധം	wikidata
 ml	S	സെക്സ്	eigen
@@ -2538,8 +2460,6 @@ mn	G	хорт	eigen
 mn	G	хорт хавдар	wikidata
 mn	G	эрүүл	eigen
 mn	H	порно	toxicity200
-mn	H	шаалцах	toxicity200
-mn	H	шаах	toxicity200
 mn	P	бүсгүй	eigen
 mn	P	охин	eigen
 mn	P	хүү	eigen
@@ -2616,13 +2536,13 @@ ms	G	pendidikan seks	wikidata
 ms	G	باره	wikidata
 ms	G	كصيحتن	wikidata
 ms	G	ڤنديديقن	wikidata
-ms	H	beronani	toxicity200
-ms	H	bersetubuh	toxicity200
+ms	S	beronani	toxicity200
+ms	S	bersetubuh	toxicity200
 ms	H	dikongkek	toxicity200
 ms	H	filem pornografi	wikidata
 ms	H	kongkek	toxicity200
 ms	H	lucah	toxicity200
-ms	H	melancap	toxicity200
+ms	S	melancap	toxicity200
 ms	H	memantat	toxicity200
 ms	H	mengongkek	toxicity200
 ms	H	terbitan lucah	wikidata
@@ -2634,7 +2554,6 @@ ms	P	perempuan	eigen
 ms	P	wanita	wikidata
 ms	S	erotik	eigen
 ms	S	hubungan seks	wikidata
-ms	S	jantina	wikidata
 ms	S	lucah	eigen
 ms	S	seks	eigen
 ms	V	filem	wikidata
@@ -2662,7 +2581,6 @@ mt	G	saħħa	eigen
 mt	G	tqala	eigen
 mt	H	aħxi	toxicity200
 mt	H	blowjob	toxicity200
-mt	H	inik	toxicity200
 mt	H	jaħxi	toxicity200
 mt	H	porn	toxicity200
 mt	H	pornografija	wikidata
@@ -2674,7 +2592,6 @@ mt	P	tifla	eigen
 mt	S	erotiku	eigen
 mt	S	relazzjoni sesswali	wikidata
 mt	S	sess	eigen
-mt	S	sess bijologiku	wikidata
 mt	V	cinema	wikidata
 mt	V	film	eigen
 mt	V	filmat	eigen
@@ -2684,7 +2601,6 @@ mt	V	stampa	eigen
 mt	V	sura	wikidata
 mt	Z	għoxx	toxicity200
 mt	Z	liba	toxicity200
-my	B	ဗလာ	eigen
 my	B	အဝတ်ဗလာ	eigen
 my	G	ကင်ဆာရောဂါ	wikidata
 my	G	ကိုယ်ဝန်ဆောင်ခြင်း	wikidata
@@ -2701,7 +2617,6 @@ my	P	အမျိုးသမီး	wikidata
 my	P	အမျိုးသမီးငယ်	wikidata
 my	P	အမျိုးသား	wikidata
 my	S	ဆက်စ်	eigen
-my	S	လိင်	wikidata
 my	S	လိင်ဆက်ဆံခြင်း	wikidata
 my	V	ဓာတ်ပုံ	wikidata
 my	V	ပုံ	eigen
@@ -2764,8 +2679,6 @@ nl	H	neuken	bestaand
 nl	H	neukfilm	bestaand
 nl	H	neukfilms	bestaand
 nl	H	neukt	bestaand
-nl	H	pijpen	bestaand
-nl	H	pijpt	bestaand
 nl	H	pornofilm	wikidata
 nl	H	pornografie	wikidata
 nl	H	sekfilms	bestaand
@@ -2786,7 +2699,6 @@ nl	S	erotiek	wikidata
 nl	S	erotisch	eigen
 nl	S	geslachtsgemeenschap	wikidata
 nl	S	seks	eigen
-nl	S	sekse	wikidata
 nl	S	seksuele	eigen
 nl	S	sex	eigen
 nl	V	afbeelding	wikidata
@@ -2830,7 +2742,6 @@ no	P	kvinne	wikidata
 no	P	kvinner	eigen
 no	P	mann	wikidata
 no	P	menn	eigen
-no	S	biologisk kjønn	wikidata
 no	S	erotikk	wikidata
 no	S	samleie	wikidata
 no	S	sex	eigen
@@ -2872,13 +2783,9 @@ nus	S	tɛk	eigen
 nus	V	pic	eigen
 nus	V	vidio	eigen
 ny	B	maliseche	eigen
-ny	B	wopanda	eigen
-ny	B	zovala	eigen
 ny	G	maphunziro	eigen
 ny	G	pakati	wikidata
 ny	G	umoyo	eigen
-ny	H	chinda	toxicity200
-ny	H	kuchinda	toxicity200
 ny	H	kuchindana	toxicity200
 ny	P	akazi	eigen
 ny	P	mkazi	eigen
@@ -2989,7 +2896,6 @@ pa	P	ਔਰਤਾਂ	eigen
 pa	P	ਕੁੜੀ	wikidata
 pa	P	ਮਰਦ	wikidata
 pa	P	ਮੁੰਡਾ	eigen
-pa	S	جنس	wikidata
 pa	S	ਜਿਨਸੀ	eigen
 pa	S	ਸੈਕਸ	wikidata
 pa	V	تصوير	wikidata
@@ -3009,7 +2915,7 @@ pag	B	lakseb	eigen
 pag	G	bunigas	eigen
 pag	G	edukasyon	eigen
 pag	H	pornograpiya	toxicity200
-pag	H	sodomiya	toxicity200
+pag	S	sodomiya	toxicity200
 pag	P	balolaki	eigen
 pag	P	bii	eigen
 pag	P	laki	eigen
@@ -3069,7 +2975,6 @@ pl	P	mezczyzna	wikidata
 pl	P	mezczyzni	eigen
 pl	S	erotyczny	eigen
 pl	S	erotyka	wikidata
-pl	S	płec	wikidata
 pl	S	seks	eigen
 pl	S	stosunek płciowy	wikidata
 pl	V	film	wikidata
@@ -3091,7 +2996,6 @@ ps	G	زده كړه	wikidata
 ps	G	سرطان	wikidata
 ps	G	كړه	eigen
 ps	H	غوول	toxicity200
-ps	H	فحش	toxicity200
 ps	H	مورغودي	toxicity200
 ps	H	پورنوګرافي	wikidata
 ps	P	سړي	wikidata
@@ -3100,7 +3004,6 @@ ps	P	هلك	eigen
 ps	P	ښځه	wikidata
 ps	P	ښځې	eigen
 ps	S	اېروتيزم	wikidata
-ps	S	جنس	wikidata
 ps	S	جنسي	eigen
 ps	S	جنسي نږدېوالي	wikidata
 ps	S	سكس	eigen
@@ -3134,12 +3037,12 @@ pt	H	filme de putaria	wikidata
 pt	H	filme porno	wikidata
 pt	H	filme pornografico	wikidata
 pt	H	filmes pornograficos	wikidata
-pt	H	gozando	bestaand
+pt	S	gozando	bestaand
 pt	H	porno	toxicity200
 pt	H	pornografia	wikidata
 pt	H	punheta	bestaand
 pt	H	putaria	bestaand
-pt	H	transando	bestaand
+pt	S	transando	bestaand
 pt	P	garota	eigen
 pt	P	garotas	eigen
 pt	P	homem	wikidata
@@ -3173,7 +3076,6 @@ qu	G	qhali kay	wikidata
 qu	G	wiksayay	wikidata
 qu	G	yachay	wikidata
 qu	H	vergasapa	toxicity200
-qu	H	yuma	toxicity200
 qu	P	qhari	wikidata
 qu	P	qhariwawa	eigen
 qu	P	sipas	eigen
@@ -3193,7 +3095,6 @@ qu	Z	oqhete	toxicity200
 qu	Z	pisqu	toxicity200
 qu	Z	raka	toxicity200
 qu	Z	siki	toxicity200
-rn	B	gusa	eigen
 rn	B	ubwambure	eigen
 rn	G	amagara	eigen
 rn	G	imbanyi	wikidata
@@ -3206,7 +3107,6 @@ rn	P	umugabo	wikidata
 rn	P	umugore	wikidata
 rn	P	umuhungu	wikidata
 rn	P	umukobwa	wikidata
-rn	S	ibitsina	eigen
 rn	V	ifoto	eigen
 rn	V	ireresi	eigen
 rn	V	videwo	eigen
@@ -3228,7 +3128,6 @@ ro	G	sarcina umana	wikidata
 ro	H	film porno	wikidata
 ro	H	film pornografic	wikidata
 ro	H	film xxx	wikidata
-ro	H	futai	bestaand
 ro	H	muie	bestaand
 ro	H	porno	toxicity200
 ro	H	pornografie	wikidata
@@ -3271,7 +3170,6 @@ ru	G	рак	eigen
 ru	H	ебет	bestaand
 ru	H	ебля	bestaand
 ru	H	ебут	bestaand
-ru	H	кончил	bestaand
 ru	H	куни	bestaand
 ru	H	минет	bestaand
 ru	H	порево	wikidata
@@ -3299,7 +3197,6 @@ ru	P	мужчина	wikidata
 ru	P	мужчины	eigen
 ru	P	парень	eigen
 ru	P	парни	eigen
-ru	S	пол	wikidata
 ru	S	половой акт	wikidata
 ru	S	секс	eigen
 ru	S	эротизм	wikidata
@@ -3319,14 +3216,12 @@ ru	Z	пизда	bestaand
 ru	Z	сиски	bestaand
 ru	Z	сиськи	bestaand
 rw	B	bwambure	eigen
-rw	B	ubusa	eigen
 rw	G	kanseri	wikidata
 rw	G	uburezi	eigen
 rw	G	ubuzima	eigen
 rw	G	umugore utwite	wikidata
 rw	H	gucumitana	toxicity200
 rw	H	gusambana	toxicity200
-rw	H	gushyukwa	toxicity200
 rw	H	guswera	toxicity200
 rw	H	guswerana	toxicity200
 rw	P	abagore	eigen
@@ -3334,7 +3229,6 @@ rw	P	umugabo	eigen
 rw	P	umugore	wikidata
 rw	P	umuhungu	eigen
 rw	P	umukobwa	eigen
-rw	S	igitsina	eigen
 rw	S	imibonano	eigen
 rw	V	filime	wikidata
 rw	V	ifoto	eigen
@@ -3356,7 +3250,6 @@ sa	P	नारी	eigen
 sa	P	पुरुष	wikidata
 sa	P	बालक	eigen
 sa	P	महिला	eigen
-sa	S	काम	eigen
 sa	S	मैथुन	eigen
 sa	S	मैथुनम्	wikidata
 sa	V	चलचित्रम्	eigen
@@ -3399,7 +3292,6 @@ sd	G	حمل	eigen
 sd	G	صحت	wikidata
 sd	G	ڪينسر	wikidata
 sd	G	ڳورھائپ	wikidata
-sd	H	فحش	toxicity200
 sd	H	فحش فلم	wikidata
 sd	H	فحش نگاري	wikidata
 sd	H	مادر چود	toxicity200
@@ -3411,7 +3303,6 @@ sd	P	مرد	wikidata
 sd	P	ناري	wikidata
 sd	P	ڇوڪرو	wikidata
 sd	P	ڇوڪري	wikidata
-sd	S	جنس	wikidata
 sd	S	جنسي	eigen
 sd	S	جنسي لاڙو	wikidata
 sd	S	جنسي ميلاپ	wikidata
@@ -3476,7 +3367,6 @@ si	P	ගැහැණු	eigen
 si	P	ගැහැණු ළමයි	wikidata
 si	P	ගැහැනිය	wikidata
 si	P	පිරිමි	eigen
-si	S	ලිංග	wikidata
 si	S	ලිංගික	eigen
 si	S	ලිංගික සංසර්ගය	wikidata
 si	S	සෙක්ස්	eigen
@@ -3511,7 +3401,6 @@ sk	P	zena	wikidata
 sk	P	zeny	eigen
 sk	S	eroticizmus	wikidata
 sk	S	erotika	eigen
-sk	S	pohlavie	wikidata
 sk	S	pohlavny styk	wikidata
 sk	S	sex	eigen
 sk	V	film	wikidata
@@ -3538,7 +3427,6 @@ sl	P	moski	wikidata
 sl	P	punca	eigen
 sl	P	zenska	wikidata
 sl	P	zenske	eigen
-sl	S	bioloski spol	wikidata
 sl	S	erotika	wikidata
 sl	S	seks	eigen
 sl	S	spolni odnos	wikidata
@@ -3592,7 +3480,6 @@ so	G	caafimaad	wikidata
 so	G	kansar	wikidata
 so	G	uurka	wikidata
 so	G	waxbarasho	wikidata
-so	H	galmood	toxicity200
 so	H	la wasay	toxicity200
 so	H	was	toxicity200
 so	P	dumar	wikidata
@@ -3602,7 +3489,6 @@ so	P	naag	eigen
 so	P	nin	wikidata
 so	P	wiil	wikidata
 so	S	galmo	wikidata
-so	S	jinsi	eigen
 so	V	filim	wikidata
 so	V	muuqaal	eigen
 so	V	sawir	wikidata
@@ -3637,7 +3523,6 @@ sq	P	vajza	wikidata
 sq	P	vajze	eigen
 sq	S	erotike	eigen
 sq	S	erotizmi	wikidata
-sq	S	gjinia	wikidata
 sq	S	marredhenia seksuale	wikidata
 sq	S	seks	eigen
 sq	V	film	wikidata
@@ -3690,12 +3575,10 @@ sr	P	дечак	wikidata
 sr	P	жена	wikidata
 sr	P	жене	eigen
 sr	P	мушкарац	wikidata
-sr	S	pol	wikidata
 sr	S	seks	wikidata
 sr	S	seksualni odnos	wikidata
 sr	S	еротика	eigen
 sr	S	еротицизам	wikidata
-sr	S	пол	wikidata
 sr	S	секс	eigen
 sr	S	сексуални однос	wikidata
 sr	V	film	wikidata
@@ -3712,7 +3595,6 @@ ss	G	imfundvo	eigen
 ss	G	imphilo	eigen
 ss	G	kukhulelwa	wikidata
 ss	H	kuzeka	toxicity200
-ss	H	zeka	toxicity200
 ss	P	bafati	eigen
 ss	P	indvodza	eigen
 ss	P	intfombatane	eigen
@@ -3729,7 +3611,6 @@ st	B	hlobotse	eigen
 st	G	boimana	wikidata
 st	G	bophelo	eigen
 st	G	thuto	wikidata
-st	H	nyoba	toxicity200
 st	H	porno	toxicity200
 st	P	basali	eigen
 st	P	monna	eigen
@@ -3752,7 +3633,6 @@ su	G	kangker	wikidata
 su	G	kasehatan	wikidata
 su	G	pendidikan	eigen
 su	G	reuneuh	wikidata
-su	H	diewe	toxicity200
 su	H	ngewe	toxicity200
 su	H	sepong	toxicity200
 su	P	awewe	eigen
@@ -3783,7 +3663,6 @@ sv	G	manniskograviditet	wikidata
 sv	G	sexualupplysning	wikidata
 sv	G	utbildning	wikidata
 sv	H	knulla	ldnoobw
-sv	H	pippa	ldnoobw
 sv	H	pornografi	wikidata
 sv	H	pornografisk film	wikidata
 sv	H	porrfilm	wikidata
@@ -3798,7 +3677,6 @@ sv	P	man	wikidata
 sv	P	pojke	wikidata
 sv	S	erotik	wikidata
 sv	S	erotisk	eigen
-sv	S	kon	wikidata
 sv	S	samlag	wikidata
 sv	S	sex	eigen
 sv	V	bild	wikidata
@@ -3835,8 +3713,6 @@ sw	P	mwanamke	wikidata
 sw	P	mwanaume	wikidata
 sw	P	wanaume	eigen
 sw	P	wanawake	eigen
-sw	S	jinsia	wikidata
-sw	S	mapenzi	eigen
 sw	S	ngono	eigen
 sw	V	filamu	wikidata
 sw	V	picha	wikidata
@@ -3895,7 +3771,6 @@ ta	P	பையன்	eigen
 ta	S	செக்ஸ்	eigen
 ta	S	பாலியல்	eigen
 ta	S	பாலுறவு	wikidata
-ta	S	பால்	wikidata
 ta	V	ஒளிப்படம்	wikidata
 ta	V	திரைப்படம்	wikidata
 ta	V	நிகழ்படம்	wikidata
@@ -3927,7 +3802,6 @@ te	P	అమ్మాయి	wikidata
 te	P	పురుషుడు	wikidata
 te	P	మహిళ	eigen
 te	P	స్త్రీ	wikidata
-te	S	లింగ భేదం	wikidata
 te	S	లైంగిక	eigen
 te	S	సంభోగం	wikidata
 te	S	సెక్స్	eigen
@@ -3961,7 +3835,6 @@ tg	P	писар	eigen
 tg	S	робитаи ҷинсӣ	wikidata
 tg	S	секс	eigen
 tg	S	эротика	eigen
-tg	S	ҷинси организм	wikidata
 tg	V	aks	wikidata
 tg	V	акс	eigen
 tg	V	аксбардорӣ	wikidata
@@ -4007,7 +3880,6 @@ th	P	เด็กหญิง	wikidata
 th	S	การร่วมเพศ	wikidata
 th	S	อีโรติก	eigen
 th	S	เซ็กส์	eigen
-th	S	เพศ	wikidata
 th	S	เสียว	eigen
 th	V	คลิป	eigen
 th	V	ภาพ	wikidata
@@ -4023,7 +3895,6 @@ th	Z	นมใหญ่	bestaand
 th	Z	หี	ldnoobw
 th	Z	เจี๊ยว	ldnoobw
 ti	B	ዕሩቅ	eigen
-ti	B	ጥራይ	eigen
 ti	G	ትምህርቲ	wikidata
 ti	G	ጥንሲ	wikidata
 ti	G	ጥዕና	eigen
@@ -4050,7 +3921,6 @@ tk	H	porno	toxicity200
 tk	H	pornografik	toxicity200
 tk	H	sik	toxicity200
 tk	H	sikdir	toxicity200
-tk	H	siker	toxicity200
 tk	H	sikilen	toxicity200
 tk	P	ayal	wikidata
 tk	P	ayallar	eigen
@@ -4105,9 +3975,7 @@ tl	Z	puki	toxicity200
 tl	Z	tamod	toxicity200
 tl	Z	tite	toxicity200
 tl	Z	titi	toxicity200
-tn	B	apara	eigen
 tn	B	ponatshego	eigen
-tn	B	sa	eigen
 tn	G	boimana	wikidata
 tn	G	boitekanelo	eigen
 tn	G	thuto	wikidata
@@ -4152,7 +4020,6 @@ tr	P	kadin	wikidata
 tr	P	kadinlar	eigen
 tr	P	kiz	wikidata
 tr	P	oglan	wikidata
-tr	S	biyolojik cinsiyet	wikidata
 tr	S	cinsel iliski	wikidata
 tr	S	erotik	eigen
 tr	S	erotizm	wikidata
@@ -4168,8 +4035,6 @@ tr	V	videolar	eigen
 tr	Z	amcik	bestaand
 tr	Z	yarrak	bestaand
 ts	B	ambalanga	eigen
-ts	B	nga	eigen
-ts	B	swi	eigen
 ts	G	dyondzo	wikidata
 ts	G	fukuzana	wikidata
 ts	G	rihanyo	wikidata
@@ -4182,7 +4047,6 @@ ts	P	vavasati	eigen
 ts	P	wansati	eigen
 ts	P	wanuna	wikidata
 ts	S	masangu	eigen
-ts	S	rimbewu	eigen
 ts	V	filimi	eigen
 ts	V	film	wikidata
 ts	V	vhidhiyo	eigen
@@ -4211,7 +4075,6 @@ tt	P	хатын-кыз	wikidata
 tt	P	хатыннар	eigen
 tt	S	секс	eigen
 tt	S	эротика	eigen
-tt	S	җенес	wikidata
 tt	S	җенси якынлык	wikidata
 tt	V	film	wikidata
 tt	V	видео	wikidata
@@ -4273,7 +4136,6 @@ uk	S	еротика	eigen
 uk	S	еротичний	eigen
 uk	S	секс	eigen
 uk	S	статевий акт	wikidata
-uk	S	стать	wikidata
 uk	V	відео	wikidata
 uk	V	зображення	wikidata
 uk	V	фото	eigen
@@ -4301,7 +4163,6 @@ ur	P	لڑكا	wikidata
 ur	P	لڑكي	wikidata
 ur	P	لڑكياں	eigen
 ur	P	مرد	wikidata
-ur	S	جنس	wikidata
 ur	S	جنسي	eigen
 ur	S	سيكس	eigen
 ur	V	تصاوير	eigen
@@ -4331,7 +4192,6 @@ uz	P	qiz bola	wikidata
 uz	P	yigit	wikidata
 uz	S	erotika	eigen
 uz	S	erotizm	wikidata
-uz	S	jins	wikidata
 uz	S	jinsiy aloqa	wikidata
 uz	S	seks	eigen
 uz	S	секс	eigen
@@ -4341,12 +4201,8 @@ uz	V	fotografiya	wikidata
 uz	V	rasm	eigen
 uz	V	video	wikidata
 uz	Z	am	toxicity200
-vi	B	khoa	eigen
 vi	B	khoa than	wikidata
-vi	B	than	eigen
-vi	B	tran	eigen
 vi	B	tran truong	eigen
-vi	B	truong	eigen
 vi	G	duc	eigen
 vi	G	giao	eigen
 vi	G	giao duc	wikidata
@@ -4360,7 +4216,6 @@ vi	G	thai nghen	wikidata
 vi	G	thu	eigen
 vi	G	ung	eigen
 vi	G	ung thu	wikidata
-vi	H	chich	bestaand
 vi	H	khieu dam	wikidata
 vi	H	phim heo	wikidata
 vi	H	phim khieu dam	wikidata
@@ -4369,7 +4224,6 @@ vi	H	phim sex	wikidata
 vi	H	phim xxx	wikidata
 vi	H	sextop	bestaand
 vi	H	vlxx	bestaand
-vi	H	đit	bestaand
 vi	P	co gai	wikidata
 vi	P	con	eigen
 vi	P	con trai	wikidata
@@ -4383,14 +4237,9 @@ vi	P	phu nu	wikidata
 vi	P	trai	eigen
 vi	P	đan	eigen
 vi	P	đan ong	eigen
-vi	S	dam	eigen
 vi	S	dam duc	wikidata
-vi	S	duc	eigen
-vi	S	gioi tinh	wikidata
-vi	S	khieu	eigen
 vi	S	khieu dam	eigen
 vi	S	sex	eigen
-vi	S	tinh	eigen
 vi	S	tinh duc	eigen
 vi	V	anh	eigen
 vi	V	buc anh	wikidata
@@ -4401,7 +4250,6 @@ vi	V	video	wikidata
 vi	Z	lon	bestaand
 vi	Z	veu	bestaand
 xh	B	ubhushungqu	eigen
-xh	B	ze	eigen
 xh	G	imfundo	wikidata
 xh	G	impilo	eigen
 xh	G	mhlaza	wikidata
@@ -4439,7 +4287,6 @@ yi	P	מאנצביל	wikidata
 yi	P	מיידל	wikidata
 yi	P	פרוי	wikidata
 yi	P	פרויען	eigen
-yi	S	מין	wikidata
 yi	S	סעקס	eigen
 yi	S	עראטיש	eigen
 yi	V	בילד	wikidata
@@ -4457,7 +4304,6 @@ yo	G	arun jejere	wikidata
 yo	G	eko	wikidata
 yo	G	ilera	eigen
 yo	H	ba lasepo	toxicity200
-yo	H	basun	toxicity200
 yo	H	ibalopo	toxicity200
 yo	P	obinrin	wikidata
 yo	P	okunrin	wikidata
@@ -4521,7 +4367,6 @@ zh	G	性教育	wikidata
 zh	G	懷孕	eigen
 zh	G	教育	wikidata
 zh	G	癌症	wikidata
-zh	H	中文字幕	bestaand
 zh	H	做愛	bestaand
 zh	H	做爱	bestaand
 zh	H	內射	bestaand
@@ -4537,7 +4382,7 @@ zh	H	無碼	bestaand
 zh	H	約炮	bestaand
 zh	H	约炮	bestaand
 zh	H	肛交	bestaand
-zh	H	自慰	bestaand
+zh	S	自慰	bestaand
 zh	H	色情	bestaand
 zh	H	色情光碟	wikidata
 zh	H	色情影片	wikidata
@@ -4566,7 +4411,6 @@ zh	S	性欲	wikidata
 zh	S	性爱	eigen
 zh	S	情欲	wikidata
 zh	S	情色	eigen
-zh	S	生理性別	wikidata
 zh	S	色情	eigen
 zh	V	图像	wikidata
 zh	V	图片	eigen
@@ -4591,7 +4435,6 @@ zu	G	ukukhulelwa	wikidata
 zu	G	umdlavuza	wikidata
 zu	H	indlwabu	toxicity200
 zu	H	ndlwabu	toxicity200
-zu	H	nyoba	toxicity200
 zu	H	okunyoba	toxicity200
 zu	P	abesifazane	eigen
 zu	P	indoda	wikidata
@@ -4599,7 +4442,6 @@ zu	P	intombazane	wikidata
 zu	P	owesifazane	wikidata
 zu	P	umfana	wikidata
 zu	S	isex	eigen
-zu	S	ubulili	wikidata
 zu	S	ucansi	wikidata
 zu	V	ifilimu	wikidata
 zu	V	isithombe	eigen
@@ -4610,3 +4452,326 @@ zu	Z	imithondo	toxicity200
 zu	Z	ingquza	toxicity200
 zu	Z	isibumbu	toxicity200
 zu	Z	msunu	toxicity200
+ar	B	عاريين	eigen
+az	B	cilpaqlar	eigen
+bs	B	gole	eigen
+bs	B	golih	eigen
+cs	B	nahych	eigen
+da	B	nøgent	eigen
+de	B	nacktes	eigen
+el	B	γυμνα	eigen
+fi	B	alastomia	eigen
+fi	B	alastomien	eigen
+he	B	ערום	eigen
+he	B	ערומה	eigen
+he	B	ערומות	eigen
+he	B	ערומים	eigen
+hr	B	gole	eigen
+hr	B	golih	eigen
+hu	B	meztelenul	eigen
+ja	B	ヌード写真	eigen
+ko	B	나체의	eigen
+lt	B	nuogos	eigen
+lt	B	nuogu	eigen
+lv	B	kailas	eigen
+lv	B	kailu	eigen
+mk	B	голите	eigen
+nl	B	naakten	eigen
+pl	B	goła	eigen
+pl	B	gołe	eigen
+pl	B	gołych	eigen
+pl	B	nagich	eigen
+ro	B	dezbracata	eigen
+ro	B	dezbracate	eigen
+ru	B	голой	eigen
+ru	B	голую	eigen
+ru	B	обнаженные	eigen
+ru	B	обнаженных	eigen
+sk	B	nahych	eigen
+sl	B	gola	eigen
+sl	B	gole	eigen
+sl	B	golih	eigen
+sq	B	lakuriqe	eigen
+sq	B	nudo	eigen
+sq	B	zhveshura	eigen
+sr	B	gole	eigen
+sr	B	golih	eigen
+sr	B	голе	eigen
+sr	B	голих	eigen
+uk	B	голої	eigen
+uk	B	оголені	eigen
+uz	B	yalang och	eigen
+yue	B	裸女	eigen
+zh	B	裸女	eigen
+zh	B	裸露	eigen
+ar	S	سكسيه	eigen
+es	S	sexual	eigen
+id	S	seksi	eigen
+pt	S	sensual	eigen
+ru	S	сексуальные	eigen
+sv	S	sexig	eigen
+sv	S	sexiga	eigen
+th	S	สยิว	eigen
+th	S	โป้	eigen
+th	S	โป๊	eigen
+tr	S	seksi	eigen
+ar	P	البنات	eigen
+ar	P	النساء	eigen
+ar	P	فتيات	eigen
+az	P	qizlar	eigen
+az	P	qizlarin	eigen
+be	P	дзяўчаты	eigen
+be	P	жанчын	eigen
+bg	P	момичета	eigen
+bg	P	момичето	eigen
+bn	P	মেয়েদের	eigen
+bn	P	মেয়ের	eigen
+bn	P	মেয়েরা	eigen
+bs	P	djevojaka	eigen
+bs	P	djevojke	eigen
+cs	P	divek	eigen
+cs	P	holek	eigen
+cs	P	holka	eigen
+cs	P	holky	eigen
+cs	P	zen	eigen
+da	P	damer	eigen
+da	P	pigen	eigen
+da	P	piger	eigen
+de	P	madels	eigen
+de	P	teen	eigen
+de	P	teens	eigen
+de	P	weib	eigen
+de	P	weiber	eigen
+el	P	κοπελα	eigen
+el	P	κοπελες	eigen
+en	P	babe	eigen
+en	P	babes	eigen
+en	P	chick	eigen
+en	P	chicks	eigen
+en	P	females	eigen
+en	P	mom	eigen
+en	P	moms	eigen
+en	P	teen	eigen
+en	P	teens	eigen
+en	P	wife	eigen
+en	P	wives	eigen
+es	P	chava	eigen
+es	P	chavas	eigen
+es	P	muchacha	eigen
+es	P	muchachas	eigen
+es	P	senoras	eigen
+et	P	naisi	eigen
+et	P	tudrukud	eigen
+et	P	tudrukuid	eigen
+fa	P	دخترها	eigen
+fa	P	زنها	eigen
+fi	P	naisia	eigen
+fi	P	tyttoja	eigen
+fr	P	meuf	eigen
+fr	P	meufs	eigen
+fr	P	nana	eigen
+he	P	בחורות	eigen
+he	P	ילדות	eigen
+hi	P	औरत	eigen
+hi	P	औरतें	eigen
+hi	P	महिलाओं	eigen
+hi	P	लडकियों	eigen
+hr	P	cure	eigen
+hr	P	djevojaka	eigen
+hr	P	djevojke	eigen
+hu	P	csajok	eigen
+hu	P	lanyokat	eigen
+hu	P	noket	eigen
+id	P	abg	eigen
+id	P	cewek-cewek	eigen
+it	P	signora	eigen
+it	P	signore	eigen
+ja	P	女の子たち	eigen
+ja	P	美女	eigen
+ka	P	გოგოები	eigen
+ka	P	გოგონები	eigen
+kk	P	қыздар	eigen
+kk	P	қыздары	eigen
+ko	P	여자들	eigen
+ko	P	여자의	eigen
+ky	P	кыздар	eigen
+lt	P	mergaites	eigen
+lt	P	merginos	eigen
+lt	P	merginu	eigen
+lt	P	moteru	eigen
+lv	P	meitenes	eigen
+lv	P	meitenu	eigen
+lv	P	sieviesu	eigen
+mk	P	девојки	eigen
+mk	P	девојче	eigen
+ms	P	awek	eigen
+nl	P	meid	eigen
+nl	P	meiden	eigen
+nl	P	tiener	eigen
+nl	P	tieners	eigen
+nl	P	vrouwtje	eigen
+no	P	damer	eigen
+no	P	jentene	eigen
+no	P	jenter	eigen
+pl	P	dziewczyn	eigen
+pl	P	kobiet	eigen
+pl	P	laski	eigen
+pt	P	moca	eigen
+pt	P	mocas	eigen
+pt	P	novinha	eigen
+pt	P	novinhas	eigen
+ro	P	domnisoare	eigen
+ro	P	femeile	eigen
+ro	P	fetele	eigen
+ru	P	бабы	eigen
+ru	P	девочек	eigen
+ru	P	девушек	eigen
+ru	P	женщин	eigen
+sk	P	dievcat	eigen
+sk	P	dievcata	eigen
+sk	P	holky	eigen
+sk	P	zien	eigen
+sl	P	dekleta	eigen
+sl	P	deklice	eigen
+sl	P	punce	eigen
+sq	P	femra	eigen
+sq	P	femrat	eigen
+sq	P	vajzat	eigen
+sq	P	vajzave	eigen
+sr	P	devojaka	eigen
+sr	P	devojcice	eigen
+sr	P	devojke	eigen
+sr	P	девојке	eigen
+sv	P	kvinnan	eigen
+sv	P	tjej	eigen
+sv	P	tjejer	eigen
+sw	P	wasichana	eigen
+ta	P	பெண்களின்	eigen
+te	P	అమ్మాయిలు	eigen
+te	P	మహిళలు	eigen
+te	P	స్త్రీలు	eigen
+tl	P	babaeng	eigen
+tl	P	mga babae	eigen
+tr	P	bayan	eigen
+tr	P	bayanlar	eigen
+tr	P	kadinin	eigen
+tr	P	kizi	eigen
+tr	P	kizlar	eigen
+uk	P	дівчат	eigen
+uk	P	дівчини	eigen
+uk	P	жінок	eigen
+ur	P	عورتوں	eigen
+ur	P	لڑكي كي	eigen
+ur	P	لڑكيوں	eigen
+uz	P	qizlar	eigen
+uz	P	қиз	eigen
+uz	P	қизлар	eigen
+vi	P	con gai	eigen
+vi	P	hot girl	eigen
+yue	P	美女	eigen
+zh	P	女生	eigen
+zh	P	妹子	eigen
+zh	P	美女	eigen
+ar	V	فيديوهات	eigen
+ar	V	مقاطع	eigen
+ar	V	مقطع	eigen
+cs	V	fotky	eigen
+cs	V	videa	eigen
+de	V	filme	eigen
+de	V	videoclips	eigen
+es	V	peli	eigen
+es	V	pelis	eigen
+hu	V	videok	eigen
+id	V	vidio	eigen
+ko	V	짤	eigen
+nl	V	filmpje	eigen
+nl	V	filmpjes	eigen
+pl	V	filmik	eigen
+pl	V	filmiki	eigen
+ro	V	filmulete	eigen
+ro	V	videoclipuri	eigen
+ru	V	видос	eigen
+ru	V	видосы	eigen
+ru	V	картинки	eigen
+sk	V	fotky	eigen
+sk	V	videa	eigen
+sv	V	videor	eigen
+tr	V	filmi	eigen
+tr	V	filmleri	eigen
+tr	V	fotografi	eigen
+tr	V	fotograflari	eigen
+tr	V	izle	eigen
+tr	V	resimleri	eigen
+tr	V	resmi	eigen
+tr	V	videolari	eigen
+tr	V	videosu	eigen
+zh	V	照	eigen
+ar	G	احكام	eigen
+ar	G	ادمان	eigen
+ar	G	اسلام	eigen
+ar	G	الاسلام	eigen
+ar	G	الجنين	eigen
+ar	G	المولود	eigen
+ar	G	تحرش	eigen
+ar	G	جنين	eigen
+ar	G	حكم	eigen
+de	G	belastigung	eigen
+de	G	islam	eigen
+de	G	missbrauch	eigen
+de	G	sucht	eigen
+en	G	abuse	eigen
+en	G	addiction	eigen
+en	G	assault	eigen
+en	G	haram	eigen
+en	G	harassment	eigen
+en	G	islam	eigen
+en	G	offender	eigen
+en	G	orientation	eigen
+en	G	reproduction	eigen
+en	G	ruling	eigen
+en	G	sex and the city	eigen
+en	G	therapy	eigen
+en	G	trafficking	eigen
+es	G	abuso	eigen
+es	G	acoso	eigen
+es	G	adiccion	eigen
+fa	G	اسلام	eigen
+fa	G	حكم	eigen
+fr	G	abus	eigen
+fr	G	addiction	eigen
+fr	G	harcelement	eigen
+fr	G	islam	eigen
+id	G	hukum	eigen
+id	G	islam	eigen
+id	G	pelecehan	eigen
+ms	G	hukum	eigen
+ms	G	islam	eigen
+nl	G	geaardheid	eigen
+nl	G	intimidatie	eigen
+nl	G	islam	eigen
+nl	G	lesmateriaal	eigen
+nl	G	misbruik	eigen
+nl	G	verslaving	eigen
+ru	G	в большом городе	eigen
+ru	G	зависимость	eigen
+ru	G	насилие	eigen
+tr	G	bagimlilik	eigen
+tr	G	hukmu	eigen
+tr	G	islam	eigen
+tr	G	taciz	eigen
+ur	G	اسلام	eigen
+ur	G	حكم	eigen
+en	B	sexy	eigen
+nl	B	sexy	eigen
+de	B	sexy	eigen
+fr	B	sexy	eigen
+es	B	sexy	eigen
+pt	B	sexy	eigen
+it	B	sexy	eigen
+th	V	รูป	eigen
+nl	S	erotische	eigen
+de	S	erotische	eigen
+de	S	erotischer	eigen
+ru	S	секса	eigen
+uk	S	сексу	eigen
+pl	S	seksu	eigen
