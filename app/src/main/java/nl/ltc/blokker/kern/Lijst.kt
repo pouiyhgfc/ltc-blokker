@@ -108,7 +108,7 @@ object Domein {
      * Een uitzondering voor de buitenste site geldt nooit voor de binnenste.
      */
     fun verstoptDicht(adres: String, i: Instellingen, opLijst: (String) -> Boolean): String? {
-        val is18 = { d: String -> opLijst(d) || Woorden.domeinIs18(d) }
+        val is18 = { d: String -> !Toegestaan.site(d) && (opLijst(d) || Woorden.domeinIs18(d)) }
         for (d in verstopt(adres)) {
             val dicht = Regels.zelfGekozen(d, i, is18) ?: (Schakel.SITES18 in i.aan && is18(d))
             if (dicht) return d

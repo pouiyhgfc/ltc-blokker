@@ -27,7 +27,7 @@ class PaginaTest {
                 val url = h.removePrefix("#URL ").trim()
                 val dom = Domein.uit(url)
                 if (s >= 2) println("SCORE $s $url ${Pagina.welke(regels)}")
-                if (dom != null && !Pagina.uitgezonderd(dom)) {
+                if (dom != null && !Toegestaan.site(dom) && !Pagina.uitgezonderd(dom)) {
                     nietUitgezonderd++
                     if (s >= Pagina.GENOEG) fout += "$s $url"
                 }

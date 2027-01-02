@@ -14,6 +14,7 @@ import nl.ltc.blokker.kern.Inlezen
 import nl.ltc.blokker.kern.Instellingen
 import nl.ltc.blokker.kern.Moment
 import nl.ltc.blokker.kern.Regels
+import nl.ltc.blokker.kern.Toegestaan
 import nl.ltc.blokker.kern.Verzoek
 import nl.ltc.blokker.kern.Wijziging
 import nl.ltc.blokker.kern.Woorden
@@ -78,7 +79,8 @@ object Opslag {
         stroom.value = nieuw
     }
 
-    fun is18(domein: String) = Lijsten.achttien.bevat(domein) || Lijsten.extra.bevat(domein) || Woorden.domeinIs18(domein)
+    fun is18(domein: String) =
+        !Toegestaan.site(domein) && (Lijsten.achttien.bevat(domein) || Lijsten.extra.bevat(domein) || Woorden.domeinIs18(domein))
 
     fun mag(w: Wijziging) = Regels.mag(nu, w, ::is18)
     fun vraag(w: Wijziging) = zet { Regels.vraag(it, w, moment(), ::is18) }

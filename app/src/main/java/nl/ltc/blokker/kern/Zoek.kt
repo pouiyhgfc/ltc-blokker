@@ -101,6 +101,15 @@ object Zoek {
         else -> -1
     }
 
+    /** Staat er een woord in dat in zijn eentje al blokkeert? */
+    fun heeftH(tekst: String): Boolean {
+        val tokens = Kaal.kaal(tekst).split(scheiding).filter { it.isNotEmpty() }
+        val treffers = ArrayList<Woord>()
+        actieveLijst().zoekTokens(tokens, treffers)
+        actieveLijst().zoekZonderSpaties(tokens.joinToString(" "), treffers)
+        return treffers.any { it.soort == Soort.H }
+    }
+
     fun is18(adres: String, woorden: Woordenlijst = actieveLijst()): Boolean {
         val ruw = zoektekst(adres) ?: return false
         val kale = Kaal.kaal(ruw)

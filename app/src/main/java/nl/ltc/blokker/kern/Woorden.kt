@@ -39,13 +39,7 @@ object Woorden {
     )
     private val einden = setOf("xxx", "porn", "sex", "adult", "sexy")
 
-    /** Sites die juist helpen om te stoppen. Die hebben vaak een 18+ woord in de naam. */
-    private val hulp = setOf(
-        "yourbrainonporn.com", "fightthenewdrug.org", "easypeasymethod.org", "nofap.com", "rebootnation.org", "pornhelp.org",
-        "quitpornaddiction.com", "sexaa.org", "sa.org", "covenanteyes.com", "purifyyourgaze.com",
-    )
-
-    fun domeinIs18(naam: String): Boolean = !Domein.valtOnder(naam, hulp) && heeft18Woord(naam)
+    fun domeinIs18(naam: String): Boolean = !Toegestaan.site(naam) && heeft18Woord(naam)
 
     private fun heeft18Woord(naam: String) =
         naam.substringAfterLast('.') in einden || domein.containsMatchIn(naam.substringBeforeLast('.'))
