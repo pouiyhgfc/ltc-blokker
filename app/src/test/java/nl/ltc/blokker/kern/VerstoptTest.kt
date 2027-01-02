@@ -62,8 +62,10 @@ class VerstoptTest {
             "translate.google.com/translate?sl=en&tl=nl&u=https://literotica.com",
             "translate.google.com/translate?sl=en&tl=nl&u=https%3A%2F%2Fliterotica.com",
             "www-literotica-com.translate.goog/",
+            "web.archive.org/web/2024/literotica.com",
+            "web.archive.org/web/2024id_/http:/literotica.com/",
         )) assertNotNull(adres, Domein.verstoptDicht(adres, standaard, opLijst))
-        for (adres in listOf("web.archive.org/web/2024/https://nos.nl", "nos.nl/?ref=https://nu.nl", "nos-nl.translate.goog/")) {
+        for (adres in listOf("web.archive.org/web/2024/https://nos.nl", "web.archive.org/web/2024/nos.nl", "nos.nl/?ref=https://nu.nl", "nos-nl.translate.goog/")) {
             assertNull(adres, Domein.verstoptDicht(adres, standaard, opLijst))
         }
         assertEquals("web.archive.org", Domein.uit("web.archive.org/web/2024/https://literotica.com"))

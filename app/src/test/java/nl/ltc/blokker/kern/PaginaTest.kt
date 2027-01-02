@@ -60,6 +60,7 @@ class PaginaTest {
             "sv" to listOf("Knulla", "Porrfilm", "Runka"),
             "bn" to listOf("পর্নোগ্রাফি", "চুদা", "চোদন"),
             "ta" to listOf("ஆபாசத் திரைப்படம்", "ஓலு", "ஊம்பு"),
+            "bg" to listOf("Порно клипове", "Порно филм", "Порнографски филм", "Голи жени", "Секс видео", "Еротика"),
             "ka" to listOf("პორნოგრაფია", "პორნოფილმი", "შიშველი", "სექსი"),
             "ms" to listOf("Bersetubuh", "Kongkek", "Lucah", "Melancap"),
         )

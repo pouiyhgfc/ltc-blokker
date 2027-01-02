@@ -144,7 +144,7 @@ object Pagina {
             !(h.any { it.code >= 0x0E00 } && nieuwH.any { o -> o.length > h.length && h in o })
         }
         // pornografie, pornography en порнография zijn hetzelfde woord. Hulppagina's over stoppen noemen ze allemaal.
-        val porno = uniekH.filter { "porn" in it || "порн" in it }
+        val porno = uniekH.filter { "pornogr" in it || "порногр" in it }
         uniekH -= porno.drop(1).toSet()
         return Treffers(gevonden, uniekH, nieuwZacht, extra)
     }

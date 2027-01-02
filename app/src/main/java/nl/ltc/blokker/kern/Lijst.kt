@@ -46,6 +46,7 @@ object Domein {
     fun valtOnder(domein: String, lijst: Set<String>) = lijst.isNotEmpty() && metOuders(domein).any { it in lijst }
 
     private val ingebedAdres = Regex("""https?://([^\s/?#&"'<>]+)""", RegexOption.IGNORE_CASE)
+    private val archief = Regex("""^/web/[^/]+/(?:https?:/+)?([^/?#]+)""", RegexOption.IGNORE_CASE)
     private val translateU = Regex("""(?:[?&#]|^)u=([^&#]+)""", RegexOption.IGNORE_CASE)
 
     /**
@@ -91,6 +92,7 @@ object Domein {
                 voegToe(m.groupValues[1])
             }
         }
+        if (buiten == "web.archive.org") varianten.forEach { v -> archief.find(v)?.let { voegToe(it.groupValues[1]) } }
         if (buiten != null && google.matches(buiten) && "translate" in buiten) {
             val query = pad.substringAfter('?', "").substringBefore('#')
             for (m in translateU.findAll(query)) {
