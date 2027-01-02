@@ -157,7 +157,7 @@ class WachtDienst : AccessibilityService() {
                 .firstOrNull { it.schakel in i.aan && zichtbaar(wortel, it.id) }
                 ?.let { terug(pakket, "${it.schakel.naam} is blocked") }
 
-            in adresbalken -> if (i.sitesDicht) controleerAdres(wortel, adresbalken.getValue(pakket))
+            in adresbalken -> if (i.sitesDicht) controleerAdres(pakket, wortel)
 
             PLAY_STORE -> if (Schakel.APPS18 in i.aan && Leeftijd.appPaginaIs18(teksten(wortel))) terug(pakket, "This app is 18+")
 
@@ -190,22 +190,30 @@ class WachtDienst : AccessibilityService() {
         }
     }
 
-    private fun controleerAdres(wortel: AccessibilityNodeInfo, id: String) {
+    private fun controleerAdres(pakket: String, wortel: AccessibilityNodeInfo) {
+        val reden = adresDicht(pakket, wortel) ?: return
+        performGlobalAction(GLOBAL_ACTION_BACK)
+        blokscherm.toon("This site is blocked", reden) {
+            // Is hij nog niet weg, dan nog een keer terug. Daarna heb je even om het tabblad te sluiten, en dan wordt er weer gekeken.
+            rustTot = SystemClock.uptimeMillis() + 5_000
+            hand.postDelayed({ if (wortelVan(pakket)?.let { adresDicht(pakket, it) } != null) performGlobalAction(GLOBAL_ACTION_BACK) }, 300)
+            hand.postDelayed({ controleerOnderdeel(pakket) }, 5_100)
+        }
+    }
+
+    /** Wat er op het blokscherm komt te staan, of null als dit adres open mag. */
+    private fun adresDicht(pakket: String, wortel: AccessibilityNodeInfo): String? {
+        val id = adresbalken.getValue(pakket)
         val balk = if (":id/" in id) wortel.findAccessibilityNodeInfosByViewId(id).firstOrNull()
         else loop(wortel, zonderPagina = true).firstOrNull { it.viewIdResourceName == id }
         // Tijdens het typen nog niets doen
-        if (balk == null || balk.isFocused) return
+        if (balk == null || balk.isFocused) return null
         val tekst = balk.text?.toString() ?: balk.contentDescription?.toString() ?: teksten(balk).joinToString(" ")
         val i = Opslag.nu
         val domein = Domein.uit(tekst)
         val verstopt = Domein.verstoptDicht(tekst, i) { Lijsten.achttien.bevat(it) || Lijsten.extra.bevat(it) }
         val dicht = verstopt != null || (domein?.let { Regels.zelfGekozen(it, i, Opslag::is18) } ?: (Schakel.SITES18 in i.aan && is18(wortel, domein, tekst)))
-        if (!dicht) return
-        performGlobalAction(GLOBAL_ACTION_BACK)
-        blokscherm.toon("This site is blocked", verstopt ?: domein ?: "This search is 18+.") {
-            // Staat de pagina er nog, dan heb je even om het tabblad te sluiten
-            rustTot = SystemClock.uptimeMillis() + 5_000
-        }
+        return if (dicht) verstopt ?: domein ?: "This search is 18+." else null
     }
 
     private fun is18(wortel: AccessibilityNodeInfo, domein: String?, tekst: String): Boolean {

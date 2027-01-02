@@ -13,8 +13,8 @@ android {
         minSdk = 33
         targetSdk = 36
         // -Pcode en -Pnaam alleen voor de proef met updates (hulp/update_proef.py)
-        versionCode = providers.gradleProperty("code").orNull?.toInt() ?: 8
-        versionName = providers.gradleProperty("naam").orNull ?: "0.6"
+        versionCode = providers.gradleProperty("code").orNull?.toInt() ?: 9
+        versionName = providers.gradleProperty("naam").orNull ?: "0.6.1"
         // hier kijkt de app naar updates; bij de proef is dat de computer zelf, zonder https
         val proefbron = providers.gradleProperty("updates").orNull
         manifestPlaceholders += mapOf("updates" to (proefbron ?: "https://github.com/pouiyhgfc/ltc-blokker/releases/"), "zonderSlot" to (proefbron != null).toString())

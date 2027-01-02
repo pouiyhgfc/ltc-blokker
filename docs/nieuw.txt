@@ -1,5 +1,1 @@
-- LTC Blokker now tells you when there's a new version, and you can install it from the app
-- Your version number and a button to check for updates are at the bottom of the main screen
-- 18+ searches are now blocked in 151 languages, though some smaller languages have gaps
-- 18+ sites opened through Google Translate or the Web Archive are blocked too
-- Questions about Islam, research and help to quit stay open, for example on sunnah.com, IslamQA and PubMed
+- After a blocked search, the Back button now takes you away from the results
