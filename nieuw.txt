@@ -1,0 +1,1 @@
+- After a blocked search, the Back button now takes you away from the results
