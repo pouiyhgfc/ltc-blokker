@@ -4,9 +4,12 @@ package nl.ltc.blokker.kern
  * Wat open moet blijven terwijl er een 18+ woord in staat: islamitische uitleg, onderzoek en hulp om te stoppen.
  * Twee lagen: sites die altijd mogen ([site]), en overal elders een zoekopdracht of adres waaruit blijkt dat het over het
  * onderwerp gáát ([adresIs18]). Sites die iemand zelf blokkeert gaan altijd voor.
+ *
+ * Een zoekopdracht gaat alleen open als élk woord erin bekend is ([Woordkeus]). Andersom, met een lijst van wat niet mag, is er
+ * altijd wel een taal of een woord dat ontbreekt.
  */
 object Toegestaan {
-    // Alleen sites met een redactie. Geen sites waar iedereen iets op kan zetten.
+    // Alleen sites met een redactie. Geen sites waar iedereen beeld op kan zetten.
     private val sites = (
         // Islam
         "sunnah.com quran.com islamqa.info islamqa.org islamweb.net islamway.net dorar.net binbaz.org.sa binothaimeen.net alukah.net " +
@@ -18,7 +21,7 @@ object Toegestaan {
             // Onderzoek
             "scholar.google.com ncbi.nlm.nih.gov europepmc.org sciencedirect.com jstor.org springer.com springeropen.com biomedcentral.com " +
             "nature.com science.org tandfonline.com wiley.com sagepub.com academic.oup.com cambridge.org frontiersin.org mdpi.com plos.org " +
-            "jmir.org bmj.com thelancet.com jamanetwork.com nejm.org cell.com pnas.org arxiv.org biorxiv.org medrxiv.org ssrn.com osf.io " +
+            "jmir.org bmj.com thelancet.com jamanetwork.com nejm.org cell.com pnas.org arxiv.org biorxiv.org medrxiv.org ssrn.com " +
             "doaj.org core.ac.uk semanticscholar.org openalex.org consensus.app elicit.com researchgate.net doi.org scielo.org " +
             "cochranelibrary.com apa.org eric.ed.gov hbo-kennisbank.nl proquest.com emerald.com degruyter.com brill.com karger.com " +
             "liebertpub.com plato.stanford.edu iep.utm.edu pewresearch.org " +
@@ -35,62 +38,50 @@ object Toegestaan {
 
     /** Het onderwerp zelf. "pornhub" of "pornstar" hoort er niet bij. */
     private val onderwerp = Regex(
-        """(?<!\p{L})(?:porn|pornos?|pornogra\p{L}*|onlyfans|hentai|порно|порногра\p{L}*|بورنو|(?:ال)?اباحي(?:ه|ات)?)(?!\p{L})""",
+        """(?<!\p{L})(?:porn|(?:wraak)?pornos?|porno(?:gebruik|kijken|konsum)|pornogra\p{L}*|onlyfans|hentai|порно|порногра\p{L}*|بورنو|(?:ال)?اباحي(?:ه|ات)?)(?!\p{L})""",
     )
     private val samengesteld = Regex("""(?<!\p{L})porno?(?:verslav|verslaafd|sucht|blocker|blokker)\p{L}*""")
 
-    /** Hiermee zoekt iemand een uitspraak, hulp of een onderzoek, ook als er "film" of "naakt" bij staat. */
-    private val sterk = lijst(
-        "hadith|hadiths|ahadith|hadeeth|hadis|hadits|fatwa|fatwas|fatawa|fetva|tafsir|tafseer|tefsir|fiqh|fikih|ruling|rulings|hukm|hukmu|hukum|" +
-            "sharia|shariah|awrah|aurat|sunnah|bukhari|tirmidhi|repent|repenting|repentance|tawbah|tawba|tawbat|taubat|tovbe|istighfar|berouw|" +
-            "block|blocker|blocking|blokkeren|blokker|systematic review|literature review|meta analysis|meta analyse|literatuuronderzoek|" +
-            "prevalence|longitudinal|clothed yet naked|clothed but naked|dressed yet naked|gekleed maar naakt|gekleed doch naakt|gekleed en toch naakt|" +
-            "حكم|فتوي|فتاوي|التوبه|توبه|الاستغفار|تفسير|الاحاديث|احاديث|صحيح البخاري|صحيح مسلم|كاسيات عاريات|الكاسيات العاريات|شرح حديث|علاج ادمان",
+    private val beeldzoeker = Regex(
+        """[?&](?:tbm=(?:isch|vid)|udm=(?:2|7|39)|iax?=(?:images|videos)|(?:cat|t)=(?:images?|videos?))|(?:^|[./])(?:images|imgres|videos?)[./?]""",
     )
-
-    /** Zegt minder. Geldt niet zodra er een woord uit [beeld] bij staat. */
-    private val zwak = lijst(
-        "haram|haraam|in islam|the islam|de islam|im islam|dans l islam|en el islam|dalam islam|islamic|islamitisch|islamitische|quran|koran|allah|" +
-            "sinful|a sin|zonde|gunah|dosa|peche|pecado|addiction|addict|addicts|addicted|verslaving|verslaafd|verslaafde|suchtig|adiccion|" +
-            "bagimliligi|kecanduan|dependance|quit|quitting|stop watching|to stop|stoppen|vermijden|afkicken|overcome|recovery|relapse|arreter|" +
-            "aufhoren|dejar de|therapy|therapist|counseling|research|study|studies|studie|studien|onderzoek|recherche|etude|estudio|forschung|" +
-            "statistics|statistieken|scriptie|thesis|essay|effects|effecten|gevolgen|impact|consequences|harms|harmful|dangers|schadelijk|brain|" +
-            "psychology|neuroscience|sociology|feminism|censorship|history of|law|laws|legislation|wetgeving|verification|objectification|" +
-            "حرام|في الاسلام|ادمان|اضرار|التخلص من|ترك|گناه",
+    /** Hier zet iedereen van alles op. Een net woord in het adres zegt dan niets over wat je te zien krijgt. */
+    private val iedereen = setOf(
+        "reddit.com", "x.com", "twitter.com", "t.me", "telegram.me", "discord.com", "discord.gg", "tumblr.com", "pinterest.com", "giphy.com",
+        "tenor.com", "vk.com", "facebook.com", "instagram.com", "tiktok.com", "imgur.com", "flickr.com", "deviantart.com", "archive.org", "blogspot.com",
     )
-    private val beeld = lijst(
-        "video|videos|vids|film|films|filmpje|filmpjes|movie|movies|clip|clips|foto|fotos|photo|photos|pic|pics|picture|pictures|image|images|gif|gifs|" +
-            "free|gratis|hd|4k|girl|girls|hot|sexy|download|stream|tube|star|stars|site|sites|website|websites|watch|cam|cams|live|best|" +
-            "فيديو|فيديوهات|مقاطع|صور|فلم|فيلم|افلام|بنات|تحميل",
-    )
+    /** Google haalt het woord met een min ervoor juist weg, en bij OR hoeft het er niet in te staan. */
+    private val zoekteken = Regex("""(?:^|\s)[-–—]\S|\bOR\b|\|""")
+    /** Wat je zelf typte voordat je een voorstel koos. Telt niet mee voor wat je te zien krijgt. */
+    private val getypt = setOf("oq", "pq")
 
-    /** Hierbij wordt nooit iets versoepeld. */
-    private val kinderen = lijst(
-        "child|children|childs|kid|kids|minor|minors|underage|teen|teens|teenage|preteen|loli|kind|kinder|kinderen|tiener|tieners|enfant|enfants|nino|ninos|طفل|اطفال|قاصر|قاصرات",
-    )
-    private val beeldzoeker = Regex("""[?&](?:tbm=(?:isch|vid)|udm=(?:2|7|39)|iax?=(?:images|videos))|(?:^|[./])(?:images|videos?)[./?]""")
+    private class Stuk(val tekst: String, val zoek: Boolean)
 
-    private class Lijst(val woorden: Set<String>, val zinnen: List<String>) {
-        fun raakt(tokens: List<String>, zin: String) = tokens.any { it in woorden } || zinnen.any { it in zin }
-    }
-
-    private fun lijst(tekst: String): Lijst {
-        val (zinnen, woorden) = tekst.split('|').map(Kaal::kaal).partition { ' ' in it }
-        return Lijst(woorden.toSet(), zinnen.map { " $it " })
+    /** Het pad en elk veld apart, zodat ?q=hadith achter een ander adres niets opent. */
+    private fun stukken(adres: String): List<Stuk> {
+        if (Domein.uit(adres) == null) return listOf(Stuk(Zoek.decodeerProcent(adres, plusAlsSpatie = false), true))
+        val na = adres.substring(adres.indexOf("://").let { if (it in 0..5) it + 3 else 0 })
+        val velden = na.substringAfter('?', "").substringBefore('#').split('&').filter { it.substringBefore('=').lowercase() !in getypt }
+        return velden.map { Stuk(Zoek.decodeerProcent(it.substringAfter('='), plusAlsSpatie = true), true) } +
+            Stuk(Zoek.decodeerProcent(na.substringBefore('?').substringBefore('#').substringAfter('/', ""), plusAlsSpatie = true), false) +
+            Stuk(Zoek.decodeerProcent(na.substringAfter('#', ""), plusAlsSpatie = true), false)
     }
 
     /** Het oordeel over wat er in de adresbalk staat: een zoekopdracht of een adres. */
     fun adresIs18(adres: String): Boolean {
         if (!Woorden.is18(adres) && !Zoek.is18(adres)) return false
-        val klein = adres.trim().lowercase()
-        if (beeldzoeker.containsMatchIn(klein) || Domein.uit(klein)?.let(Woorden::is18) == true) return true
+        val domein = Domein.uit(adres)
+        if (domein != null && (Domein.valtOnder(domein, iedereen) || Woorden.is18(domein))) return true
+        if (beeldzoeker.containsMatchIn(adres.trim().lowercase())) return true
+        val verdacht = stukken(adres.trim()).filter { Woorden.is18(it.tekst) || Zoek.is18(" ${it.tekst} ") }
+        return verdacht.isEmpty() || !verdacht.all(::gaatErover)
+    }
 
-        val tekst = Kaal.kaal(Zoek.zoektekst(klein) ?: Zoek.decodeerProcent(klein.substringAfter("://").substringAfter('/', ""), plusAlsSpatie = true))
-        val rest = onderwerp.replace(samengesteld.replace(tekst, " verslaving "), " ")
+    private fun gaatErover(stuk: Stuk): Boolean {
+        if (stuk.zoek && zoekteken.containsMatchIn(stuk.tekst)) return false
+        val rest = onderwerp.replace(samengesteld.replace(Kaal.kaal(stuk.tekst), " verslaving "), " ")
+        if (Woorden.is18(rest) || Zoek.heeftH(rest)) return false
         val tokens = rest.split(Zoek.scheiding).filter { it.isNotEmpty() }
-        val zin = tokens.joinToString(" ", " ", " ")
-        if (kinderen.raakt(tokens, zin) || Woorden.is18(rest) || Zoek.heeftH(rest)) return true
-        if (sterk.raakt(tokens, zin)) return false
-        return !zwak.raakt(tokens, zin) || beeld.raakt(tokens, zin) || Zoek.is18(zin)
+        return if (stuk.zoek) Woordkeus.zoekopdrachtMag(tokens) else Woordkeus.padMag(tokens)
     }
 }
