@@ -38,20 +38,20 @@ object Toegestaan {
 
     /** Het onderwerp zelf. "pornhub" of "pornstar" hoort er niet bij. */
     private val onderwerp = Regex(
-        """(?<!\p{L})(?:porn|(?:wraak)?pornos?|porno(?:gebruik|kijken|konsum)|pornogra\p{L}*|onlyfans|hentai|порно|порногра\p{L}*|بورنو|(?:ال)?اباحي(?:ه|ات)?)(?!\p{L})""",
+        """(?<!\p{L})(?:porn|(?:wraak)?pornos?|porno(?:gebruik|kijken|konsum)|pornogra\p{L}*|onlyfans|hentai|порно|порногра\p{L}*|بورنو|(?:[وفبلك]?ال|لل|[وفبلك])?اباحي(?:ه|ات)?|(?:me)?nonton (?:(?:film|video) porno?(?:grafi)?|(?:film |video )?bokep))(?!\p{L})""",
     )
     private val samengesteld = Regex("""(?<!\p{L})porno?(?:verslav|verslaafd|sucht|blocker|blokker)\p{L}*""")
 
     private val beeldzoeker = Regex(
-        """[?&](?:tbm=(?:isch|vid)|udm=(?:2|7|39)|iax?=(?:images|videos)|(?:cat|t)=(?:images?|videos?))|(?:^|[./])(?:images|imgres|videos?)[./?]""",
+        """[?&](?:tbm=(?:isch|vid)|udm=(?:2|7|39)|iax?=(?:images|videos)|(?:cat|t|where)=(?:images?|videos?)|as_eq=)|(?:^|[./])(?:images|imgres|pics|videos?)(?:[./?]|$)""",
     )
     /** Hier zet iedereen van alles op. Een net woord in het adres zegt dan niets over wat je te zien krijgt. */
     private val iedereen = setOf(
         "reddit.com", "x.com", "twitter.com", "t.me", "telegram.me", "discord.com", "discord.gg", "tumblr.com", "pinterest.com", "giphy.com",
-        "tenor.com", "vk.com", "facebook.com", "instagram.com", "tiktok.com", "imgur.com", "flickr.com", "deviantart.com", "archive.org", "blogspot.com",
+        "tenor.com", "vk.com", "facebook.com", "instagram.com", "tiktok.com", "imgur.com", "flickr.com", "deviantart.com", "bsky.app", "mastodon.social", "redd.it", "dailymotion.com", "vimeo.com", "archive.org", "blogspot.com",
     )
     /** Google haalt het woord met een min ervoor juist weg, en bij OR hoeft het er niet in te staan. */
-    private val zoekteken = Regex("""(?:^|\s)[-–—]\S|\bOR\b|\|""")
+    private val zoekteken = Regex("""(?:^|[^\p{L}\p{M}\p{N}])[-–—−~][^\s]|\bOR\b|\bNOT\b|\|""")
     /** Wat je zelf typte voordat je een voorstel koos. Telt niet mee voor wat je te zien krijgt. */
     private val getypt = setOf("oq", "pq")
 
@@ -72,7 +72,7 @@ object Toegestaan {
         if (!Woorden.is18(adres) && !Zoek.is18(adres)) return false
         val domein = Domein.uit(adres)
         if (domein != null && (Domein.valtOnder(domein, iedereen) || Woorden.is18(domein))) return true
-        if (beeldzoeker.containsMatchIn(adres.trim().lowercase())) return true
+        if (beeldzoeker.containsMatchIn(Zoek.decodeerProcent(adres.trim(), plusAlsSpatie = false).lowercase())) return true
         val verdacht = stukken(adres.trim()).filter { Woorden.is18(it.tekst) || Zoek.is18(" ${it.tekst} ") }
         return verdacht.isEmpty() || !verdacht.all(::gaatErover)
     }

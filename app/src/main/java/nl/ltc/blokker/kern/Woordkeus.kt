@@ -8,7 +8,7 @@ internal object Woordkeus {
             "sharia shariah shariat awrah aurat sunnah bukhari tirmidhi repent repenting repentance tawbah tawba taubat tobat tovbe istighfar berouw " +
             "ghusl wudu wudhu abdest boydes ramadan ramadhan ramazan puasa oruc orucu vasten fasting islamqa mufti " +
             "block blocker blocking blokkeren blokkeer blokker prevalence longitudinal " +
-            "حكم فتوي فتاوي التوبه توبه اتوب الاستغفار تفسير الاحاديث احاديث علاج الصيام رمضان الوضوء الغسل",
+            "حكم فتوي فتاوي توبه اتوب استغفار تفسير احاديث علاج صيام صوم رمضان وضوء غسل ادمان اضرار ضرر تخلص اتخلص حجب حظر",
     )
     private val sterkeZinnen = listOf(
         "break your fast", "breaks your fast", "break my fast", "breaks my fast", "breaks fast", "break fast", "clothed yet naked", "clothed but naked", "dressed yet naked", "dressed but naked", "gekleed maar naakt", "gekleed doch naakt",
@@ -18,15 +18,17 @@ internal object Woordkeus {
     /** Zegt minder: dan mag er geen woord uit [beeld] of [bloot] bij staan. */
     private val zwak = woorden(
         "haram haraam quran koran allah sin sins sinful zonde gunah " +
-            "dosa peche pecado sunde gaze addiction addict addicted verslaving verslaafd verslaafde suchtig abhangig adiccion adicto bagimlilik " +
+            "dosa peche pecado sunde gaze addiction support addict addicted verslaving verslaafd verslaafde suchtig abhangig adiccion adicto bagimlilik " +
             "bagimliligi bagimliligindan kecanduan dependance addictif quit quitting stop stopping stoppen gestopt vermijden afkicken overcome recovery relapse " +
             "withdrawal detox rehab arreter aufhoren aufhoren dejar birakmak birakirim kurtulma kurtulmak berhenti therapy therapist counseling counselor " +
             "help hulp hilfe aide ayuda yardim bantuan research researcher studies study studie studien onderzoek onderzoeken etude etudes estudio " +
             "estudios forschung penelitian arastirma statistics statistieken cijfers scriptie thesis essay article effects effect effecten gevolgen invloed " +
             "impact consequences harms harmful dangers schadelijk schade dampak bahaya zararlari effets folgen auswirkungen efectos brain hersenen otak psychology " +
             "psychologie neuroscience sociology feminism feminist censorship history geschiedenis law laws legal legislation wetgeving verification " +
-            "objectification dysfunction problematic invalidate invalidates breaks nullify membatalkan bozar breekt " +
-            "حرام ادمان اضرار التخلص ترك گناه الله",
+            "objectification exploitation regulation critique violence addictive dysfunction problematic why bad waarom slecht warum schlecht pourquoi mauvais neden mengapa kenapa "  +
+            "illegal crime strafbaar depression anxiety dopamine ethics zina salah prayer repenting verses depressie erectieproblemen gebed namaz namazi gedrag literatuurstudie leeftijdscontrole " +
+            "afkickverschijnselen psycholoog therapie tedavi menghilangkan cerveau gehirn cerebro liberer bloquer problematic invalidate invalidates breaks nullify membatalkan bozar breekt " +
+            "حرام ترك اترك اقلاع ذنب ذنوب كبائر تاثير دراسه بحث يجوز جايز جائز صلاه گناه لماذا مدمن",
     )
 
     private val zwakkeZinnen = listOf(
@@ -43,15 +45,15 @@ internal object Woordkeus {
             "look looking lower major make makes man marriage married masturbation masturbating may me means men mental method methods more most movement my " +
             "near need never no not of off ok okay on one online or our out over overview own paper papers pdf permissible permitted person phone android iphone " +
             "possible pray prayer prevent prevention problem problems prohibited punishment question questions quotes really reasons reduce relationship " +
-            "relationships religion results risk risks sad salah satisfaction say says scale scholar scholars school science scientific self serious shame should " +
+            "relationships religion results risk risks sad salah satisfaction say says scale scholar scholars science scientific self serious shame should " +
             "signs since someone social society spouse start steps still struggle struggling students support symptoms than that the their them then theory there " +
             "these they this time tips to treatment trying type types under us use used user users using valid verse verses versus vs want was watched watching we what when " +
             "where whether which while who whom why wife will with without woman women work world would years you your yourself revenge lower induced " +
             "app apps software ask asks watches among college adults husbands wives broke regret alone stuck urge urges lust temptation desire control willpower " +
-            "motivation advice story stories prophet messenger said wrong right legally country countries netherlands dutch europe health depression anxiety stress " +
+            "motivation advice prophet messenger said wrong right legally country countries netherlands dutch europe health depression anxiety stress " +
             "sleep loneliness libido dopamine testosterone memory focus percentage average age rate facts numbers revenue business economy moral morality ethics " +
-            "ethical philosophy correlation attitudes behavior behaviour consumption viewing intimacy trust cheating betrayal dreams dream zina " +
-            "marital partner partners couple couples lowering private parts number reply forum tell parents parent wallah hellfire hell jannah dua duas akhirah " +
+            "ethical philosophy correlation attitudes behavior behaviour consumption viewing intimacy trust betrayal dreams dream zina " +
+            "marital partner partners lowering private parts number reply forum tell parents parent wallah hellfire hell jannah dua duas akhirah " +
             "punished accepted accept sincere tahajjud fasted invalid valid nullifies broken janaba janabah impurity wash need obligatory compulsory major " +
             // Nederlands
             "app apps ga gaat bang eerlijk vertellen ouders helpt helpen hulplijn huisarts psycholoog behandeling oorzaak oorzaken symptomen ontwenning " +
@@ -66,7 +68,7 @@ internal object Woordkeus {
             "wat weg welke werkt wie wil worden ze zelf zijn zo zonder kwijt leren leeftijd samenleving " +
             // Frans, Duits, Spaans
             "au aux avec c ce ces comment cest dans de des d du elle en est et il je l la le les ma mari mes mon ne pas pendant peut pour pourquoi qu que quel quels qui " +
-            "regarder sa se si son sur un une vous religion jugement interdit " +
+            "regarder sa se si sur un une vous religion jugement interdit " +
             "ab alkohol am auf bei das dem den der die durch ein eine erlaubt fur gegen gucken hat hore ich im ist man mein mit nach nicht oder schauen schaut sie und " +
             "uber verboten von warum was welche wenn wie wird zu zum zur beziehung gehirn " +
             "al como con del es el en es esta la las lo los mi mis o para pecado por porque que se ser su ver y cerebro efectos prohibido " +
@@ -77,6 +79,16 @@ internal object Woordkeus {
             "adalah agama akibat apa apakah bagaimana bagi cara dalam dan dari di dengan istri suami jika kah ke ketika melihat menonton nonton menurut mengatasi " +
             "orang otak pada saat secara siang solat sholat shalat tentang untuk yang malam boleh batal besar termasuk " +
             // Geleerden en boeken
+            "affect affects group groups hotline timeline adhd ocd illegal crime criminal sinful banned blocked unhealthy healthy chrome facebook safari firefox " +
+            "samsung ipad windows laptop computer router wifi iphone state states texas california florida utah india china america american usa uk canada australia " +
+            "strafbaar illegaal gezond ongezond belgie duitsland telefoon itu hukumnya dosanya zinanya " +
+            "acceptance accepted advice barakah blessings against list keep going back together ai generated take takes recover ed boyfriend girlfriend brother sister talk your test dns filter " +
+            "android european union report consumption things watch kom af test kosten seksueel rotterdam amsterdam utrecht per zorg vergoed ggz se sur comment pornographiques " +
+            "kabul olur edilir izleyenin konsum beziehung " +
+            "مشاهده شاهد اشاهد يشاهد شاهدت ما هو هي هل من في علي عن الي كيف كيفيه اني انا زوجي زوجتي زوج زوجه بعد قبل اثناء خلال نهار يبطل تبطل يفطر يفسد مفطر صحيح " +
+            "جنابه كفاره عقوبه عقاب الله رب دعاء شيخ ابن باز عثيمين شرع شرعي شرعا دين اسلام اسلامي سنه مسلم بخاري حديث نظر عوره نفسيه نفسي صحيه دماغ مخ اثر اثار " +
+            "علميه علمي نهائيا عاده سريه لا التي الذي هذه هذا مع او ثم كل يوم مره كم مده فتره ماذا افعل تبت يغفر مغفره نصوح قبول تقبل نصائح طرق طريقه خطوات سبب اسباب " +
+            "نساء امراه رجل وعلاج قران كريم " +
             "menk nouman ali khan zakir naik ibn baz uthaymeen uthaimin qayyim taymiyyah taymiyya albani muslim nasai dawud majah ahmad shafi hanafi maliki hanbali " +
             "nu muhammadiyah mui yaqeen seekersguidance tawaf bath bathing kaaba day judgement judgment seeing see",
     )
@@ -94,40 +106,48 @@ internal object Woordkeus {
             "kind kinder kinderen kindje meisje meisjes jongen jongens jong jonge minderjarig minderjarige minderjarigen kleuter kleuters peuter peuters puber pubers " +
             "scholier scholieren tiener tieners dochter minderjahrig minderjahrige madchen junge jungen jugendliche " +
             "mineur mineure mineurs mineures fillette fillettes enfant enfants garcon adolescente adolescentes ado ados nina ninas nino ninos menor menores chica " +
-            "crianca criancas menina meninas menino bambina bambine bambino bambini ragazzina minorenne cocuk cocuklar kiz liseli anak bocah remaja abg gadis " +
-            "طفل طفله اطفال قاصر قاصرات مراهقات مراهقه مراهق صغيره صغار بنت ولد дети ребенок детское малолетка малолетки подросток подростки школьница девочка девочки",
+            "crianca criancas menina meninas menino bambina bambine bambino bambini ragazzina minorenne schoolmeisje schoolmeisjes zusje zusjes kindjes schulerin schulerinnen colegiala colegialas collegienne siswi nastolatka flicka flickor 13yo 14yo 15yo 16yo 17yo cocuk cocuklar kiz liseli anak bocah remaja abg gadis " +
+            "طفل طفله اطفال قاصر قاصرات مراهقات مراهقه مراهق صغيره صغيرات صغار بنت ولد اولاد صبي رضيعه فتاه فتيات طالبه طالبات تلميذه کودک دختر نوجوان بچه дети ребенок детское малолетка малолетки подросток подростки школьница девочка девочки",
     )
     private val kindTekens = listOf("儿童", "兒童", "児童", "幼女", "少女", "小学生", "未成年", "萝莉", "아동", "미성년", "เด็ก", "बच्च", "শিশু")
 
     private fun woorden(tekst: String) = tekst.split(' ').map(Kaal::kaal).toSet()
 
-    private fun arabisch(t: String) = t[0].code in 0x0600..0x06FF
+    /** In het Arabisch plakken "en", "met", "voor" en "de" aan het woord vast. */
+    private val voorvoegsel = Regex("""^(?:[وف]?(?:[بك]?ال|لل|[بلك])|[وف])(?=\p{L}{3})""")
 
-    private fun kinderwoord(t: String) = t in kind || t.removePrefix("ال") in kind || kindTekens.any { it in t }
+    private infix fun String.uit(lijst: Set<String>) =
+        this in lijst || (this[0].code in 0x0600..0x06FF && (replaceFirst(voorvoegsel, "") in lijst || removePrefix("ال") in lijst))
 
-    /** Elk woord moet bekend zijn. Alleen in het Arabisch niet: daar heeft een woord te veel vormen, en het gewone pornowoord is er een ander. */
+    private fun kinderwoord(t: String) = t uit kind || kindTekens.any { it in t }
+
+    /** Een leeftijd onder de 18 hoort hier nooit bij. */
+    private fun getalMag(t: String) = t.length <= 4 && t.all(Char::isDigit) && t.toInt() >= 18
+
+    /** Elk woord moet bekend zijn, in elke taal. */
     fun zoekopdrachtMag(tokens: List<String>): Boolean {
-        if (tokens.any { arabisch(it) && kinderwoord(it) }) return false
         var zin = tokens.joinToString(" ", " ", " ")
+        if (losseLetters.containsMatchIn(zin) || tegendeel.containsMatchIn(zin)) return false
         val met = sterkeZinnen.any { " $it " in zin }
         if (met) for (z in sterkeZinnen) zin = zin.replace(" $z ", " ")
         val over = zin.split(' ').filter { it.isNotEmpty() }
-        val isSterk = met || over.any { it in sterk }
-        if (!isSterk && over.none { it in zwak } && zwakkeZinnen.none { " $it " in zin }) return false
+        val isSterk = met || over.any { it uit sterk }
+        if (!isSterk && over.none { it uit zwak } && zwakkeZinnen.none { " $it " in zin }) return false
         return over.all { t ->
-            when (t) {
-                in beeld, in bloot -> isSterk
-                in sterk, in zwak, in neutraal -> true
-                else -> t.length == 1 || t.all(Char::isDigit) || arabisch(t) && t !in reclame
-            }
+            if (t uit beeld || t uit bloot) isSterk
+            else t uit sterk || t uit zwak || t uit neutraal || t.length == 1 && !t[0].isDigit() || getalMag(t)
         }
     }
+
+    private val losseLetters = Regex("""(?: \p{L}(?= )){3}""")
+    private val tegendeel = Regex(""" (?:no|not|without|zonder|niet) (?:block|blocker|blocking|blokker|blokkeren) | in law """)
 
     /** Voor het adres van één pagina. De woorden op die pagina worden daarna nog gekeurd. */
     fun padMag(tokens: List<String>): Boolean {
         if (tokens.any(::kinderwoord)) return false
         val zin = tokens.joinToString(" ", " ", " ")
-        if (tokens.any { it in sterk } || sterkeZinnen.any { " $it " in zin }) return true
-        return (tokens.any { it in zwak } || zwakkeZinnen.any { " $it " in zin }) && tokens.none { it in beeld || it in bloot || it in reclame }
+        if (tokens.any { it uit sterk } || sterkeZinnen.any { " $it " in zin }) return true
+        return (tokens.any { it uit zwak } || zwakkeZinnen.any { " $it " in zin }) &&
+            tokens.none { it uit beeld || it uit bloot || it uit reclame }
     }
 }
