@@ -4,8 +4,6 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-val bouwNummer = (System.getenv("LTC_BUILD_NUMBER") ?: "1").toInt()
-
 android {
     namespace = "nl.ltc.blokker"
     compileSdk = 37
@@ -14,8 +12,12 @@ android {
         applicationId = "nl.ltc.blokker"
         minSdk = 33
         targetSdk = 36
-        versionCode = bouwNummer
-        versionName = "0.5.$bouwNummer"
+        // -Pcode en -Pnaam alleen voor de proef met updates (hulp/update_proef.py)
+        versionCode = providers.gradleProperty("code").orNull?.toInt() ?: 8
+        versionName = providers.gradleProperty("naam").orNull ?: "0.6"
+        // hier kijkt de app naar updates; bij de proef is dat de computer zelf, zonder https
+        val proefbron = providers.gradleProperty("updates").orNull
+        manifestPlaceholders += mapOf("updates" to (proefbron ?: "https://github.com/pouiyhgfc/ltc-blokker/releases/"), "zonderSlot" to (proefbron != null).toString())
     }
 
     // De echte sleutel staat niet in de repo. Zonder sleutel bouw je een testversie met de standaardsleutel van Android Studio;
@@ -51,6 +53,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":updates"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))

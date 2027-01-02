@@ -55,6 +55,9 @@ import nl.ltc.blokker.kern.Schakel
 import nl.ltc.blokker.kern.Verzoek
 import nl.ltc.blokker.kern.Wijziging
 import nl.ltc.blokker.ui.theme.LtcKleuren
+import nl.ltc.updates.Taal
+import nl.ltc.updates.UpdateInstelling
+import nl.ltc.updates.UpdateRegel
 
 @Composable
 fun HoofdScherm(i: Instellingen, ga: (Scherm) -> Unit) {
@@ -78,6 +81,7 @@ fun HoofdScherm(i: Instellingen, ga: (Scherm) -> Unit) {
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 32.dp)) {
         Text("LTC Blokker", Modifier.padding(start = 4.dp, top = 20.dp, bottom = 14.dp), style = MaterialTheme.typography.headlineMedium)
+        UpdateRegel(Taal.EN, Modifier.padding(bottom = 10.dp))
         if (stappen.isEmpty()) {
             Vlak {
                 Rij {
@@ -181,6 +185,9 @@ fun HoofdScherm(i: Instellingen, ga: (Scherm) -> Unit) {
 
         Kop("Setup")
         Vlak { DoorRij("Keep it running", "Automatic repair and developer options") { ga(Scherm.DRAAIEN) } }
+
+        Kop("Updates")
+        Vlak { UpdateInstelling(Taal.EN, Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp)) }
     }
 }
 

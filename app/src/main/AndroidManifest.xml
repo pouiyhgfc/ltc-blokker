@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Voor de sitelijsten, het websitefilter en de leeftijd van nieuwe apps -->
+    <!-- Voor de sitelijsten, het websitefilter, de leeftijd van nieuwe apps en updates (map updates/) -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
@@ -44,7 +44,9 @@
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:theme="@style/Theme.LtcBlokker">
+        android:theme="@style/Theme.LtcBlokker"
+        android:usesCleartextTraffic="${zonderSlot}">
+        <meta-data android:name="ltc.updates" android:value="${updates}" />
 
         <activity
             android:name=".MainActivity"

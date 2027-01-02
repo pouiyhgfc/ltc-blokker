@@ -16,10 +16,10 @@ De schermen zijn in het Engels (sinds 0.3), de code en uitleg in het Nederlands.
 | Herinneringen | Vers, hadith of uitspraak op het blokscherm en het beginscherm, zie `herinneringen.md` | `data/Herinneringen.kt` |
 
 ## Bouwen
-Android SDK (platform 37) en Gradle 9.9.4. `LTC_BUILD_NUMBER` moet bij elke versie hoger zijn.
+Android SDK (platform 37) en Gradle 9.9.4. `versionCode` en `versionName` staan in `app/build.gradle.kts`; `versionCode` moet bij elke versie hoger zijn.
 
     python3 hulp/maak-lijsten.py app/src/main/assets   # nieuwste sitelijsten in de app
-    LTC_BUILD_NUMBER=6 gradle :app:testDebugUnitTest :app:assembleRelease
+    gradle testDebugUnitTest :app:assembleRelease
 
 De sleutel voor officiële versies staat niet in de repo. Zet hem als `app/proef.p12` neer (of wijs hem aan met `LTC_SLEUTEL`) en geef het wachtwoord mee in `LTC_SLEUTEL_WACHTWOORD`. Alleen met deze sleutel kan een nieuwe versie over de oude heen.
 
@@ -29,6 +29,12 @@ Snapchat, Instagram en YouTube kunnen na een update hun schermdelen anders noeme
 ## Licentie
 GPL-3.0, want er zit werk uit GPL-3.0-projecten in (zie `referenties.md`).
 
+## Updates in de app
+De map `updates/` kijkt hooguit één keer per dag bij de releases op GitHub, downloadt de nieuwe versie als je daarop tikt en geeft hem aan Android. Dezelfde map zit in LTC Galerij en LTC Bestanden: verander je iets, doe het dan in alle drie. `proef.yml` speelt een update na op Android 13, 14 en 16.
+
+Het slot houdt een update niet tegen: het installatiescherm bevat geen van de woorden waar `Bewaking` op let (`KernTest`). Op een echte telefoon van Xiaomi is dat nog niet nagekeken; die heeft een eigen installatiescherm.
+
 ## Uitgeven
-1. Hoog `LTC_BUILD_NUMBER` op en bouw met de echte sleutel. Controleer de handtekening met `apksigner verify --print-certs` (SHA-256 begint met 3a4d7480).
-2. Maak de branch `uitgave` vanaf `main`, want de workflow moet er zelf ook op staan. Zet `LTC-Blokker.apk` en `uitgave.txt` (eerste regel het versienummer, daarna wat er nieuw is) erop en push. De workflow `uitgave.yml` maakt er een release van.
+1. Hoog `versionCode` en `versionName` op, en zet in `docs/nieuw.txt` wat de gebruiker ervan merkt.
+2. Zet het op `main` en wacht tot `proef.yml` geslaagd is.
+3. Draai `hulp/uitgeven.py` uit de repo ltc-website met de echte sleutel (SHA-256 begint met 3a4d7480). Die zet hem op de branch `uitgave`, en `uitgave.yml` maakt de release met `update.txt`.

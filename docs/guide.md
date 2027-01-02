@@ -35,7 +35,11 @@ You can also turn on a **lock**: then turning something off takes 1 hour, 24 hou
 2. Open the file. If your phone asks, allow your browser or file manager to install apps.
 3. Tap **Install**. If Play Protect shows a warning, read it and decide for yourself: the app is not in the Play Store, and it asks for a powerful permission (see [Privacy](#privacy)).
 
-**Updating:** install the new APK over the old one. Your settings stay.
+### Updates
+
+When there's a new version, a line appears at the top the next time you open the app. Tap **View** and then **Update**. Your blocks, settings and lock stay. The first time, Android asks whether LTC Blokker may install apps: allow it, go back and tap **Update** again.
+
+Your version is at the bottom of the main screen, with the button **Check for updates**. Version 0.5.7 and older can't do this yet: install the new version once from the download link, over the old one.
 
 ## 2. Turn on blocking
 
@@ -206,14 +210,14 @@ Turn them off under **Reminders** in the app.
 
 To block, the app has to see which app or page is open. For that it uses Android's Accessibility permission, which allows an app to read the screen. LTC Blokker checks this **on your phone only**: it saves nothing and sends nothing.
 
-It does go online for three things: the site lists (OISD and HaGeZi), the Play Store page of an app you just installed, and, only if you turn on the VPN filter, address lookups at Cloudflare.
+It does go online for four things: the site lists (OISD and HaGeZi), the Play Store page of an app you just installed, a check on GitHub for a new version (at most once a day, and you can turn it off), and, only if you turn on the VPN filter, address lookups at Cloudflare.
 
 ## Build it yourself
 
 You need JDK 17 or newer, the Android SDK (platform 37) and Gradle 9.9.4.
 
 ```
-LTC_BUILD_NUMBER=1 gradle :app:testDebugUnitTest :app:assembleRelease
+gradle testDebugUnitTest :app:assembleRelease
 ```
 
 Your own build has a different signature, so it can't be installed over a release from this page. Uninstall the other one first, which also removes your settings. Technical notes (in Dutch) are in [techniek.md](techniek.md).

@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "ltc-blokker"
-include(":app")
+include(":app", ":updates")
