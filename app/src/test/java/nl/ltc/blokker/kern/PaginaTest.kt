@@ -67,7 +67,7 @@ class PaginaTest {
             "sv" to listOf("Knulla", "Porrfilm", "Runka"),
             "bn" to listOf("পর্নোগ্রাফি", "চুদা", "চোদন"),
             "ta" to listOf("ஆபாசத் திரைப்படம்", "ஓலு", "ஊம்பு"),
-            "ka" to listOf("პორნოგრაფია", "პორნოფილმი", "შიშველი"),
+            "ka" to listOf("პორნოგრაფია", "პორნოფილმი", "შიშველი", "სექსი"),
             "ms" to listOf("Bersetubuh", "Kongkek", "Lucah", "Melancap"),
         )
         for ((taal, t) in paginas) assertTrue("$taal ${Pagina.score(t)}", Pagina.is18(t))
