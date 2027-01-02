@@ -10,7 +10,7 @@ A free Android app that blocks what you choose: apps, 18+ sites, new 18+ apps an
 |---|---|
 | **Apps** | You pick which apps stay closed |
 | **Scrolling** | Snapchat Spotlight, Snapchat Stories, Instagram Reels, YouTube Shorts. The rest of the app keeps working |
-| **18+ sites** | A list of more than 630,000 sites, plus a check of the address and the words on the page in about 20 languages |
+| **18+ sites** | A list of more than 630,000 sites, plus a check of your searches in 151 languages and of the words on the page |
 | **New 18+ apps** | Looks up the age rating in the Play Store. Apps rated 18+ stay closed |
 | **Your own sites** | Add them in the app, or share a page from your browser to LTC Blokker |
 
@@ -199,6 +199,14 @@ This permission lets the app change protected settings. It only uses it to turn 
 - Stop someone who really wants to get around it, for example with a second phone.
 
 So far it has been tested on an emulator with Android 14, not on every brand in this list. Reports are welcome in [Issues](https://github.com/pouiyhgfc/ltc-blokker/issues).
+
+## What stays open
+Some pages and searches are about the subject without being 18+. These stay open:
+
+- **Trusted sites** for Islam, research, health and quitting, such as sunnah.com, IslamQA, PubMed and JSTOR. If you block one yourself, your block wins.
+- **Searches about the subject**, such as "is porn haram" or "pornography research". Every other word in the search has to be a known, ordinary word, so a good question with an unusual word can still be blocked. Search on the trusted site itself then.
+
+Image and video search, and places where anyone can post, such as Reddit, X and Telegram, never get this exception.
 
 ## Islamic reminders
 
