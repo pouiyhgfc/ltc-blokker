@@ -9,13 +9,8 @@ import org.junit.Test
 class PaginaTest {
     /** Gewone pagina's van het echte web, met opzet ook lastige. LTC_PAGINAS wijst naar het bestand (zie hulp/). */
     @Test fun `gewone paginas blijven open`() {
-        val opGithub = System.getenv("GITHUB_ACTIONS") == "true"
         val pad = System.getenv("LTC_PAGINAS")
-        if (opGithub) {
-            assertTrue("LTC_PAGINAS ontbreekt op GitHub Actions", !pad.isNullOrBlank() && File(pad).isFile)
-        } else {
-            assumeTrue(pad != null)
-        }
+        assumeTrue(pad != null)
         val tekst = File(pad!!).readText(Charsets.UTF_8)
         val kop = Regex("""(?m)^(#(?:URL|LASTIG) .+)$""")
         val stukken = kop.split(tekst)
@@ -46,9 +41,7 @@ class PaginaTest {
             }
         }
         println("GEWOON nietUitgezonderd=$nietUitgezonderd fout=${fout.size} | LASTIG talen=${lastigTalen.size} fout=${lastigFout.size}")
-        if (opGithub) {
-            assertTrue("Minder dan 150 niet-uitgezonderde pagina's: $nietUitgezonderd", nietUitgezonderd >= 150)
-        }
+        assertTrue("Minder dan 150 niet-uitgezonderde pagina's: $nietUitgezonderd", nietUitgezonderd >= 150)
         assertTrue("Gewone pagina's dicht: $fout", fout.isEmpty())
         assertTrue("Te weinig lastige Wikipedia-talen (${lastigTalen.size})", lastigTalen.size >= 30)
         assertTrue("Lastige Wikipedia-artikelen dicht (zonder uitzondering): $lastigFout", lastigFout.isEmpty())

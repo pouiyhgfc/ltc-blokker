@@ -9,7 +9,7 @@ import java.io.File
  */
 object Zoek {
     private val parameters = setOf("q", "query", "p", "text", "wd", "search_query", "k", "keyword")
-    private val scheiding = Regex("""[^\p{L}\p{M}\p{N}]+""")
+    internal val scheiding = Regex("""[^\p{L}\p{M}\p{N}]+""")
 
     @Volatile var lijst: Woordenlijst = Woordenlijst.leeg
         private set
@@ -109,7 +109,7 @@ object Zoek {
 
         val treffers = ArrayList<Woord>()
         woorden.zoekTokens(tokens, treffers)
-        woorden.zoekZonderSpaties(kale, treffers)
+        woorden.zoekZonderSpaties(tokens.joinToString(" "), treffers)
 
         // 1. Eén H is altijd dicht
         if (treffers.any { it.soort == Soort.H }) return true

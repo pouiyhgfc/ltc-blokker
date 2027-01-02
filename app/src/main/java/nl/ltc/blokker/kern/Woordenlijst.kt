@@ -36,7 +36,6 @@ class Woordenlijst private constructor(
         if (zonderSpaties.isEmpty()) return
         for (i in kaleTekst.indices) {
             val ch = kaleTekst[i]
-            if (ch.code < 0x0E00) continue
             val kandidaten = zonderSpaties[ch] ?: continue
             for (w in kandidaten) {
                 if (kaleTekst.startsWith(w.tekst, i)) uit += w
@@ -76,13 +75,15 @@ class Woordenlijst private constructor(
                 if (delen.size != 4) continue
                 val taal = delen[0].trim()
                 val soort = runCatching { Soort.valueOf(delen[1].trim()) }.getOrNull() ?: continue
-                val tekst = Kaal.kaal(delen[2])
+                // Zelfde knippen als bij de zoektekst, anders past een woord met een streepje of apostrof nooit
+                val tekst = Kaal.kaal(delen[2]).split(Zoek.scheiding).filter { it.isNotEmpty() }.joinToString(" ")
                 if (tekst.isEmpty()) continue
                 val botst = delen[3].trim() == "1"
                 val woord = Woord(taal, soort, tekst, botst)
                 aantal++
                 if (taal != "*") talen += taal
-                if (taal in ZONDER_SPATIES) {
+                // Een woord als av女優 begint met gewone letters
+                if (taal in ZONDER_SPATIES && tekst.any { it.code >= 0x0E00 }) {
                     zonder.getOrPut(tekst[0]) { ArrayList() } += woord
                 } else if (' ' in tekst) {
                     val aantalWoorden = tekst.count { it == ' ' } + 1

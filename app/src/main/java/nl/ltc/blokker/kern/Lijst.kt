@@ -12,12 +12,20 @@ object Domein {
     fun uit(tekst: String): String? {
         var t = tekst.trim().lowercase()
         if (t.isEmpty() || t.any { it.isWhitespace() }) return null
-        val schema = t.substringBefore("://", "")
+        val schema = schema(t)
         if (schema.isNotEmpty() && schema != "http" && schema != "https") return null
-        t = t.substringAfter("://").substringBefore('/').substringBefore('?').substringBefore('#')
+        t = naSchema(t).substringBefore('/').substringBefore('?').substringBefore('#')
             .substringAfterLast('@').substringBefore(':').trimEnd('.')
         return t.takeIf { it.length <= 253 && geldig.matches(it) }
     }
+
+    /**
+     * Wat er voor :// staat, maar alleen vooraan. Chrome laat https:// weg, en dan kan de eerste :// van een ander adres
+     * zijn: web.archive.org/web/2024/https://voorbeeld.nl.
+     */
+    private fun schema(adres: String) = adres.substringBefore("://", "").takeIf { s -> s.none { it in "/?#" } }.orEmpty()
+
+    private fun naSchema(adres: String) = if (schema(adres).isEmpty()) adres else adres.substringAfter("://")
 
     /** a.b.nl geeft a.b.nl, b.nl. Alleen de laatste naam (nl) telt niet. */
     fun metOuders(domein: String): Sequence<String> = generateSequence(domein) { it.substringAfter('.', "") }
@@ -66,15 +74,14 @@ object Domein {
         }
 
         // Zoek verderop in de tekst (na het buitenste schema + domein)
-        val naSchema = adres.trim().let {
-            val zonder = if ("://" in it) it.substringAfter("://") else it
+        val pad = naSchema(adres.trim()).let { zonder ->
             val padStart = zonder.indexOfFirst { c -> c == '/' || c == '?' || c == '#' }
             if (padStart >= 0) zonder.substring(padStart) else ""
         }
         val varianten = ArrayList<String>(3)
-        varianten += naSchema
-        val dec1 = Zoek.decodeerProcent(naSchema, plusAlsSpatie = false)
-        if (dec1 != naSchema) {
+        varianten += pad
+        val dec1 = Zoek.decodeerProcent(pad, plusAlsSpatie = false)
+        if (dec1 != pad) {
             varianten += dec1
             val dec2 = Zoek.decodeerProcent(dec1, plusAlsSpatie = false)
             if (dec2 != dec1) varianten += dec2
@@ -85,7 +92,7 @@ object Domein {
             }
         }
         if (buiten != null && google.matches(buiten) && "translate" in buiten) {
-            val query = naSchema.substringAfter('?', "").substringBefore('#')
+            val query = pad.substringAfter('?', "").substringBefore('#')
             for (m in translateU.findAll(query)) {
                 val w = Zoek.decodeerProcent(Zoek.decodeerProcent(m.groupValues[1], plusAlsSpatie = true), plusAlsSpatie = false)
                 voegToe(w)

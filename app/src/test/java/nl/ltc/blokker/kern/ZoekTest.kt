@@ -139,4 +139,10 @@ class ZoekTest {
         }.keys.sorted()
         assertTrue("Te veel onvolledige talen (${onvolledig.size}): $onvolledig", onvolledig.size <= 30)
     }
+
+    @Test fun `elk woord dat in zijn eentje blokkeert doet dat ook echt`() {
+        val dood = File("src/main/assets/woorden.tsv").readLines().map { it.split('\t') }
+            .filter { it.size == 4 && it[1] == "H" && !Zoek.is18(it[2]) }
+        assertTrue("Nooit een treffer: ${dood.map { it[0] + " " + it[2] }}", dood.isEmpty())
+    }
 }

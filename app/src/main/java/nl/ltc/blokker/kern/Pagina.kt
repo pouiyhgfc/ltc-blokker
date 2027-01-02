@@ -118,8 +118,9 @@ object Pagina {
                 extraTreffers.clear()
                 val kale = Kaal.kaal(t)
                 if (kale.isNotEmpty()) {
-                    lijst.zoekTokens(kale.split(scheiding).filter { it.isNotEmpty() }, extraTreffers)
-                    lijst.zoekZonderSpaties(kale, extraTreffers)
+                    val tokens = kale.split(scheiding).filter { it.isNotEmpty() }
+                    lijst.zoekTokens(tokens, extraTreffers)
+                    lijst.zoekZonderSpaties(tokens.joinToString(" "), extraTreffers)
                     for (w in extraTreffers) {
                         if (w.tekst == "xxx" && isChromosoom) continue
                         if (w.tekst in bestaandKaal) continue
@@ -142,6 +143,9 @@ object Pagina {
         val uniekH = nieuwH.filterTo(HashSet()) { h ->
             !(h.any { it.code >= 0x0E00 } && nieuwH.any { o -> o.length > h.length && h in o })
         }
+        // pornografie, pornography en порнография zijn hetzelfde woord. Hulppagina's over stoppen noemen ze allemaal.
+        val porno = uniekH.filter { "porn" in it || "порн" in it }
+        uniekH -= porno.drop(1).toSet()
         return Treffers(gevonden, uniekH, nieuwZacht, extra)
     }
 

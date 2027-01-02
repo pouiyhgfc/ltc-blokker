@@ -52,4 +52,26 @@ class VerstoptTest {
         assertNotNull(Domein.verstoptDicht("https://example-com.translate.goog/", eigen, opLijst))
         assertTrue(Domein.verstopt("https://translate.google.com/translate?u=literotica.com").contains("literotica.com"))
     }
+
+    /** Chrome, Edge en Brave laten https:// vooraan weg. Dan staat de eerste :// pas in het pad. */
+    @Test fun `adressen zoals Chrome ze toont`() {
+        val standaard = Instellingen()
+        for (adres in listOf(
+            "web.archive.org/web/2024/https://literotica.com",
+            "web.archive.org/web/20240101000000/https://www.literotica.com/",
+            "translate.google.com/translate?sl=en&tl=nl&u=https://literotica.com",
+            "translate.google.com/translate?sl=en&tl=nl&u=https%3A%2F%2Fliterotica.com",
+            "www-literotica-com.translate.goog/",
+        )) assertNotNull(adres, Domein.verstoptDicht(adres, standaard, opLijst))
+        for (adres in listOf("web.archive.org/web/2024/https://nos.nl", "nos.nl/?ref=https://nu.nl", "nos-nl.translate.goog/")) {
+            assertNull(adres, Domein.verstoptDicht(adres, standaard, opLijst))
+        }
+        assertEquals("web.archive.org", Domein.uit("web.archive.org/web/2024/https://literotica.com"))
+        assertEquals("literotica.com", Domein.uit("literotica.com/?ref=https://nos.nl"))
+        assertEquals("literotica.com", Domein.uit("literotica.com?ref=https://nos.nl"))
+        assertEquals("literotica.com", Domein.uit("literotica.com#https://nos.nl"))
+        assertEquals("nos.nl", Domein.uit("HTTPS://nos.nl/a"))
+        assertNull(Domein.uit("chrome://settings"))
+        assertNull(Domein.uit("ftp://nos.nl"))
+    }
 }
